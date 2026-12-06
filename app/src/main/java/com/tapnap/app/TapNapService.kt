@@ -171,6 +171,17 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
                 log { "down on HOME closes a folder; ignoring" }
                 return
             }
+            // Same on the lock screen: a first tap on an open shade, Quick
+            // Settings or PIN pad collapses or uses it (Android 15 collapses the
+            // shade on a tap), so judge the screen as it was when tapped.
+            if (expected == Surface.LOCK_SCREEN) {
+                val covering = blockReason(Surface.LOCK_SCREEN)
+                if (covering != null) {
+                    screenTaps.onUiActivity(now)
+                    log { "down on LOCK_SCREEN over $covering; ignoring" }
+                    return
+                }
+            }
             log { "down on $expected" }
             return
         }
@@ -432,13 +443,45 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
                     },
                 )
             }
-            Surface.LOCK_SCREEN -> LOCK_SCREEN_BLOCKING_IDS
-                .map { "$SYSTEM_UI:id/$it" }
-                .firstOrNull { id -> root.findAccessibilityNodeInfosByViewId(id).any { it.isVisibleToUser } }
+            // Walk the visible tree rather than findAccessibilityNodeInfosByViewId:
+            // newer SystemUI builds Quick Settings with Compose, and the id
+            // lookup doesn't reach those nodes (verified on Pixel, Android 17).
+            Surface.LOCK_SCREEN ->
+                findVisibleId(root, LOCK_SCREEN_BLOCKING_IDS.toSet()) ?: legacyShadeOpen(root)
             Surface.APP -> null
         }
         if (reason != null) log { "blocked by $reason" }
         return reason
+    }
+
+    /**
+     * Android 12–13 don't expose the Quick Settings tiles to accessibility, so
+     * the tile check above can't see an open shade there. Their QS container
+     * is empty while collapsed and has content when pulled down (verified on
+     * emulators: 0 vs 2 children). Newer versions keep content in it even when
+     * collapsed, so this check is limited to Android 13 and older.
+     */
+    private fun legacyShadeOpen(root: AccessibilityNodeInfo): String? {
+        if (Build.VERSION.SDK_INT > Build.VERSION_CODES.TIRAMISU) return null
+        val id = "$SYSTEM_UI:id/quick_settings_container"
+        val open = root.findAccessibilityNodeInfosByViewId(id).any { it.isVisibleToUser && it.childCount > 0 }
+        return if (open) id else null
+    }
+
+    /**
+     * First visible node whose view name (the part after ":id/") is in
+     * [names], searching only through visible nodes. Matching the short name
+     * ignores the package prefix, which differs between system images and
+     * phone makers' SystemUI builds.
+     */
+    private fun findVisibleId(root: AccessibilityNodeInfo, names: Set<String>): String? {
+        fun walk(node: AccessibilityNodeInfo?, depth: Int): String? {
+            if (node == null || depth > 40 || !node.isVisibleToUser) return null
+            node.viewIdResourceName?.let { if (it.substringAfter(":id/") in names) return it }
+            for (i in 0 until node.childCount) walk(node.getChild(i), depth + 1)?.let { return it }
+            return null
+        }
+        return walk(root, 0)
     }
 
     /** Debug aid: names of visible views and scrollable lists in the active window (no text). */
@@ -524,8 +567,14 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
          * PIN / pattern / password entry.
          */
         private val LOCK_SCREEN_BLOCKING_IDS = listOf(
-            "quick_settings_container",    // verified on Pixel, Android 17
+            // The Quick Settings *tiles*, not their container: the container
+            // stays "visible" while collapsed (Android 12–13 empty, Pixel on
+            // Android 17 with one child), so only the tiles mean "shade open".
             "quick_qs_panel",              // verified on Pixel, Android 17
+            "qqs_tile_layout",             // verified on Pixel, Android 17
+            "quick_settings_panel",        // verified on Android 15
+            "qs_pager",                    // verified on Android 15
+            "split_shade_status_bar",      // shade header; verified on Android 15 and Pixel 17
             "keyguard_security_container", // verified on Pixel, Android 17 (all bouncer types)
             "pinEntry",                    // verified on Pixel, Android 17
             "lockPatternView",             // AOSP pattern view
