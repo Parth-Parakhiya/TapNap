@@ -48,3 +48,9 @@ adb shell am broadcast -n com.tapnap.app/.DebugPrefsReceiver --es key triple_act
 ## Privacy
 
 TapNap has no internet permission. It does not read on-screen text or collect any data. See [PRIVACY.md](PRIVACY.md).
+
+## License
+
+Copyright 2026 Parth Parakhiya
+
+Licensed under the [Apache License, Version 2.0](LICENSE).
