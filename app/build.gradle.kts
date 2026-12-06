@@ -13,8 +13,7 @@ val signingProps = Properties().apply {
 
 android {
     namespace = "com.tapnap.app"
-    // Current Compose libraries need to compile against API 37.1+. This doesn't
-    // change runtime behaviour; targetSdk below does, and is raised separately.
+    // Android 17 (API 37.2). targetSdk 37 tested on Android 12–17 emulators.
     compileSdk {
         version = release(37) { minorApiLevel = 2 }
     }
@@ -22,7 +21,7 @@ android {
     defaultConfig {
         applicationId = "com.tapnap.app"
         minSdk = 31
-        targetSdk = 36
+        targetSdk = 37
         versionCode = 1
         versionName = "1.0"
     }
