@@ -13,7 +13,8 @@ val signingProps = Properties().apply {
 
 android {
     namespace = "com.tapnap.app"
-    // Android 17 (API 37.2). targetSdk 37 tested on Android 12–17 emulators.
+    // Android 17 (API 37.2). targetSdk 37 tested on Android 12 and 17 emulators;
+    // Android 13–16 were tested with targetSdk 36.
     compileSdk {
         version = release(37) { minorApiLevel = 2 }
     }
