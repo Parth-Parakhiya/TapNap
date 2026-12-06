@@ -4,7 +4,7 @@
     <string name="status_on_title">準備完了</string>
     <string name="status_on_body">ホーム画面の空いている場所をダブルタップするとロックできます。</string>
     <string name="status_paused_title">一時停止中</string>
-    <string name="status_paused_body">下の設定でホーム画面とロック画面の両方がオフになっています。</string>
+    <string name="status_paused_body">下の設定でホーム画面、ロック画面、ステータスバーがすべてオフになっています。</string>
     <string name="status_off_title">TapNap はオフです</string>
     <string name="status_off_body">画面をロックするには、TapNap のユーザー補助サービスをオンにする必要があります。</string>
     <string name="status_stopped_title">TapNap が停止しました</string>
@@ -73,6 +73,7 @@
     <string name="action_quick_settings">クイック設定を開く</string>
     <string name="action_recents">最近使ったアプリ</string>
     <string name="action_power_menu">電源メニュー</string>
+    <string name="dialog_cancel">キャンセル</string>
     <string name="dialog_close">閉じる</string>
 
     <!-- Practice pad -->

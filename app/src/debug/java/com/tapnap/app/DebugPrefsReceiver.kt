@@ -17,7 +17,11 @@ class DebugPrefsReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val key = intent.getStringExtra("key") ?: return
         val edit = Prefs.of(context).edit()
-        when (val value = intent.extras?.get("value")) {
+        // The test sends --es / --ez / --ei, so the type isn't known up front;
+        // untyped Bundle.get is the only way to read it. Debug builds only.
+        @Suppress("DEPRECATION")
+        val value = intent.extras?.get("value")
+        when (value) {
             is String -> edit.putString(key, value)
             is Boolean -> edit.putBoolean(key, value)
             is Int -> edit.putInt(key, value)
@@ -25,6 +29,6 @@ class DebugPrefsReceiver : BroadcastReceiver() {
             else -> return
         }
         edit.commit()
-        Log.d("TapNap", "debug pref $key=${intent.extras?.get("value")}")
+        Log.d("TapNap", "debug pref $key=$value")
     }
 }

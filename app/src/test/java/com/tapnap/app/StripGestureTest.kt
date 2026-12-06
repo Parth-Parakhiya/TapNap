@@ -37,6 +37,23 @@ class StripGestureTest {
     }
 
     @Test
+    fun slowPullDownWaitsInsteadOfGivingUp() {
+        // Between slop and 2*slop the finger may still become a swipe.
+        assertEquals(Kind.PENDING, StripGesture.classify(0f, slop * 1.5f, slop, ended = false))
+        assertEquals(Kind.SWIPE_DOWN, StripGesture.classify(0f, slop * 2.5f, slop, ended = false))
+    }
+
+    @Test
+    fun shortDownwardDragReleasedEarlyIsIgnored() {
+        assertEquals(Kind.OTHER, StripGesture.classify(0f, slop * 1.5f, slop, ended = true))
+    }
+
+    @Test
+    fun sidewaysDragIsRejectedEvenWhileFingerIsDown() {
+        assertEquals(Kind.OTHER, StripGesture.classify(slop * 3, slop * 1.5f, slop, ended = false))
+    }
+
+    @Test
     fun smallDownwardWobbleIsStillATap() {
         assertEquals(Kind.TAP, StripGesture.classify(0f, slop, slop, ended = true))
     }

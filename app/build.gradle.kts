@@ -1,8 +1,7 @@
 import java.util.Properties
 
 plugins {
-    id("com.android.application")
-    id("org.jetbrains.kotlin.android")
+    id("com.android.application") // AGP 9 has built-in Kotlin support
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
@@ -14,7 +13,11 @@ val signingProps = Properties().apply {
 
 android {
     namespace = "com.tapnap.app"
-    compileSdk = 36
+    // Current Compose libraries need to compile against API 37.1+. This doesn't
+    // change runtime behaviour; targetSdk below does, and is raised separately.
+    compileSdk {
+        version = release(37) { minorApiLevel = 2 }
+    }
 
     defaultConfig {
         applicationId = "com.tapnap.app"
@@ -70,14 +73,14 @@ kotlin {
 }
 
 dependencies {
-    implementation(platform("androidx.compose:compose-bom:2025.06.00"))
+    implementation(platform("androidx.compose:compose-bom:2026.11.01"))
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.material:material-icons-core")
-    implementation("androidx.activity:activity-compose:1.10.1")
+    implementation("androidx.activity:activity-compose:1.13.0")
     implementation("com.google.android.play:review:2.0.2")
     // The review library pulls in an old Fragment; 1.3+ is needed for the permission API.
-    implementation("androidx.fragment:fragment:1.8.5")
+    implementation("androidx.fragment:fragment:1.9.1")
 
     testImplementation("junit:junit:4.13.2")
 }

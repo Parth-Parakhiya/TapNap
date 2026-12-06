@@ -6,7 +6,7 @@
     <string name="status_on_title">Ready</string>
     <string name="status_on_body">Double-tap any empty spot on your home screen to lock.</string>
     <string name="status_paused_title">Paused</string>
-    <string name="status_paused_body">Both home screen and lock screen are turned off below.</string>
+    <string name="status_paused_body">Home screen, lock screen and status bar are all turned off below.</string>
     <string name="status_off_title">TapNap is off</string>
     <string name="status_off_body">Android needs you to turn on TapNap\'s accessibility service before it can lock your screen.</string>
     <string name="status_stopped_title">TapNap stopped</string>
@@ -77,6 +77,7 @@
     <string name="action_quick_settings">Open Quick Settings</string>
     <string name="action_recents">Recent apps</string>
     <string name="action_power_menu">Power menu</string>
+    <string name="dialog_cancel">Cancel</string>
     <string name="dialog_close">Close</string>
 
     <!-- Practice pad -->

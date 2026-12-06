@@ -41,22 +41,23 @@ class StatusBarStrip(
 
     val isShown: Boolean get() = shown
 
+    // WindowManager can throw during unbind or display changes; a crash here
+    // would make Android switch the accessibility service off.
     fun show(heightPx: Int) {
         if (shown) {
             if (params.height != heightPx) {
                 params.height = heightPx
-                windowManager.updateViewLayout(view, params)
+                runCatching { windowManager.updateViewLayout(view, params) }
             }
             return
         }
         params.height = heightPx
-        windowManager.addView(view, params)
-        shown = true
+        shown = runCatching { windowManager.addView(view, params) }.isSuccess
     }
 
     fun hide() {
         if (!shown) return
-        windowManager.removeViewImmediate(view)
+        runCatching { windowManager.removeViewImmediate(view) }
         shown = false
     }
 

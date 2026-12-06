@@ -91,4 +91,6 @@ Accessibility apps that aren't accessibility tools get close review, and each ex
 ## 6. Release
 
 1. **Internal testing:** upload the `.aab` to an Internal testing track first and install it from Play on your own phone.
+   - **Uninstall the debug TapNap first.** It has the same app ID (`com.tapnap.app`) but a different signing key, so Play can't install over it ("App not installed").
+   - After installing from Play, turn TapNap's accessibility service back on. Settings return through Android backup if it's enabled.
 2. **Production:** promote it once you've confirmed it works. New developer accounts may need a closed test with testers for a set period before production. Check Play Console's current requirements.

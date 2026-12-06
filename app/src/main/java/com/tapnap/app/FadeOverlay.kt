@@ -42,8 +42,11 @@ class FadeOverlay(service: AccessibilityService) {
     fun play(onBlack: () -> Unit) {
         hide()
         view.alpha = 0f
-        windowManager.addView(view, params)
-        shown = true
+        shown = runCatching { windowManager.addView(view, params) }.isSuccess
+        if (!shown) {
+            onBlack() // no fade possible right now; still lock
+            return
+        }
         view.animate()
             .alpha(1f)
             .setDuration(DURATION_MS)
@@ -57,7 +60,7 @@ class FadeOverlay(service: AccessibilityService) {
         handler.removeCallbacksAndMessages(null)
         if (!shown) return
         view.animate().cancel()
-        windowManager.removeViewImmediate(view)
+        runCatching { windowManager.removeViewImmediate(view) }
         shown = false
     }
 

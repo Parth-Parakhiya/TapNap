@@ -4,7 +4,7 @@
     <string name="status_on_title">Pronto</string>
     <string name="status_on_body">Toque duas vezes em qualquer espaço vazio da tela inicial para bloquear.</string>
     <string name="status_paused_title">Pausado</string>
-    <string name="status_paused_body">A tela inicial e a tela de bloqueio estão desativadas abaixo.</string>
+    <string name="status_paused_body">A tela inicial, a tela de bloqueio e a barra de status estão desativadas abaixo.</string>
     <string name="status_off_title">O TapNap está desativado</string>
     <string name="status_off_body">O Android precisa que você ative o serviço de acessibilidade do TapNap para que ele possa bloquear a tela.</string>
     <string name="status_stopped_title">O TapNap parou</string>
@@ -39,10 +39,12 @@
     <plurals name="setting_excluded_count">
         <item quantity="one">%1$d app</item>
         <item quantity="other">%1$d apps</item>
+        <item quantity="many">%1$d apps</item>
     </plurals>
     <plurals name="setting_excluded_games_and">
         <item quantity="one">Jogos e %1$d app</item>
         <item quantity="other">Jogos e %1$d apps</item>
+        <item quantity="many">Jogos e %1$d apps</item>
     </plurals>
 
     <!-- Exclusions screen -->
@@ -75,6 +77,7 @@
     <string name="action_quick_settings">Abrir Configurações rápidas</string>
     <string name="action_recents">Apps recentes</string>
     <string name="action_power_menu">Menu liga/desliga</string>
+    <string name="dialog_cancel">Cancelar</string>
     <string name="dialog_close">Fechar</string>
 
     <!-- Practice pad -->

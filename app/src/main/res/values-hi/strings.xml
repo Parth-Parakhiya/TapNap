@@ -4,7 +4,7 @@
     <string name="status_on_title">तैयार है</string>
     <string name="status_on_body">लॉक करने के लिए होम स्क्रीन पर किसी भी खाली जगह पर दो बार टैप करें.</string>
     <string name="status_paused_title">रोका गया</string>
-    <string name="status_paused_body">नीचे होम स्क्रीन और लॉक स्क्रीन, दोनों बंद हैं.</string>
+    <string name="status_paused_body">नीचे होम स्क्रीन, लॉक स्क्रीन और स्टेटस बार, तीनों बंद हैं.</string>
     <string name="status_off_title">TapNap बंद है</string>
     <string name="status_off_body">स्क्रीन लॉक करने के लिए, Android को TapNap की सुलभता सेवा चालू करने की ज़रूरत है.</string>
     <string name="status_stopped_title">TapNap रुक गया</string>
@@ -75,6 +75,7 @@
     <string name="action_quick_settings">फटाफट सेटिंग खोलें</string>
     <string name="action_recents">हाल ही में इस्तेमाल किए गए ऐप्लिकेशन</string>
     <string name="action_power_menu">पावर मेन्यू</string>
+    <string name="dialog_cancel">रद्द करें</string>
     <string name="dialog_close">बंद करें</string>
 
     <!-- Practice pad -->

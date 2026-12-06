@@ -30,6 +30,9 @@ object LauncherGuard {
         "com.android.launcher3",                 // AOSP Launcher3, same source
     )
 
+    /** Block reason returned by the launcher-independent app-drawer rule. */
+    const val APP_GRID = "app grid"
+
     const val MIN_ROWS = 4
     const val MIN_COLS = 3
     const val MIN_HEIGHT_FRACTION = 0.5f
@@ -61,7 +64,7 @@ object LauncherGuard {
             }
             if (open) return full
         }
-        return if (hasAppGrid(root, screenHeight, 0)) "app grid" else null
+        return if (hasAppGrid(root, screenHeight, 0)) APP_GRID else null
     }
 
     /**

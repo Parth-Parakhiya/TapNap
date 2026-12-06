@@ -27,6 +27,9 @@ object StripGesture {
      */
     fun classify(dx: Float, dy: Float, slop: Float, ended: Boolean): Kind = when {
         dy > slop * 2 && dy > abs(dx) -> Kind.SWIPE_DOWN
+        // A slow pull-down passes through (slop, 2*slop] on its way; keep
+        // waiting while the finger is still down and heading mostly downward.
+        !ended && dy > 0 && dy > abs(dx) -> Kind.PENDING
         abs(dx) > slop || abs(dy) > slop -> Kind.OTHER
         ended -> Kind.TAP
         else -> Kind.PENDING

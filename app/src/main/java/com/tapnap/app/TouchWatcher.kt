@@ -43,15 +43,16 @@ class TouchWatcher(
         gravity = Gravity.TOP or Gravity.START
     }
 
+    // WindowManager can throw during unbind or display changes; a crash here
+    // would make Android switch the accessibility service off.
     fun show() {
         if (shown) return
-        windowManager.addView(view, params)
-        shown = true
+        shown = runCatching { windowManager.addView(view, params) }.isSuccess
     }
 
     fun hide() {
         if (!shown) return
-        windowManager.removeViewImmediate(view)
+        runCatching { windowManager.removeViewImmediate(view) }
         shown = false
     }
 }

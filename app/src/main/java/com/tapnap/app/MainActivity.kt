@@ -27,6 +27,7 @@ import com.google.android.play.core.review.ReviewManagerFactory
 private const val REVIEW_AFTER_SUCCESSES = 20
 private const val ISSUES_URL = "https://github.com/Parth-Parakhiya/TapNap/issues/new"
 private const val SUPPORT_EMAIL = "parthparakhiya.dev@gmail.com"
+private const val KEY_SCREEN = "screen"
 
 /** Everything the screen needs to know about the outside world, refreshed on resume. */
 data class AppStatus(
@@ -58,7 +59,11 @@ class MainActivity : ComponentActivity() {
 
         val serviceOn = AccessibilityStatus.isTapNapEnabled(this)
         if (serviceOn && !Prefs.onboarded(this)) markOnboarded() // existing users skip the intro
-        screen = if (Prefs.onboarded(this)) Screen.MAIN else Screen.ONBOARDING
+        // Keep the current screen across rotation and theme changes.
+        val saved = savedInstanceState?.getString(KEY_SCREEN)?.let { name ->
+            Screen.entries.firstOrNull { it.name == name }
+        }
+        screen = saved ?: if (Prefs.onboarded(this)) Screen.MAIN else Screen.ONBOARDING
 
         setContent {
             TapNapTheme {
@@ -84,7 +89,9 @@ class MainActivity : ComponentActivity() {
                             null
                         },
                         onLockNow = { TapNapService.lockOrPrompt(this) },
-                        onRemindChanged = { on -> if (on) askForNotifications() },
+                        onRemindChanged = { on ->
+                            if (on) askForNotifications() else Watchdog.check(this) // clears it
+                        },
                         onDismissChecks = {
                             QuickChecks.dismiss(this)
                             refreshStatus()
@@ -135,14 +142,21 @@ class MainActivity : ComponentActivity() {
 
     override fun onStop() {
         contentResolver.unregisterContentObserver(accessibilityObserver)
+        mainHandler.removeCallbacksAndMessages(null)
         super.onStop()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString(KEY_SCREEN, screen.name)
     }
 
     /** Phone and app details that make a problem report reproducible. Nothing personal. */
     private fun diagnostics(): String {
         val version = packageManager.getPackageInfo(packageName, 0).versionName
         val home = packageManager.resolveActivity(
-            Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME), 0,
+            Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME),
+            PackageManager.MATCH_DEFAULT_ONLY,
         )?.activityInfo?.packageName
         return """
             Phone: ${Build.MANUFACTURER} ${Build.MODEL}
@@ -178,6 +192,7 @@ class MainActivity : ComponentActivity() {
             .appendQueryParameter("body", body)
             .build()
         runCatching { startActivity(Intent(Intent.ACTION_VIEW, url)) }
+            .onFailure { Toast.makeText(this, ISSUES_URL, Toast.LENGTH_LONG).show() }
     }
 
     private fun markOnboarded() {

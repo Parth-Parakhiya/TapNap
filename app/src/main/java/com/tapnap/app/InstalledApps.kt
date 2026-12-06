@@ -6,6 +6,7 @@ import android.content.pm.ApplicationInfo
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.drawable.Drawable
+import android.util.LruCache
 
 /** Launchable apps, for the per-app exclusion list. */
 object InstalledApps {
@@ -23,9 +24,16 @@ object InstalledApps {
             .sortedBy { it.label.lowercase() }
     }
 
-    fun icon(context: Context, packageName: String, sizePx: Int): Bitmap? = runCatching {
-        context.packageManager.getApplicationIcon(packageName).toBitmap(sizePx)
-    }.getOrNull()
+    /** Decoded icons, so scrolling the exclusion list doesn't reload them. */
+    private val icons = LruCache<String, Bitmap>(128)
+
+    fun icon(context: Context, packageName: String, sizePx: Int): Bitmap? {
+        val key = "$packageName@$sizePx"
+        icons.get(key)?.let { return it }
+        return runCatching {
+            context.packageManager.getApplicationIcon(packageName).toBitmap(sizePx)
+        }.getOrNull()?.also { icons.put(key, it) }
+    }
 
     fun isGame(context: Context, packageName: String): Boolean = runCatching {
         context.packageManager.getApplicationInfo(packageName, 0).isGame()

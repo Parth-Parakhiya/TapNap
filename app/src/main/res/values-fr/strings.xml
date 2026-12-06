@@ -4,7 +4,7 @@
     <string name="status_on_title">Prêt</string>
     <string name="status_on_body">Appuyez deux fois sur un espace vide de l\'écran d\'accueil pour verrouiller.</string>
     <string name="status_paused_title">En pause</string>
-    <string name="status_paused_body">L\'écran d\'accueil et l\'écran de verrouillage sont désactivés ci-dessous.</string>
+    <string name="status_paused_body">L\'écran d\'accueil, l\'écran de verrouillage et la barre d\'état sont tous désactivés ci-dessous.</string>
     <string name="status_off_title">TapNap est désactivé</string>
     <string name="status_off_body">Pour que TapNap puisse verrouiller l\'écran, Android vous demande d\'activer son service d\'accessibilité.</string>
     <string name="status_stopped_title">TapNap s\'est arrêté</string>
@@ -39,10 +39,12 @@
     <plurals name="setting_excluded_count">
         <item quantity="one">%1$d app</item>
         <item quantity="other">%1$d apps</item>
+        <item quantity="many">%1$d apps</item>
     </plurals>
     <plurals name="setting_excluded_games_and">
         <item quantity="one">Jeux et %1$d app</item>
         <item quantity="other">Jeux et %1$d apps</item>
+        <item quantity="many">Jeux et %1$d apps</item>
     </plurals>
 
     <!-- Exclusions screen -->
@@ -75,6 +77,7 @@
     <string name="action_quick_settings">Ouvrir les Réglages rapides</string>
     <string name="action_recents">Applis récentes</string>
     <string name="action_power_menu">Menu Marche/Arrêt</string>
+    <string name="dialog_cancel">Annuler</string>
     <string name="dialog_close">Fermer</string>
 
     <!-- Practice pad -->

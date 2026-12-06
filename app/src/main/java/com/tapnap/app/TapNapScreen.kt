@@ -46,6 +46,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -132,7 +133,7 @@ fun TapNapScreen(
         ) {
             StatusCard(
                 status = status,
-                anyEnabled = homeEnabled || lockScreenEnabled,
+                anyEnabled = homeEnabled || lockScreenEnabled || statusBar,
                 onTurnOn = { showDisclosure = true },
                 onOpenSettings = onOpenAccessibility,
             )
@@ -144,7 +145,12 @@ fun TapNapScreen(
                     icon = Icons.Filled.Info,
                     title = stringResource(R.string.talkback_title),
                     body = stringResource(R.string.talkback_body),
-                ) {}
+                    content = onAddTile?.let { add ->
+                        {
+                            FilledTonalButton(onClick = add) { Text(stringResource(R.string.more_tile)) }
+                        }
+                    },
+                )
             }
 
             val checks = buildList {
@@ -288,16 +294,22 @@ fun TapNapScreen(
         AlertDialog(
             onDismissRequest = { showReport = false },
             title = { Text(stringResource(R.string.more_feedback)) },
-            text = { Text(stringResource(R.string.feedback_choose)) },
-            confirmButton = {
-                TextButton(onClick = { showReport = false; onReportByEmail() }) {
-                    Text(stringResource(R.string.feedback_email))
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text(stringResource(R.string.feedback_choose))
+                    FilledTonalButton(
+                        onClick = { showReport = false; onReportByEmail() },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) { Text(stringResource(R.string.feedback_email)) }
+                    FilledTonalButton(
+                        onClick = { showReport = false; onReportOnGitHub() },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) { Text(stringResource(R.string.feedback_github)) }
                 }
             },
+            confirmButton = {},
             dismissButton = {
-                TextButton(onClick = { showReport = false; onReportOnGitHub() }) {
-                    Text(stringResource(R.string.feedback_github))
-                }
+                TextButton(onClick = { showReport = false }) { Text(stringResource(R.string.dialog_cancel)) }
             },
         )
     }
@@ -460,7 +472,7 @@ private fun NoticeCard(
     icon: ImageVector,
     title: String,
     body: String,
-    content: @Composable ColumnScope.() -> Unit,
+    content: (@Composable ColumnScope.() -> Unit)? = null,
 ) {
     val scheme = MaterialTheme.colorScheme
     Card(
@@ -478,8 +490,10 @@ private fun NoticeCard(
                 Text(title, style = MaterialTheme.typography.titleMedium)
                 Spacer(Modifier.height(4.dp))
                 Text(body, style = MaterialTheme.typography.bodyMedium)
-                Spacer(Modifier.height(12.dp))
-                content()
+                if (content != null) {
+                    Spacer(Modifier.height(12.dp))
+                    content()
+                }
             }
         }
     }
@@ -587,7 +601,7 @@ private fun SwitchRow(
     onChange: (Boolean) -> Unit,
 ) {
     ListItem(
-        headlineContent = { Text(title) },
+        content = { Text(title) },
         supportingContent = { Text(subtitle) },
         trailingContent = { Switch(checked = checked, onCheckedChange = null) },
         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
@@ -602,7 +616,7 @@ private fun SwitchRow(
 @Composable
 private fun PickerRow(title: String, value: String, hint: String? = null, onClick: () -> Unit) {
     ListItem(
-        headlineContent = { Text(title) },
+        content = { Text(title) },
         supportingContent = {
             Column {
                 Text(value, color = MaterialTheme.colorScheme.primary)
@@ -629,7 +643,7 @@ private fun ActionRow(
     onClick: () -> Unit,
 ) {
     ListItem(
-        headlineContent = { Text(title) },
+        content = { Text(title) },
         supportingContent = { Text(subtitle) },
         trailingContent = {
             FilledTonalButton(onClick = onClick, enabled = enabled) { Text(action) }
@@ -643,33 +657,30 @@ private fun SpeedSlider(timeoutMs: Int, onChange: (Int) -> Unit) {
     val range = Prefs.MIN_TIMEOUT..Prefs.MAX_TIMEOUT
     val steps = (Prefs.MAX_TIMEOUT - Prefs.MIN_TIMEOUT) / Prefs.TIMEOUT_STEP - 1
 
+    val label = stringResource(R.string.setting_speed)
+    val valueText = stringResource(R.string.setting_speed_value, timeoutMs)
+
     Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                stringResource(R.string.setting_speed),
-                style = MaterialTheme.typography.bodyLarge,
-                modifier = Modifier.weight(1f),
-            )
-            Text(
-                stringResource(R.string.setting_speed_value, timeoutMs),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.primary,
-            )
+            Text(label, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+            Text(valueText, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
         }
-        val label = stringResource(R.string.setting_speed)
-        val valueText = stringResource(R.string.setting_speed_value, timeoutMs)
-        Slider(
-            modifier = Modifier.semantics {
-                contentDescription = label
-                stateDescription = valueText
-            },
+        val sliderState = rememberSliderState(
             value = timeoutMs.toFloat(),
+            steps = steps,
+            trackRange = range.first.toFloat()..range.last.toFloat(),
+        )
+        sliderState.value = timeoutMs.toFloat() // follow external changes
+        Slider(
+            state = sliderState,
             onValueChange = { v ->
                 val snapped = (v / Prefs.TIMEOUT_STEP).roundToInt() * Prefs.TIMEOUT_STEP
                 onChange(snapped.coerceIn(range))
             },
-            valueRange = range.first.toFloat()..range.last.toFloat(),
-            steps = steps,
+            modifier = Modifier.semantics {
+                contentDescription = label
+                stateDescription = valueText
+            },
         )
         Row {
             Text(

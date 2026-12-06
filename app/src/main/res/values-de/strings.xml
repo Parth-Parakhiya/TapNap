@@ -4,7 +4,7 @@
     <string name="status_on_title">Bereit</string>
     <string name="status_on_body">Tippe zweimal auf eine freie Stelle auf dem Startbildschirm, um das Smartphone zu sperren.</string>
     <string name="status_paused_title">Pausiert</string>
-    <string name="status_paused_body">Startbildschirm und Sperrbildschirm sind unten deaktiviert.</string>
+    <string name="status_paused_body">Startbildschirm, Sperrbildschirm und Statusleiste sind unten alle deaktiviert.</string>
     <string name="status_off_title">TapNap ist aus</string>
     <string name="status_off_body">Damit TapNap den Bildschirm sperren kann, musst du den Bedienungshilfen-Dienst von TapNap aktivieren.</string>
     <string name="status_stopped_title">TapNap wurde beendet</string>
@@ -75,6 +75,7 @@
     <string name="action_quick_settings">Schnelleinstellungen öffnen</string>
     <string name="action_recents">Zuletzt verwendete Apps</string>
     <string name="action_power_menu">Ein/Aus-Menü</string>
+    <string name="dialog_cancel">Abbrechen</string>
     <string name="dialog_close">Schließen</string>
 
     <!-- Practice pad -->

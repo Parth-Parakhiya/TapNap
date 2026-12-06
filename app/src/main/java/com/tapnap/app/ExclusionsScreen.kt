@@ -80,7 +80,7 @@ fun ExclusionsScreen(onBack: () -> Unit) {
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                 )
                 ListItem(
-                    headlineContent = { Text(stringResource(R.string.excluded_games)) },
+                    content = { Text(stringResource(R.string.excluded_games)) },
                     supportingContent = { Text(stringResource(R.string.excluded_games_sub)) },
                     trailingContent = { Switch(checked = ignoreGames, onCheckedChange = null) },
                     modifier = Modifier.toggleable(ignoreGames, role = Role.Switch) {
@@ -115,7 +115,7 @@ fun ExclusionsScreen(onBack: () -> Unit) {
                     val checked = coveredByGames || app.packageName in excluded
                     ListItem(
                         leadingContent = { AppIconImage(app.packageName) },
-                        headlineContent = { Text(app.label) },
+                        content = { Text(app.label) },
                         supportingContent = if (app.isGame) {
                             { Text(stringResource(R.string.excluded_is_game)) }
                         } else {

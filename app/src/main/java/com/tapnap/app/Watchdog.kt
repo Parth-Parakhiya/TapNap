@@ -12,6 +12,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.os.Build
 import android.app.Notification
 
 /**
@@ -50,7 +51,8 @@ object Watchdog {
         val prefs = Prefs.of(context)
         val state = state(context)
 
-        if (state == State.OK || !Prefs.remind(context)) {
+        // Before first-run setup is done, "off" is expected, not a problem.
+        if (state == State.OK || !Prefs.remind(context) || !Prefs.onboarded(context)) {
             context.getSystemService(NotificationManager::class.java).cancel(NOTIFICATION_ID)
             prefs.edit().putString(KEY_LAST_NOTIFIED, State.OK.name).apply()
             return
@@ -63,7 +65,10 @@ object Watchdog {
     }
 
     private fun notify(context: Context, state: State): Boolean {
-        if (context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) !=
+        // The runtime notification permission exists only on Android 13+;
+        // on 12/12L notifications are allowed by default.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) !=
             PackageManager.PERMISSION_GRANTED
         ) return false
 

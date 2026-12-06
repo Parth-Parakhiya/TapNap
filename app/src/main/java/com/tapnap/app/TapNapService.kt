@@ -74,6 +74,16 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
         }
     }
 
+    /** A launcher or game was installed/removed: forget what we cached about apps. */
+    private val packageReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            homeCandidatesCache = null
+            gameCache.clear()
+            homePackage = resolveHomePackage()
+            refresh()
+        }
+    }
+
     override fun onServiceConnected() {
         super.onServiceConnected()
         instance = this
@@ -91,10 +101,18 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
             addAction(Intent.ACTION_SCREEN_OFF)
             addAction(Intent.ACTION_USER_PRESENT)
         }
+        val packages = IntentFilter().apply {
+            addAction(Intent.ACTION_PACKAGE_ADDED)
+            addAction(Intent.ACTION_PACKAGE_REMOVED)
+            addAction(Intent.ACTION_PACKAGE_CHANGED)
+            addDataScheme("package")
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             registerReceiver(screenReceiver, filter, RECEIVER_NOT_EXPORTED)
+            registerReceiver(packageReceiver, packages, RECEIVER_NOT_EXPORTED)
         } else {
             registerReceiver(screenReceiver, filter)
+            registerReceiver(packageReceiver, packages)
         }
 
         Watchdog.schedule(this)
@@ -200,7 +218,7 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
             if (BuildConfig.DEBUG && Prefs.of(this).getBoolean("debug_dump", false)) {
                 log { "visible ids: ${visibleIds()}" }
             }
-            if (blocked != null && blocked.endsWith(":id/apps_view")) {
+            if (blocked != null && (blocked.endsWith(":id/apps_view") || blocked == LauncherGuard.APP_GRID)) {
                 QuickChecks.mark(this, QuickChecks.Item.DRAWER)
             }
             if (quiet && still && blocked == null) runFor(expected, taps)
@@ -255,10 +273,8 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
         // whatever is under the status bar (e.g. the ongoing-call chip).
         schedule(Prefs.timeout(this)) {
             stripTaps.reset()
-            when {
-                taps == 1 -> passThroughTap(x, y)
-                currentSurface() == Surface.APP -> runFor(Surface.APP, taps)
-            }
+            if (currentSurface() != Surface.APP) return@schedule
+            if (taps == 1) passThroughTap(x, y) else runFor(Surface.APP, taps)
         }
     }
 
@@ -347,6 +363,9 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
         val now = currentSurface()
         if (now != surface) {
             log { "surface $surface -> $now" }
+            // A pending action or status-bar pass-through belongs to the old
+            // surface; never let it fire on the new one.
+            cancelPending()
             screenTaps.reset()
             stripTaps.reset()
             surface = now
@@ -447,7 +466,7 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
             // newer SystemUI builds Quick Settings with Compose, and the id
             // lookup doesn't reach those nodes (verified on Pixel, Android 17).
             Surface.LOCK_SCREEN ->
-                findVisibleId(root, LOCK_SCREEN_BLOCKING_IDS.toSet()) ?: legacyShadeOpen(root)
+                findVisibleId(root, LOCK_SCREEN_BLOCKING_IDS) ?: legacyShadeOpen(root)
             Surface.APP -> null
         }
         if (reason != null) log { "blocked by $reason" }
@@ -527,6 +546,7 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
         handler.removeCallbacksAndMessages(null)
         Prefs.of(this).unregisterOnSharedPreferenceChangeListener(this)
         runCatching { unregisterReceiver(screenReceiver) }
+        runCatching { unregisterReceiver(packageReceiver) }
         watcher?.hide()
         strip?.hide()
         fade?.hide()
@@ -566,7 +586,7 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
          * events until it is open, so the swipe looks like a tap) and
          * PIN / pattern / password entry.
          */
-        private val LOCK_SCREEN_BLOCKING_IDS = listOf(
+        private val LOCK_SCREEN_BLOCKING_IDS = setOf(
             // The Quick Settings *tiles*, not their container: the container
             // stays "visible" while collapsed (Android 12–13 empty, Pixel on
             // Android 17 with one child), so only the tiles mean "shade open".
