@@ -23,7 +23,7 @@ Before each new release, raise `versionCode` (and usually `versionName`) in `app
 - **App or game:** App. **Free or paid:** Free
 - **Category:** Tools
 - **Contact email:** your developer email
-- **Privacy policy URL:** host `PRIVACY.md` publicly. A private GitHub repo won't work. Use GitHub Pages, a public gist or any web page.
+- **Privacy policy URL:** https://parth-parakhiya.github.io/TapNap/PRIVACY.html (served by GitHub Pages from `PRIVACY.md`; edit that file and push to update it)
 
 ### Store listing
 
