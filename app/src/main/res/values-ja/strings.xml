@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Status card -->
+    <string name="status_on_title">準備完了</string>
+    <string name="status_on_body">ホーム画面の空いている場所をダブルタップするとロックできます。</string>
+    <string name="status_paused_title">一時停止中</string>
+    <string name="status_paused_body">下の設定でホーム画面とロック画面の両方がオフになっています。</string>
+    <string name="status_off_title">TapNap はオフです</string>
+    <string name="status_off_body">画面をロックするには、TapNap のユーザー補助サービスをオンにする必要があります。</string>
+    <string name="status_stopped_title">TapNap が停止しました</string>
+    <string name="status_stopped_body">Android によって TapNap のサービスが停止されました。ユーザー補助の設定で TapNap をオフにしてから、もう一度オンにしてください。</string>
+    <string name="status_off_button">ユーザー補助の設定を開く</string>
+    <string name="status_off_steps">ユーザー補助 → TapNap → TapNap を使用</string>
+
+    <!-- Conflict -->
+    <string name="conflict_title">別のダブルタップ アプリがオンになっています</string>
+    <string name="conflict_body">ダブルタップ アプリを 2 つ使うと、1 回のタップが 2 回実行されます。もう一方のアプリのユーザー補助サービスをオフにしてください。</string>
+    <string name="conflict_button">ユーザー補助の設定を開く</string>
+
+    <!-- Quick check -->
+    <string name="check_title">簡易チェック</string>
+    <string name="check_body">それぞれ 1 回ずつ試してください。TapNap が自動でチェックを付けます。Android のアップデートで TapNap が利用する画面が変わることがあるため、アップデート後にも再度確認します。</string>
+    <string name="check_home">ホーム画面をダブルタップする</string>
+    <string name="check_lock_screen">画面をオンにしてロック画面をダブルタップする</string>
+    <string name="check_drawer">アプリドロワーを開き、空いている場所をダブルタップする（ロックされなければ OK）</string>
+    <string name="check_dismiss">次のアップデートまで非表示にする</string>
+
+    <!-- Where -->
+    <string name="section_where">場所</string>
+    <string name="setting_home">ホーム画面</string>
+    <string name="setting_home_sub">空いている場所をダブルタップ</string>
+    <string name="setting_lock_screen">ロック画面</string>
+    <string name="setting_lock_screen_sub">ダブルタップで画面をもう一度オフにします</string>
+    <string name="setting_status_bar">アプリ内のステータスバー</string>
+    <string name="setting_status_bar_sub">どのアプリでも、ステータスバーをダブルタップしてロックできます。下にスワイプすると通常どおり通知が開きます。</string>
+    <string name="setting_excluded">除外するアプリ</string>
+    <string name="setting_excluded_none">なし</string>
+    <string name="setting_excluded_games">ゲーム</string>
+    <plurals name="setting_excluded_count">
+        <item quantity="other">%1$d 個のアプリ</item>
+    </plurals>
+    <plurals name="setting_excluded_games_and">
+        <item quantity="other">ゲームと %1$d 個のアプリ</item>
+    </plurals>
+
+    <!-- Exclusions screen -->
+    <string name="excluded_intro">これらのアプリを開いている間は、ステータスバーのダブルタップがオフになります。</string>
+    <string name="excluded_games">すべてのゲーム</string>
+    <string name="excluded_games_sub">ゲームは画面上部をよく使うため</string>
+    <string name="excluded_search">アプリを検索</string>
+    <string name="excluded_is_game">ゲーム</string>
+    <string name="back">戻る</string>
+
+    <!-- Actions -->
+    <string name="section_actions">操作</string>
+    <string name="setting_double_action">ホーム画面のダブルタップ</string>
+    <string name="setting_triple_action">トリプルタップ</string>
+    <string name="setting_triple_hint">3 回目のタップがあるか少し待ってからダブルタップを実行します</string>
+    <string name="setting_haptics">バイブレーション</string>
+    <string name="setting_haptics_sub">操作を実行したときに短く振動します</string>
+    <string name="setting_fade">ロック前にフェード</string>
+    <string name="setting_fade_sub">標準の操作のように、すばやく黒くフェードします</string>
+    <string name="setting_speed">タップの速さ</string>
+    <string name="setting_speed_value">%1$d ミリ秒</string>
+    <string name="setting_speed_fast">速いタップ</string>
+    <string name="setting_speed_slow">ゆるめ</string>
+
+    <string name="action_none">何もしない</string>
+    <string name="action_lock">画面をロック</string>
+    <string name="action_screenshot">スクリーンショットを撮る</string>
+    <string name="action_flashlight">ライトのオン / オフ</string>
+    <string name="action_notifications">通知を開く</string>
+    <string name="action_quick_settings">クイック設定を開く</string>
+    <string name="action_recents">最近使ったアプリ</string>
+    <string name="action_power_menu">電源メニュー</string>
+    <string name="dialog_close">閉じる</string>
+
+    <!-- Practice pad -->
+    <string name="section_practice">練習</string>
+    <string name="practice_sub">パッドをダブルタップして速さを確認できます。スマートフォンはロックされません。</string>
+    <string name="practice_idle">ここをダブルタップ</string>
+    <string name="practice_waiting">もう一度タップ…</string>
+    <string name="practice_hit">ダブルタップとして認識されます\nタップの間隔: %1$d ミリ秒</string>
+    <string name="practice_slow">遅すぎます（%1$d ミリ秒）\n速くタップするか、タップの速さの設定を上げてください</string>
+
+    <!-- More -->
+    <string name="section_more">その他</string>
+    <string name="setting_remind">TapNap が停止したら通知する</string>
+    <string name="setting_remind_sub">Android によってサービスがオフにされたときに通知します</string>
+    <string name="more_tile">クイック設定タイル</string>
+    <string name="more_tile_sub">通知シェードからロック</string>
+    <string name="more_tile_btn">追加</string>
+    <string name="more_lock">ロックをテスト</string>
+    <string name="more_lock_sub">今すぐスマートフォンをロックします</string>
+    <string name="more_lock_btn">ロック</string>
+
+    <string name="privacy_note">TapNap が確認するのは、表示中の画面やアプリと、操作がタップかスワイプかだけです。画面の内容を読み取ったり、保存したり、送信したりすることはなく、インターネットにもアクセスしません。</string>
+
+    <!-- Accessibility disclosure -->
+    <string name="disclosure_title">TapNap をオンにする前に</string>
+    <string name="disclosure_intro">TapNap は Android のユーザー補助サービス API を使用します。アプリがホーム画面のダブルタップを検出してスマートフォンをロックするには、この方法しかありません。</string>
+    <string name="disclosure_uses">この権限により、TapNap は前面に表示されている画面（ホーム画面、ロック画面、他のアプリ）を確認し、指が画面に触れたことと、それがタップかスワイプかを検出します。そのうえで、画面のロックなど、選択した操作を実行します。</string>
+    <string name="disclosure_apps">ステータスバーのダブルタップをオンにすると、除外したアプリをスキップするために、開いているアプリも確認します。また、ステータスバーへの 1 回のタップはそのままアプリに渡します。</string>
+    <string name="disclosure_never">TapNap は画面上のテキストを読み取りません。個人データの収集、保存、共有は行わず、インターネットにもアクセスしません。</string>
+    <string name="disclosure_agree">同意して続ける</string>
+    <string name="disclosure_decline">後で</string>
+
+    <!-- Onboarding -->
+    <string name="onb_welcome_title">ダブルタップでロック</string>
+    <string name="onb_welcome_body">ホーム画面の空いている場所をダブルタップすると、スマートフォンをロックできます。ロック画面をダブルタップすると、画面がもう一度オフになります。指紋認証と顔認証によるロック解除はこれまでどおり使えます。</string>
+    <string name="onb_start">始める</string>
+    <string name="onb_turn_on_title">TapNap をオンにする</string>
+    <string name="onb_turn_on_1">[ユーザー補助の設定を開く] をタップ</string>
+    <string name="onb_turn_on_2">TapNap を探します（[ダウンロードしたアプリ] にある場合があります）</string>
+    <string name="onb_turn_on_3">[TapNap を使用] をオンにして確定</string>
+    <string name="onb_turn_on_waiting">TapNap がオンになるのを待っています…</string>
+    <string name="onb_turn_on_done">TapNap はオンです</string>
+    <string name="onb_later">後で</string>
+    <string name="onb_try_title">試してみる</string>
+    <string name="onb_try_body">ホーム画面に移動して、空いている場所をダブルタップしてください。先に練習したい場合は、下のパッドをダブルタップしてください。</string>
+    <string name="onb_try_more">操作、タップの速さ、ステータスバーのダブルタップなどは TapNap の設定で変更できます。</string>
+    <string name="onb_done">完了</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel">サービスの状態</string>
+    <string name="notif_off_title">TapNap がオフになっています</string>
+    <string name="notif_off_text">TapNap をもう一度オンにするまで、ダブルタップは使えません。タップして修正してください。</string>
+    <string name="notif_stopped_title">TapNap が動作していません</string>
+    <string name="notif_stopped_text">Android によって TapNap のサービスが停止されました。タップしてから、ユーザー補助の設定で TapNap をオフにし、もう一度オンにしてください。</string>
+
+    <!-- System surfaces -->
+    <string name="tile_label">画面をロック</string>
+    <string name="accessibility_description">ホーム画面をダブルタップしたときに画面をロックし、ロック画面をダブルタップしたときに画面をオフにし、選択したその他の操作を実行できるようにします。ステータスバーのダブルタップをオンにすると、除外したアプリをスキップするために、開いているアプリも確認します。TapNap が確認するのは、表示中の画面やアプリと、操作がタップかスワイプかだけです。画面の内容を読み取ったり、保存したり、送信したりすることはありません。</string>
+    <string name="toast_enable_service">TapNap: 先にユーザー補助の設定でサービスをオンにしてください</string>
+</resources>

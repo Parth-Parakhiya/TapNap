@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">TapNap</string>
+    <string name="app_name" translatable="false">TapNap</string>
 
     <!-- Status card -->
     <string name="status_on_title">Ready</string>
@@ -33,6 +33,27 @@
     <string name="setting_home_sub">Double-tap any empty spot</string>
     <string name="setting_lock_screen">Lock screen</string>
     <string name="setting_lock_screen_sub">Double-tap turns the display back off</string>
+    <string name="setting_status_bar">Status bar in apps</string>
+    <string name="setting_status_bar_sub">Double-tap the status bar to lock from inside any app. Swiping down still opens notifications.</string>
+    <string name="setting_excluded">Excluded apps</string>
+    <string name="setting_excluded_none">None</string>
+    <string name="setting_excluded_games">Games</string>
+    <plurals name="setting_excluded_count">
+        <item quantity="one">%1$d app</item>
+        <item quantity="other">%1$d apps</item>
+    </plurals>
+    <plurals name="setting_excluded_games_and">
+        <item quantity="one">Games and %1$d app</item>
+        <item quantity="other">Games and %1$d apps</item>
+    </plurals>
+
+    <!-- Exclusions screen -->
+    <string name="excluded_intro">The status-bar double-tap is turned off while these apps are open.</string>
+    <string name="excluded_games">All games</string>
+    <string name="excluded_games_sub">Games often use the top of the screen</string>
+    <string name="excluded_search">Search apps</string>
+    <string name="excluded_is_game">Game</string>
+    <string name="back">Back</string>
 
     <!-- Actions -->
     <string name="section_actions">Actions</string>
@@ -41,6 +62,8 @@
     <string name="setting_triple_hint">Double-tap waits a moment to see if a third tap follows</string>
     <string name="setting_haptics">Vibrate</string>
     <string name="setting_haptics_sub">A short tick when an action runs</string>
+    <string name="setting_fade">Fade before locking</string>
+    <string name="setting_fade_sub">A quick fade to black, like a built-in gesture</string>
     <string name="setting_speed">Tap speed</string>
     <string name="setting_speed_value">%1$d ms</string>
     <string name="setting_speed_fast">Quicker taps</string>
@@ -75,15 +98,32 @@
     <string name="more_lock_sub">Locks your phone right now</string>
     <string name="more_lock_btn">Lock</string>
 
-    <string name="privacy_note">TapNap only checks which screen is showing and whether a touch was a tap or a swipe. It never reads, saves or sends anything on your screen, and has no internet access.</string>
+    <string name="privacy_note">TapNap only checks which screen or app is showing and whether a touch was a tap or a swipe. It never reads, saves or sends anything on your screen, and has no internet access.</string>
 
     <!-- Accessibility disclosure (shown before opening accessibility settings) -->
     <string name="disclosure_title">Before you turn on TapNap</string>
     <string name="disclosure_intro">TapNap uses Android\'s Accessibility Service API. This is the only way Android lets an app notice double-taps on your home screen and lock your phone.</string>
     <string name="disclosure_uses">With this permission, TapNap checks which screen is in front (home screen, lock screen or another app), notices when your finger touches the screen, and sees whether a touch was a tap or a swipe. It then runs the action you chose, such as locking the screen.</string>
+    <string name="disclosure_apps">If you turn on the status-bar double-tap, TapNap also checks which app is open, so it can skip apps you exclude, and passes single status-bar taps through to the app.</string>
     <string name="disclosure_never">TapNap does not read text on your screen. It does not collect, store or share any personal data, and it has no internet access.</string>
     <string name="disclosure_agree">Agree and continue</string>
     <string name="disclosure_decline">Not now</string>
+
+    <!-- Onboarding -->
+    <string name="onb_welcome_title">Double-tap to lock</string>
+    <string name="onb_welcome_body">Lock your phone by double-tapping any empty spot on your home screen. Double-tap the lock screen to turn the display back off. Fingerprint and face unlock keep working.</string>
+    <string name="onb_start">Get started</string>
+    <string name="onb_turn_on_title">Turn on TapNap</string>
+    <string name="onb_turn_on_1">Tap “Open accessibility settings”</string>
+    <string name="onb_turn_on_2">Find TapNap. It may be under Downloaded apps.</string>
+    <string name="onb_turn_on_3">Turn on “Use TapNap” and confirm</string>
+    <string name="onb_turn_on_waiting">Waiting for TapNap to be turned on…</string>
+    <string name="onb_turn_on_done">TapNap is on</string>
+    <string name="onb_later">Later</string>
+    <string name="onb_try_title">Try it</string>
+    <string name="onb_try_body">Go to your home screen and double-tap an empty spot. Want to practise first? Double-tap the pad below.</string>
+    <string name="onb_try_more">Actions, tap speed, the status-bar double-tap and more are in TapNap\'s settings.</string>
+    <string name="onb_done">Done</string>
 
     <!-- Notifications -->
     <string name="notif_channel">Service status</string>
@@ -94,6 +134,6 @@
 
     <!-- System surfaces -->
     <string name="tile_label">Lock screen</string>
-    <string name="accessibility_description">Lets TapNap lock your screen when you double-tap your home screen, turn the display off when you double-tap the lock screen, and run any other tap action you choose. TapNap only checks which screen is showing and whether a touch was a tap or a swipe. It never reads, saves or sends anything on your screen.</string>
+    <string name="accessibility_description">Lets TapNap lock your screen when you double-tap your home screen, turn the display off when you double-tap the lock screen, and run any other tap action you choose. If you turn on the status-bar double-tap, TapNap also checks which app is open so it can skip excluded apps. TapNap only checks which screen or app is showing and whether a touch was a tap or a swipe. It never reads, saves or sends anything on your screen.</string>
     <string name="toast_enable_service">TapNap: turn on the service in Accessibility settings first</string>
 </resources>

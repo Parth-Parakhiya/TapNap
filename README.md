@@ -6,11 +6,15 @@ Built for Pixel phones, which don't have this gesture built in. Requires Android
 
 ## Features
 
-- **Double-tap anywhere empty on the home screen.** No widget needed. Taps in the app drawer, recent apps, on icons and after swipes are ignored.
+- **Double-tap anywhere empty on the home screen.** No widget needed. Taps in the app drawer, recent apps, on icons and after swipes are ignored, on the Pixel Launcher and (via a launcher-independent app-grid detector) on other launchers.
 - **Double-tap the lock screen** to turn the display off without unlocking. Ignored when the PIN screen, notification shade, camera or a call is showing.
+- **Double-tap the status bar inside any app** (optional, off by default). Swiping down still opens the shade; single taps pass through to the status bar (e.g. the call chip). Games and chosen apps can be excluded.
 - **Choose the action:** lock (default), screenshot, flashlight, notifications, Quick Settings, recent apps or power menu.
 - **Optional triple-tap** for a second action.
-- **Quick Settings tile**, haptic feedback, adjustable tap speed and a practice pad.
+- **Quick Settings tile**, haptic feedback, a fade-to-black lock animation, adjustable tap speed and a practice pad.
+- **First-run setup** that explains the accessibility permission before asking for it.
+- **Languages:** English, Spanish, German, French, Brazilian Portuguese, Hindi and Japanese, with Android 13's per-app language picker.
+- **Settings backup** through Android's own backup.
 - **After-update check:** after each Android update, a short checklist confirms everything still works.
 - **Reminder** if Android turns the accessibility service off.
 
@@ -21,7 +25,8 @@ Android only lets apps watch for taps and lock the screen through an accessibili
 - **Seeing touches:** while the home or lock screen is showing, `TouchWatcher` keeps a 1×1 px invisible window with `FLAG_WATCH_OUTSIDE_TOUCH`. Android tells it each time a finger goes down anywhere else, without blocking the touch or revealing where it landed.
 - **Counting taps:** `TapSequenceDetector` counts the touches. It's pure Kotlin and unit tested.
 - **Spotting swipes and icon taps:** if the launcher or System UI reports a click, scroll or screen change between touches, the touch was a swipe or an icon tap, not a tap on empty space.
-- **Blocked screens:** some screens look like the home or lock screen but must never trigger an action. TapNap recognises them by Pixel-internal view names (`apps_view`, `overview_panel`, `quick_settings_container`, `keyguard_security_container`, …). Android updates may rename these, which is why the after-update check exists.
+- **Inside apps:** `StatusBarStrip` covers just the status bar (only while it's visible) and classifies its own touches with `StripGesture`. A lone tap is re-dispatched with `dispatchGesture` so it still reaches what's underneath.
+- **Blocked screens:** some screens look like the home or lock screen but must never trigger an action. TapNap recognises them by Pixel-internal view names (`apps_view`, `overview_panel`, `quick_settings_container`, `keyguard_security_container`, …), plus `LauncherGuard`'s generic rule that any large scrolling grid is an app drawer. Android updates may rename these, which is why the after-update check exists.
 - **Locking:** `GLOBAL_ACTION_LOCK_SCREEN` behaves like the power button, so biometrics keep working.
 
 ## Building

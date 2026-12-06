@@ -39,15 +39,19 @@ Before each new release, raise `versionCode` (and usually `versionName`) in `app
 > • Smart about mistakes: taps in the app drawer, recent apps, on icons or after swipes are ignored.
 > • Pick the action: lock, screenshot, flashlight, notifications, Quick Settings, recent apps or power menu.
 > • Optional triple-tap for a second action.
+> • Optional: double-tap the status bar to lock from inside any app. Games and apps you choose are excluded.
+> • Works with the Pixel Launcher and other launchers.
 > • Quick Settings tile, haptic feedback, adjustable tap speed and a practice pad.
 > • Tells you if Android ever switches it off.
 >
 > Private by design: no internet access, no ads, no data collection. TapNap uses Android's Accessibility Service only to detect taps on the home and lock screens and to lock your phone. It never reads what's on your screen.
 
-**Graphics you still need:**
-- **512×512 icon:** export it from the adaptive icon in Android Studio (Image Asset → Launcher icon).
-- **1024×500 feature graphic.**
-- **At least 2 phone screenshots.**
+**Graphics (ready in `store/`):**
+- `store/icon-512.png`: 512×512 app icon
+- `store/feature-graphic-1024x500.png`: feature graphic
+- `store/screenshots/`: 5 phone screenshots (welcome, privacy, try it, ready, actions)
+
+**Translations:** the app ships in English, Spanish, German, French, Portuguese (Brazil), Hindi and Japanese. Add translated store listings in Play Console for the same languages.
 
 ## 4. App content forms
 
@@ -60,7 +64,8 @@ Suggested answers:
 - **Core functionality that requires the API:**
   > TapNap's only purpose is to let users lock their phone, or run another action they choose, by double-tapping the home screen or lock screen. Android provides no other API for detecting taps on the launcher or locking the screen without Device Admin (which disables biometric unlock). The service uses a 1×1 pixel accessibility overlay with FLAG_WATCH_OUTSIDE_TOUCH to receive touch-down events, window state events to know whether the home or lock screen is in front, and performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN) to lock.
 - **Data accessed:**
-  > Window type and package of the foreground window, view IDs of specific system views (to avoid acting in the app drawer, recents, notification shade or PIN entry), and click/scroll event types. No on-screen text is read. Nothing is stored or transmitted; the app has no INTERNET permission.
+  > Window type and package name of the foreground window (package name is used only to recognise the launcher, and, if the user turns on the optional status-bar double-tap, to skip games and user-excluded apps), view IDs of specific system views (to avoid acting in the app drawer, recents, notification shade or PIN entry), and click/scroll event types. No on-screen text is read. Nothing is stored or transmitted; the app has no INTERNET permission.
+- **Gestures:** the service declares `canPerformGestures` only to re-dispatch a single tap on the optional status-bar strip to the app underneath, so the strip never blocks status-bar controls.
 - **Video:** Google will likely ask for a short screen recording showing the disclosure, enabling the service and the double-tap working.
 
 ### Data safety
@@ -76,7 +81,14 @@ Suggested answers:
 - **Target audience:** 18+ (simplest; not designed for children).
 - **Government / financial / health features:** None.
 
-## 5. Release
+## 5. Reduce review risk
+
+Accessibility apps that aren't accessibility tools get close review, and each extra capability adds questions. Before investing in the store listing:
+
+1. Upload the bundle to an **Internal testing** track first. Policy review starts there, so you learn Google's verdict early.
+2. If the review objects to the in-app status-bar feature, you can ship without it. It's off by default and self-contained (`StatusBarStrip`, `isExcluded`, `canPerformGestures`), so it can be removed or hidden behind a build flag.
+
+## 6. Release
 
 1. **Internal testing:** upload the `.aab` to an Internal testing track first and install it from Play on your own phone.
 2. **Production:** promote it once you've confirmed it works. New developer accounts may need a closed test with testers for a set period before production. Check Play Console's current requirements.

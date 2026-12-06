@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Back up only TapNap's settings, so they come back on a new phone. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="sharedpref" path="tapnap.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="sharedpref" path="tapnap.xml" />
+    </device-transfer>
+</data-extraction-rules>

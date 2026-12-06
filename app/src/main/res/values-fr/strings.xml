@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Status card -->
+    <string name="status_on_title">Prêt</string>
+    <string name="status_on_body">Appuyez deux fois sur un espace vide de l\'écran d\'accueil pour verrouiller.</string>
+    <string name="status_paused_title">En pause</string>
+    <string name="status_paused_body">L\'écran d\'accueil et l\'écran de verrouillage sont désactivés ci-dessous.</string>
+    <string name="status_off_title">TapNap est désactivé</string>
+    <string name="status_off_body">Pour que TapNap puisse verrouiller l\'écran, Android vous demande d\'activer son service d\'accessibilité.</string>
+    <string name="status_stopped_title">TapNap s\'est arrêté</string>
+    <string name="status_stopped_body">Android a arrêté le service de TapNap. Désactivez puis réactivez TapNap dans les paramètres d\'accessibilité.</string>
+    <string name="status_off_button">Ouvrir les paramètres d\'accessibilité</string>
+    <string name="status_off_steps">Accessibilité → TapNap → Utiliser TapNap</string>
+
+    <!-- Conflict -->
+    <string name="conflict_title">Une autre app de double appui est active</string>
+    <string name="conflict_body">Avec deux apps de double appui, chaque appui est déclenché deux fois. Désactivez le service d\'accessibilité de l\'autre app.</string>
+    <string name="conflict_button">Ouvrir les paramètres d\'accessibilité</string>
+
+    <!-- Quick check -->
+    <string name="check_title">Vérification rapide</string>
+    <string name="check_body">Essayez chacune de ces actions une fois. TapNap les coche automatiquement. Il vous le redemande après chaque mise à jour d\'Android, car celles-ci peuvent modifier les écrans sur lesquels TapNap s\'appuie.</string>
+    <string name="check_home">Appuyez deux fois sur l\'écran d\'accueil</string>
+    <string name="check_lock_screen">Réveillez le téléphone et appuyez deux fois sur l\'écran de verrouillage</string>
+    <string name="check_drawer">Ouvrez le panneau des applications et appuyez deux fois sur un espace vide. Le téléphone ne doit pas se verrouiller.</string>
+    <string name="check_dismiss">Masquer jusqu\'à la prochaine mise à jour</string>
+
+    <!-- Where -->
+    <string name="section_where">Où</string>
+    <string name="setting_home">Écran d\'accueil</string>
+    <string name="setting_home_sub">Appuyez deux fois sur un espace vide</string>
+    <string name="setting_lock_screen">Écran de verrouillage</string>
+    <string name="setting_lock_screen_sub">Un double appui éteint à nouveau l\'écran</string>
+    <string name="setting_status_bar">Barre d\'état dans les apps</string>
+    <string name="setting_status_bar_sub">Appuyez deux fois sur la barre d\'état pour verrouiller depuis n\'importe quelle app. Balayer vers le bas ouvre toujours les notifications.</string>
+    <string name="setting_excluded">Apps exclues</string>
+    <string name="setting_excluded_none">Aucune</string>
+    <string name="setting_excluded_games">Jeux</string>
+    <plurals name="setting_excluded_count">
+        <item quantity="one">%1$d app</item>
+        <item quantity="other">%1$d apps</item>
+    </plurals>
+    <plurals name="setting_excluded_games_and">
+        <item quantity="one">Jeux et %1$d app</item>
+        <item quantity="other">Jeux et %1$d apps</item>
+    </plurals>
+
+    <!-- Exclusions screen -->
+    <string name="excluded_intro">Le double appui sur la barre d\'état est désactivé lorsque ces apps sont ouvertes.</string>
+    <string name="excluded_games">Tous les jeux</string>
+    <string name="excluded_games_sub">Les jeux utilisent souvent le haut de l\'écran</string>
+    <string name="excluded_search">Rechercher des apps</string>
+    <string name="excluded_is_game">Jeu</string>
+    <string name="back">Retour</string>
+
+    <!-- Actions -->
+    <string name="section_actions">Actions</string>
+    <string name="setting_double_action">Double appui sur l\'écran d\'accueil</string>
+    <string name="setting_triple_action">Triple appui</string>
+    <string name="setting_triple_hint">Le double appui attend un instant au cas où un troisième appui suivrait</string>
+    <string name="setting_haptics">Vibrer</string>
+    <string name="setting_haptics_sub">Une courte vibration quand une action s\'exécute</string>
+    <string name="setting_fade">Fondu avant le verrouillage</string>
+    <string name="setting_fade_sub">Un fondu rapide au noir, comme un geste intégré</string>
+    <string name="setting_speed">Vitesse d\'appui</string>
+    <string name="setting_speed_value">%1$d ms</string>
+    <string name="setting_speed_fast">Appuis plus rapides</string>
+    <string name="setting_speed_slow">Plus tolérant</string>
+
+    <string name="action_none">Rien</string>
+    <string name="action_lock">Verrouiller l\'écran</string>
+    <string name="action_screenshot">Faire une capture d\'écran</string>
+    <string name="action_flashlight">Lampe de poche oui/non</string>
+    <string name="action_notifications">Ouvrir les notifications</string>
+    <string name="action_quick_settings">Ouvrir les Réglages rapides</string>
+    <string name="action_recents">Applis récentes</string>
+    <string name="action_power_menu">Menu Marche/Arrêt</string>
+    <string name="dialog_close">Fermer</string>
+
+    <!-- Practice pad -->
+    <string name="section_practice">S\'entraîner</string>
+    <string name="practice_sub">Appuyez deux fois sur la zone pour tester votre vitesse. Le téléphone ne se verrouille pas.</string>
+    <string name="practice_idle">Appuyez deux fois ici</string>
+    <string name="practice_waiting">Appuyez encore…</string>
+    <string name="practice_hit">Ce serait pris en compte\n%1$d ms entre les appuis</string>
+    <string name="practice_slow">Trop lent (%1$d ms)\nAppuyez plus vite ou augmentez la vitesse d\'appui</string>
+
+    <!-- More -->
+    <string name="section_more">Plus</string>
+    <string name="setting_remind">Me prévenir si TapNap s\'arrête</string>
+    <string name="setting_remind_sub">Envoie une notification si Android désactive le service</string>
+    <string name="more_tile">Bloc Réglages rapides</string>
+    <string name="more_tile_sub">Verrouillez depuis le volet des notifications</string>
+    <string name="more_tile_btn">Ajouter</string>
+    <string name="more_lock">Tester le verrouillage</string>
+    <string name="more_lock_sub">Verrouille le téléphone immédiatement</string>
+    <string name="more_lock_btn">Verrouiller</string>
+
+    <string name="privacy_note">TapNap vérifie seulement quel écran ou quelle app est affiché et si un contact était un appui ou un balayage. Il ne lit, n\'enregistre et n\'envoie jamais le contenu de votre écran, et n\'a pas accès à Internet.</string>
+
+    <!-- Accessibility disclosure -->
+    <string name="disclosure_title">Avant d\'activer TapNap</string>
+    <string name="disclosure_intro">TapNap utilise l\'API du service d\'accessibilité d\'Android. C\'est le seul moyen, sur Android, pour qu\'une app détecte un double appui sur l\'écran d\'accueil et verrouille le téléphone.</string>
+    <string name="disclosure_uses">Avec cette autorisation, TapNap vérifie quel écran est au premier plan (écran d\'accueil, écran de verrouillage ou une autre app), détecte quand votre doigt touche l\'écran et s\'il s\'agissait d\'un appui ou d\'un balayage. Il exécute ensuite l\'action choisie, par exemple verrouiller l\'écran.</string>
+    <string name="disclosure_apps">Si vous activez le double appui sur la barre d\'état, TapNap vérifie aussi quelle app est ouverte, afin d\'ignorer les apps exclues, et transmet les appuis simples sur la barre d\'état à l\'app.</string>
+    <string name="disclosure_never">TapNap ne lit pas le texte affiché à l\'écran. Il ne collecte, ne stocke et ne partage aucune donnée personnelle, et n\'a pas accès à Internet.</string>
+    <string name="disclosure_agree">Accepter et continuer</string>
+    <string name="disclosure_decline">Pas maintenant</string>
+
+    <!-- Onboarding -->
+    <string name="onb_welcome_title">Double appui pour verrouiller</string>
+    <string name="onb_welcome_body">Verrouillez votre téléphone en appuyant deux fois sur un espace vide de l\'écran d\'accueil. Appuyez deux fois sur l\'écran de verrouillage pour éteindre à nouveau l\'écran. Le déverrouillage par empreinte et par reconnaissance faciale continue de fonctionner.</string>
+    <string name="onb_start">Commencer</string>
+    <string name="onb_turn_on_title">Activer TapNap</string>
+    <string name="onb_turn_on_1">Appuyez sur « Ouvrir les paramètres d\'accessibilité »</string>
+    <string name="onb_turn_on_2">Recherchez TapNap. Il se trouve peut-être dans « Applications téléchargées ».</string>
+    <string name="onb_turn_on_3">Activez « Utiliser TapNap » et confirmez</string>
+    <string name="onb_turn_on_waiting">En attente de l\'activation de TapNap…</string>
+    <string name="onb_turn_on_done">TapNap est activé</string>
+    <string name="onb_later">Plus tard</string>
+    <string name="onb_try_title">Essayez</string>
+    <string name="onb_try_body">Allez sur l\'écran d\'accueil et appuyez deux fois sur un espace vide. Vous voulez d\'abord vous entraîner ? Appuyez deux fois sur la zone ci-dessous.</string>
+    <string name="onb_try_more">Les actions, la vitesse d\'appui, le double appui sur la barre d\'état et plus encore se trouvent dans les paramètres de TapNap.</string>
+    <string name="onb_done">Terminé</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel">État du service</string>
+    <string name="notif_off_title">TapNap est désactivé</string>
+    <string name="notif_off_text">Le double appui ne fonctionnera pas tant que TapNap ne sera pas réactivé. Appuyez pour corriger.</string>
+    <string name="notif_stopped_title">TapNap ne fonctionne plus</string>
+    <string name="notif_stopped_text">Android a arrêté le service de TapNap. Appuyez ici, puis désactivez et réactivez TapNap dans les paramètres d\'accessibilité.</string>
+
+    <!-- System surfaces -->
+    <string name="tile_label">Verrouiller l\'écran</string>
+    <string name="accessibility_description">Permet à TapNap de verrouiller l\'écran quand vous appuyez deux fois sur l\'écran d\'accueil, d\'éteindre l\'écran quand vous appuyez deux fois sur l\'écran de verrouillage, et d\'exécuter toute autre action choisie. Si vous activez le double appui sur la barre d\'état, TapNap vérifie aussi quelle app est ouverte afin d\'ignorer les apps exclues. TapNap vérifie seulement quel écran ou quelle app est affiché et si un contact était un appui ou un balayage. Il ne lit, n\'enregistre et n\'envoie jamais le contenu de votre écran.</string>
+    <string name="toast_enable_service">TapNap : activez d\'abord le service dans les paramètres d\'accessibilité</string>
+</resources>

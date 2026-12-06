@@ -66,6 +66,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
@@ -82,12 +83,15 @@ fun TapNapScreen(
     onLockNow: () -> Unit,
     onRemindChanged: (Boolean) -> Unit,
     onDismissChecks: () -> Unit,
+    onOpenExclusions: () -> Unit,
 ) {
     val context = LocalContext.current
     val prefs = remember { Prefs.of(context) }
     var homeEnabled by remember { mutableStateOf(Prefs.homeEnabled(context)) }
     var lockScreenEnabled by remember { mutableStateOf(Prefs.lockScreen(context)) }
+    var statusBar by remember { mutableStateOf(Prefs.statusBar(context)) }
     var haptics by remember { mutableStateOf(Prefs.haptics(context)) }
+    var fade by remember { mutableStateOf(Prefs.fade(context)) }
     var remind by remember { mutableStateOf(Prefs.remind(context)) }
     var timeout by remember { mutableIntStateOf(Prefs.timeout(context).toInt()) }
     var doubleAction by remember { mutableStateOf(Prefs.doubleAction(context)) }
@@ -153,6 +157,28 @@ fun TapNapScreen(
                     lockScreenEnabled = it
                     prefs.edit().putBoolean(Prefs.KEY_LOCK_SCREEN, it).apply()
                 }
+                SwitchRow(
+                    title = stringResource(R.string.setting_status_bar),
+                    subtitle = stringResource(R.string.setting_status_bar_sub),
+                    checked = statusBar,
+                ) {
+                    statusBar = it
+                    prefs.edit().putBoolean(Prefs.KEY_STATUS_BAR, it).apply()
+                }
+                if (statusBar) {
+                    val excludedCount = Prefs.excludedApps(context).size
+                    PickerRow(
+                        title = stringResource(R.string.setting_excluded),
+                        value = when {
+                            Prefs.ignoreGames(context) && excludedCount > 0 ->
+                                pluralStringResource(R.plurals.setting_excluded_games_and, excludedCount, excludedCount)
+                            Prefs.ignoreGames(context) -> stringResource(R.string.setting_excluded_games)
+                            excludedCount > 0 -> pluralStringResource(R.plurals.setting_excluded_count, excludedCount, excludedCount)
+                            else -> stringResource(R.string.setting_excluded_none)
+                        },
+                        onClick = onOpenExclusions,
+                    )
+                }
             }
 
             Section(stringResource(R.string.section_actions)) {
@@ -178,6 +204,14 @@ fun TapNapScreen(
                 ) {
                     haptics = it
                     prefs.edit().putBoolean(Prefs.KEY_HAPTICS, it).apply()
+                }
+                SwitchRow(
+                    title = stringResource(R.string.setting_fade),
+                    subtitle = stringResource(R.string.setting_fade_sub),
+                    checked = fade,
+                ) {
+                    fade = it
+                    prefs.edit().putBoolean(Prefs.KEY_FADE, it).apply()
                 }
                 SpeedSlider(timeout) {
                     timeout = it
@@ -407,20 +441,25 @@ private fun NoticeCard(
 
 // ---- Dialogs ----------------------------------------------------------------
 
+/** What TapNap's accessibility access is used for. Shown before the user turns it on. */
+@Composable
+internal fun DisclosureBody() {
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(stringResource(R.string.disclosure_intro))
+        Text(stringResource(R.string.disclosure_uses))
+        Text(stringResource(R.string.disclosure_apps))
+        Text(stringResource(R.string.disclosure_never))
+    }
+}
+
 /** Prominent disclosure shown before sending the user to accessibility settings. */
 @Composable
-private fun DisclosureDialog(onAgree: () -> Unit, onDecline: () -> Unit) {
+internal fun DisclosureDialog(onAgree: () -> Unit, onDecline: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDecline,
         icon = { Icon(Icons.Filled.Info, contentDescription = null) },
         title = { Text(stringResource(R.string.disclosure_title)) },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(stringResource(R.string.disclosure_intro))
-                Text(stringResource(R.string.disclosure_uses))
-                Text(stringResource(R.string.disclosure_never))
-            }
-        },
+        text = { DisclosureBody() },
         confirmButton = {
             TextButton(onClick = onAgree) { Text(stringResource(R.string.disclosure_agree)) }
         },
@@ -605,7 +644,7 @@ private sealed interface PadState {
 
 /** Uses the same timing rule as the real detector so users can tune the speed. */
 @Composable
-private fun PracticePad(timeoutMs: Int) {
+internal fun PracticePad(timeoutMs: Int) {
     var lastDownAt by remember { mutableLongStateOf(0L) }
     var state by remember { mutableStateOf<PadState>(PadState.Idle) }
 

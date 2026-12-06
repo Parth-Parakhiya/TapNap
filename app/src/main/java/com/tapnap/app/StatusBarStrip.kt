@@ -1,0 +1,100 @@
+package com.tapnap.app
+
+import android.accessibilityservice.AccessibilityService
+import android.annotation.SuppressLint
+import android.content.Context
+import android.graphics.PixelFormat
+import android.view.Gravity
+import android.view.MotionEvent
+import android.view.View
+import android.view.ViewConfiguration
+import android.view.WindowManager
+
+/**
+ * Invisible strip over the status bar while an app is in front. Taps go to
+ * [onTap] (the service counts double/triple taps and passes single taps
+ * through to whatever is underneath); a downward swipe opens the shade,
+ * just like the real status bar.
+ */
+class StatusBarStrip(
+    service: AccessibilityService,
+    private val onTap: (x: Float, y: Float) -> Unit,
+    private val onSwipeDown: (twoFingers: Boolean) -> Unit,
+) {
+    private val windowManager = service.getSystemService(WindowManager::class.java)
+    private val view = TouchStrip(service)
+    private var shown = false
+
+    private val params = WindowManager.LayoutParams(
+        WindowManager.LayoutParams.MATCH_PARENT,
+        1,
+        WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
+        WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+            WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN or
+            WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+        PixelFormat.TRANSLUCENT,
+    ).apply {
+        gravity = Gravity.TOP or Gravity.START
+        layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
+        fitInsetsTypes = 0
+    }
+
+    val isShown: Boolean get() = shown
+
+    fun show(heightPx: Int) {
+        if (shown) {
+            if (params.height != heightPx) {
+                params.height = heightPx
+                windowManager.updateViewLayout(view, params)
+            }
+            return
+        }
+        params.height = heightPx
+        windowManager.addView(view, params)
+        shown = true
+    }
+
+    fun hide() {
+        if (!shown) return
+        windowManager.removeViewImmediate(view)
+        shown = false
+    }
+
+    @SuppressLint("ViewConstructor")
+    private inner class TouchStrip(context: Context) : View(context) {
+        private val slop = ViewConfiguration.get(context).scaledTouchSlop.toFloat()
+        private var downX = 0f
+        private var downY = 0f
+        private var maxPointers = 1
+        private var decided = false
+
+        @SuppressLint("ClickableViewAccessibility")
+        override fun onTouchEvent(event: MotionEvent): Boolean {
+            when (event.actionMasked) {
+                MotionEvent.ACTION_DOWN -> {
+                    downX = event.rawX
+                    downY = event.rawY
+                    maxPointers = 1
+                    decided = false
+                }
+                MotionEvent.ACTION_POINTER_DOWN ->
+                    maxPointers = maxOf(maxPointers, event.pointerCount)
+                MotionEvent.ACTION_MOVE -> if (!decided) {
+                    val kind = StripGesture.classify(event.rawX - downX, event.rawY - downY, slop, ended = false)
+                    if (kind == StripGesture.Kind.SWIPE_DOWN) {
+                        decided = true
+                        onSwipeDown(maxPointers >= 2)
+                    } else if (kind == StripGesture.Kind.OTHER) {
+                        decided = true
+                    }
+                }
+                MotionEvent.ACTION_UP -> if (!decided) {
+                    val kind = StripGesture.classify(event.rawX - downX, event.rawY - downY, slop, ended = true)
+                    if (kind == StripGesture.Kind.TAP && maxPointers == 1) onTap(downX, downY)
+                    if (kind == StripGesture.Kind.SWIPE_DOWN) onSwipeDown(maxPointers >= 2)
+                }
+            }
+            return true
+        }
+    }
+}

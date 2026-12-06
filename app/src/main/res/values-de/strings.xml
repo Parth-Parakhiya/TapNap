@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Status card -->
+    <string name="status_on_title">Bereit</string>
+    <string name="status_on_body">Tippe zweimal auf eine freie Stelle auf dem Startbildschirm, um das Smartphone zu sperren.</string>
+    <string name="status_paused_title">Pausiert</string>
+    <string name="status_paused_body">Startbildschirm und Sperrbildschirm sind unten deaktiviert.</string>
+    <string name="status_off_title">TapNap ist aus</string>
+    <string name="status_off_body">Damit TapNap den Bildschirm sperren kann, musst du den Bedienungshilfen-Dienst von TapNap aktivieren.</string>
+    <string name="status_stopped_title">TapNap wurde beendet</string>
+    <string name="status_stopped_body">Android hat den Dienst von TapNap beendet. Deaktiviere TapNap in den Einstellungen für Bedienungshilfen und aktiviere es wieder.</string>
+    <string name="status_off_button">Bedienungshilfen öffnen</string>
+    <string name="status_off_steps">Bedienungshilfen → TapNap → TapNap verwenden</string>
+
+    <!-- Conflict -->
+    <string name="conflict_title">Eine andere Doppeltipp-App ist aktiv</string>
+    <string name="conflict_body">Mit zwei Doppeltipp-Apps wird jeder Tipp doppelt ausgelöst. Deaktiviere den Bedienungshilfen-Dienst der anderen App.</string>
+    <string name="conflict_button">Bedienungshilfen öffnen</string>
+
+    <!-- Quick check -->
+    <string name="check_title">Kurzer Check</string>
+    <string name="check_body">Probiere jeden Punkt einmal aus. TapNap hakt ihn selbst ab. Nach Android-Updates fragt TapNap erneut, weil Updates die Bildschirme ändern können, auf die TapNap angewiesen ist.</string>
+    <string name="check_home">Tippe zweimal auf den Startbildschirm</string>
+    <string name="check_lock_screen">Aktiviere das Display und tippe zweimal auf den Sperrbildschirm</string>
+    <string name="check_drawer">Öffne die App-Übersicht und tippe zweimal auf eine freie Stelle. Das Smartphone sollte nicht gesperrt werden.</string>
+    <string name="check_dismiss">Bis zum nächsten Update ausblenden</string>
+
+    <!-- Where -->
+    <string name="section_where">Wo</string>
+    <string name="setting_home">Startbildschirm</string>
+    <string name="setting_home_sub">Zweimal auf eine freie Stelle tippen</string>
+    <string name="setting_lock_screen">Sperrbildschirm</string>
+    <string name="setting_lock_screen_sub">Doppeltippen schaltet das Display wieder aus</string>
+    <string name="setting_status_bar">Statusleiste in Apps</string>
+    <string name="setting_status_bar_sub">Tippe in jeder App zweimal auf die Statusleiste, um zu sperren. Wischen nach unten öffnet weiterhin die Benachrichtigungen.</string>
+    <string name="setting_excluded">Ausgenommene Apps</string>
+    <string name="setting_excluded_none">Keine</string>
+    <string name="setting_excluded_games">Spiele</string>
+    <plurals name="setting_excluded_count">
+        <item quantity="one">%1$d App</item>
+        <item quantity="other">%1$d Apps</item>
+    </plurals>
+    <plurals name="setting_excluded_games_and">
+        <item quantity="one">Spiele und %1$d App</item>
+        <item quantity="other">Spiele und %1$d Apps</item>
+    </plurals>
+
+    <!-- Exclusions screen -->
+    <string name="excluded_intro">Doppeltippen auf die Statusleiste ist deaktiviert, solange diese Apps geöffnet sind.</string>
+    <string name="excluded_games">Alle Spiele</string>
+    <string name="excluded_games_sub">Spiele nutzen oft den oberen Bildschirmrand</string>
+    <string name="excluded_search">Apps suchen</string>
+    <string name="excluded_is_game">Spiel</string>
+    <string name="back">Zurück</string>
+
+    <!-- Actions -->
+    <string name="section_actions">Aktionen</string>
+    <string name="setting_double_action">Doppeltippen auf dem Startbildschirm</string>
+    <string name="setting_triple_action">Dreifachtippen</string>
+    <string name="setting_triple_hint">Doppeltippen wartet kurz, ob ein dritter Tipp folgt</string>
+    <string name="setting_haptics">Vibrieren</string>
+    <string name="setting_haptics_sub">Kurzes Vibrieren, wenn eine Aktion ausgeführt wird</string>
+    <string name="setting_fade">Vor dem Sperren abdunkeln</string>
+    <string name="setting_fade_sub">Ein schnelles Abblenden auf Schwarz, wie bei einer integrierten Geste</string>
+    <string name="setting_speed">Tippgeschwindigkeit</string>
+    <string name="setting_speed_value">%1$d ms</string>
+    <string name="setting_speed_fast">Schnelleres Tippen</string>
+    <string name="setting_speed_slow">Toleranter</string>
+
+    <string name="action_none">Nichts</string>
+    <string name="action_lock">Bildschirm sperren</string>
+    <string name="action_screenshot">Screenshot aufnehmen</string>
+    <string name="action_flashlight">Taschenlampe ein/aus</string>
+    <string name="action_notifications">Benachrichtigungen öffnen</string>
+    <string name="action_quick_settings">Schnelleinstellungen öffnen</string>
+    <string name="action_recents">Zuletzt verwendete Apps</string>
+    <string name="action_power_menu">Ein/Aus-Menü</string>
+    <string name="dialog_close">Schließen</string>
+
+    <!-- Practice pad -->
+    <string name="section_practice">Üben</string>
+    <string name="practice_sub">Tippe zweimal auf das Feld, um deine Geschwindigkeit zu prüfen. Das Smartphone wird dabei nicht gesperrt.</string>
+    <string name="practice_idle">Hier zweimal tippen</string>
+    <string name="practice_waiting">Noch einmal tippen…</string>
+    <string name="practice_hit">Das würde zählen\n%1$d ms zwischen den Tipps</string>
+    <string name="practice_slow">Zu langsam (%1$d ms)\nTippe schneller oder erhöhe die Tippgeschwindigkeit</string>
+
+    <!-- More -->
+    <string name="section_more">Mehr</string>
+    <string name="setting_remind">Benachrichtigen, wenn TapNap beendet wird</string>
+    <string name="setting_remind_sub">Sendet eine Benachrichtigung, wenn Android den Dienst deaktiviert</string>
+    <string name="more_tile">Kachel für Schnelleinstellungen</string>
+    <string name="more_tile_sub">Über die Benachrichtigungsleiste sperren</string>
+    <string name="more_tile_btn">Hinzufügen</string>
+    <string name="more_lock">Sperren testen</string>
+    <string name="more_lock_sub">Sperrt dein Smartphone sofort</string>
+    <string name="more_lock_btn">Sperren</string>
+
+    <string name="privacy_note">TapNap prüft nur, welcher Bildschirm oder welche App angezeigt wird und ob eine Berührung ein Tippen oder Wischen war. Es liest, speichert oder sendet nie Inhalte deines Bildschirms und hat keinen Internetzugriff.</string>
+
+    <!-- Accessibility disclosure -->
+    <string name="disclosure_title">Bevor du TapNap aktivierst</string>
+    <string name="disclosure_intro">TapNap nutzt die Bedienungshilfen-API von Android. Nur so kann eine App Doppeltipps auf dem Startbildschirm erkennen und das Smartphone sperren.</string>
+    <string name="disclosure_uses">Mit dieser Berechtigung prüft TapNap, welcher Bildschirm im Vordergrund ist (Startbildschirm, Sperrbildschirm oder eine andere App), erkennt, wenn dein Finger das Display berührt, und ob es ein Tippen oder Wischen war. Danach führt es die von dir gewählte Aktion aus, zum Beispiel das Sperren des Bildschirms.</string>
+    <string name="disclosure_apps">Wenn du Doppeltippen auf die Statusleiste aktivierst, prüft TapNap außerdem, welche App geöffnet ist, um ausgenommene Apps zu überspringen, und leitet einzelne Tipps auf die Statusleiste an die App weiter.</string>
+    <string name="disclosure_never">TapNap liest keinen Text auf deinem Bildschirm. Es erhebt, speichert und teilt keine personenbezogenen Daten und hat keinen Internetzugriff.</string>
+    <string name="disclosure_agree">Zustimmen und weiter</string>
+    <string name="disclosure_decline">Nicht jetzt</string>
+
+    <!-- Onboarding -->
+    <string name="onb_welcome_title">Doppeltippen zum Sperren</string>
+    <string name="onb_welcome_body">Sperre dein Smartphone, indem du zweimal auf eine freie Stelle auf dem Startbildschirm tippst. Tippe zweimal auf den Sperrbildschirm, um das Display wieder auszuschalten. Entsperren per Fingerabdruck und Gesichtserkennung funktioniert weiterhin.</string>
+    <string name="onb_start">Los geht\'s</string>
+    <string name="onb_turn_on_title">TapNap aktivieren</string>
+    <string name="onb_turn_on_1">Tippe auf „Bedienungshilfen öffnen“</string>
+    <string name="onb_turn_on_2">Suche TapNap. Es steht eventuell unter „Heruntergeladene Apps“.</string>
+    <string name="onb_turn_on_3">Aktiviere „TapNap verwenden“ und bestätige</string>
+    <string name="onb_turn_on_waiting">Warten, bis TapNap aktiviert ist…</string>
+    <string name="onb_turn_on_done">TapNap ist aktiv</string>
+    <string name="onb_later">Später</string>
+    <string name="onb_try_title">Ausprobieren</string>
+    <string name="onb_try_body">Gehe zum Startbildschirm und tippe zweimal auf eine freie Stelle. Möchtest du erst üben? Tippe zweimal auf das Feld unten.</string>
+    <string name="onb_try_more">Aktionen, Tippgeschwindigkeit, Doppeltippen auf die Statusleiste und mehr findest du in den Einstellungen von TapNap.</string>
+    <string name="onb_done">Fertig</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel">Dienststatus</string>
+    <string name="notif_off_title">TapNap ist deaktiviert</string>
+    <string name="notif_off_text">Doppeltippen funktioniert erst wieder, wenn du TapNap aktivierst. Zum Beheben tippen.</string>
+    <string name="notif_stopped_title">TapNap funktioniert nicht mehr</string>
+    <string name="notif_stopped_text">Android hat den Dienst von TapNap beendet. Tippe hier und deaktiviere TapNap in den Bedienungshilfen und aktiviere es wieder.</string>
+
+    <!-- System surfaces -->
+    <string name="tile_label">Bildschirm sperren</string>
+    <string name="accessibility_description">Ermöglicht TapNap, den Bildschirm zu sperren, wenn du zweimal auf den Startbildschirm tippst, das Display auszuschalten, wenn du zweimal auf den Sperrbildschirm tippst, und jede andere gewählte Aktion auszuführen. Wenn du Doppeltippen auf die Statusleiste aktivierst, prüft TapNap außerdem, welche App geöffnet ist, um ausgenommene Apps zu überspringen. TapNap prüft nur, welcher Bildschirm oder welche App angezeigt wird und ob eine Berührung ein Tippen oder Wischen war. Es liest, speichert oder sendet nie Inhalte deines Bildschirms.</string>
+    <string name="toast_enable_service">TapNap: Aktiviere zuerst den Dienst in den Bedienungshilfen</string>
+</resources>

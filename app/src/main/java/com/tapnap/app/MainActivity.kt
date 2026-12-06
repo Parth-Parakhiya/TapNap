@@ -7,7 +7,10 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.drawable.Icon
 import android.os.Build
+import android.database.ContentObserver
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -16,6 +19,9 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import com.google.android.play.core.review.ReviewManagerFactory
+
+private const val REVIEW_AFTER_SUCCESSES = 20
 
 /** Everything the screen needs to know about the outside world, refreshed on resume. */
 data class AppStatus(
@@ -30,7 +36,10 @@ data class AppStatus(
 
 class MainActivity : ComponentActivity() {
 
+    private enum class Screen { ONBOARDING, MAIN, EXCLUSIONS }
+
     private var status by mutableStateOf(AppStatus())
+    private var screen by mutableStateOf(Screen.MAIN)
 
     private val notificationPermission =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
@@ -39,34 +48,105 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         Watchdog.schedule(this)
+
+        val serviceOn = AccessibilityStatus.isTapNapEnabled(this)
+        if (serviceOn && !Prefs.onboarded(this)) markOnboarded() // existing users skip the intro
+        screen = if (Prefs.onboarded(this)) Screen.MAIN else Screen.ONBOARDING
+
         setContent {
             TapNapTheme {
-                TapNapScreen(
-                    status = status,
-                    onOpenAccessibility = {
-                        startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
-                    },
-                    onAddTile = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                        { addTile() }
-                    } else {
-                        null
-                    },
-                    onLockNow = { TapNapService.lockOrPrompt(this) },
-                    onRemindChanged = { on -> if (on) askForNotifications() },
-                    onDismissChecks = {
-                        QuickChecks.dismiss(this)
-                        refreshStatus()
-                    },
-                )
+                val openAccessibility = {
+                    startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+                }
+                when (screen) {
+                    Screen.ONBOARDING -> OnboardingScreen(
+                        serviceOn = status.serviceOn,
+                        onOpenAccessibility = openAccessibility,
+                        onFinish = {
+                            markOnboarded()
+                            screen = Screen.MAIN
+                            if (Prefs.remind(this)) askForNotifications()
+                        },
+                    )
+                    Screen.MAIN -> TapNapScreen(
+                        status = status,
+                        onOpenAccessibility = openAccessibility,
+                        onAddTile = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                            { addTile() }
+                        } else {
+                            null
+                        },
+                        onLockNow = { TapNapService.lockOrPrompt(this) },
+                        onRemindChanged = { on -> if (on) askForNotifications() },
+                        onDismissChecks = {
+                            QuickChecks.dismiss(this)
+                            refreshStatus()
+                        },
+                        onOpenExclusions = { screen = Screen.EXCLUSIONS },
+                    )
+                    Screen.EXCLUSIONS -> ExclusionsScreen(onBack = { screen = Screen.MAIN })
+                }
             }
         }
-        if (Prefs.remind(this)) askForNotifications()
+        if (Prefs.onboarded(this) && Prefs.remind(this)) askForNotifications()
     }
 
     override fun onResume() {
         super.onResume()
-        refreshStatus()
+        refreshStatusSoon()
         Watchdog.check(this)
+        maybeAskForReview()
+    }
+
+    private val mainHandler = Handler(Looper.getMainLooper())
+
+    /**
+     * Refresh now, and again shortly after: Android binds the service a moment
+     * after the setting flips, and until then it would look "stopped".
+     */
+    private fun refreshStatusSoon() {
+        refreshStatus()
+        mainHandler.removeCallbacksAndMessages(null)
+        mainHandler.postDelayed({ refreshStatus() }, 1_200)
+    }
+
+    /** Refresh as soon as the accessibility setting changes, even while TapNap is open. */
+    private val accessibilityObserver = object : ContentObserver(mainHandler) {
+        override fun onChange(selfChange: Boolean) = refreshStatusSoon()
+    }
+
+    override fun onStart() {
+        super.onStart()
+        contentResolver.registerContentObserver(
+            Settings.Secure.getUriFor(Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES),
+            false,
+            accessibilityObserver,
+        )
+    }
+
+    override fun onStop() {
+        contentResolver.unregisterContentObserver(accessibilityObserver)
+        super.onStop()
+    }
+
+    private fun markOnboarded() {
+        Prefs.of(this).edit().putBoolean(Prefs.KEY_ONBOARDED, true).apply()
+    }
+
+    /**
+     * Ask for a Play rating once, after TapNap has proven itself (20 successful
+     * taps). Google decides whether the dialog actually appears; this is a
+     * no-op for builds not installed from Google Play.
+     */
+    private fun maybeAskForReview() {
+        val prefs = Prefs.of(this)
+        if (screen != Screen.MAIN || prefs.getBoolean(Prefs.KEY_REVIEW_ASKED, false)) return
+        if (prefs.getInt(Prefs.KEY_SUCCESS_COUNT, 0) < REVIEW_AFTER_SUCCESSES) return
+        prefs.edit().putBoolean(Prefs.KEY_REVIEW_ASKED, true).apply()
+        val manager = ReviewManagerFactory.create(this)
+        manager.requestReviewFlow().addOnCompleteListener { task ->
+            if (task.isSuccessful && !isFinishing) manager.launchReviewFlow(this, task.result)
+        }
     }
 
     private fun refreshStatus() {

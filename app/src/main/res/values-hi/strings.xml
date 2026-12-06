@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Status card -->
+    <string name="status_on_title">तैयार है</string>
+    <string name="status_on_body">लॉक करने के लिए होम स्क्रीन पर किसी भी खाली जगह पर दो बार टैप करें.</string>
+    <string name="status_paused_title">रोका गया</string>
+    <string name="status_paused_body">नीचे होम स्क्रीन और लॉक स्क्रीन, दोनों बंद हैं.</string>
+    <string name="status_off_title">TapNap बंद है</string>
+    <string name="status_off_body">स्क्रीन लॉक करने के लिए, Android को TapNap की सुलभता सेवा चालू करने की ज़रूरत है.</string>
+    <string name="status_stopped_title">TapNap रुक गया</string>
+    <string name="status_stopped_body">Android ने TapNap की सेवा रोक दी है. सुलभता सेटिंग में TapNap को बंद करके फिर से चालू करें.</string>
+    <string name="status_off_button">सुलभता सेटिंग खोलें</string>
+    <string name="status_off_steps">सुलभता → TapNap → TapNap का इस्तेमाल करें</string>
+
+    <!-- Conflict -->
+    <string name="conflict_title">दो बार टैप करने वाला कोई दूसरा ऐप भी चालू है</string>
+    <string name="conflict_body">दो ऐप चालू रहने पर हर टैप दो बार काम करता है. दूसरे ऐप की सुलभता सेवा बंद करें.</string>
+    <string name="conflict_button">सुलभता सेटिंग खोलें</string>
+
+    <!-- Quick check -->
+    <string name="check_title">झटपट जांच</string>
+    <string name="check_body">इनमें से हर एक को एक बार आज़माएं. TapNap अपने-आप इन पर सही का निशान लगा देगा. Android अपडेट के बाद यह फिर से पूछेगा, क्योंकि अपडेट से वे स्क्रीन बदल सकती हैं जिन पर TapNap निर्भर है.</string>
+    <string name="check_home">होम स्क्रीन पर दो बार टैप करें</string>
+    <string name="check_lock_screen">फ़ोन की स्क्रीन चालू करें और लॉक स्क्रीन पर दो बार टैप करें</string>
+    <string name="check_drawer">ऐप ड्रॉअर खोलें और किसी खाली जगह पर दो बार टैप करें. फ़ोन लॉक नहीं होना चाहिए.</string>
+    <string name="check_dismiss">अगले अपडेट तक छिपाएं</string>
+
+    <!-- Where -->
+    <string name="section_where">कहां</string>
+    <string name="setting_home">होम स्क्रीन</string>
+    <string name="setting_home_sub">किसी भी खाली जगह पर दो बार टैप करें</string>
+    <string name="setting_lock_screen">लॉक स्क्रीन</string>
+    <string name="setting_lock_screen_sub">दो बार टैप करने से डिसप्ले फिर से बंद हो जाता है</string>
+    <string name="setting_status_bar">ऐप्लिकेशन में स्टेटस बार</string>
+    <string name="setting_status_bar_sub">किसी भी ऐप्लिकेशन में फ़ोन लॉक करने के लिए स्टेटस बार पर दो बार टैप करें. नीचे की ओर स्वाइप करने पर सूचनाएं पहले की तरह खुलेंगी.</string>
+    <string name="setting_excluded">बाहर रखे गए ऐप्लिकेशन</string>
+    <string name="setting_excluded_none">कोई नहीं</string>
+    <string name="setting_excluded_games">गेम</string>
+    <plurals name="setting_excluded_count">
+        <item quantity="one">%1$d ऐप्लिकेशन</item>
+        <item quantity="other">%1$d ऐप्लिकेशन</item>
+    </plurals>
+    <plurals name="setting_excluded_games_and">
+        <item quantity="one">गेम और %1$d ऐप्लिकेशन</item>
+        <item quantity="other">गेम और %1$d ऐप्लिकेशन</item>
+    </plurals>
+
+    <!-- Exclusions screen -->
+    <string name="excluded_intro">ये ऐप्लिकेशन खुले होने पर, स्टेटस बार पर दो बार टैप करने की सुविधा बंद रहती है.</string>
+    <string name="excluded_games">सभी गेम</string>
+    <string name="excluded_games_sub">गेम अक्सर स्क्रीन के ऊपरी हिस्से का इस्तेमाल करते हैं</string>
+    <string name="excluded_search">ऐप्लिकेशन खोजें</string>
+    <string name="excluded_is_game">गेम</string>
+    <string name="back">वापस जाएं</string>
+
+    <!-- Actions -->
+    <string name="section_actions">कार्रवाइयां</string>
+    <string name="setting_double_action">होम स्क्रीन पर दो बार टैप करने पर</string>
+    <string name="setting_triple_action">तीन बार टैप करने पर</string>
+    <string name="setting_triple_hint">दो बार टैप करने के बाद, तीसरे टैप के लिए थोड़ा इंतज़ार किया जाता है</string>
+    <string name="setting_haptics">वाइब्रेट करें</string>
+    <string name="setting_haptics_sub">कोई कार्रवाई होने पर हल्का वाइब्रेशन</string>
+    <string name="setting_fade">लॉक करने से पहले फ़ेड करें</string>
+    <string name="setting_fade_sub">पहले से मौजूद जेस्चर की तरह, स्क्रीन तेज़ी से काली हो जाती है</string>
+    <string name="setting_speed">टैप करने की रफ़्तार</string>
+    <string name="setting_speed_value">%1$d मि॰से॰</string>
+    <string name="setting_speed_fast">तेज़ टैप</string>
+    <string name="setting_speed_slow">ज़्यादा ढील</string>
+
+    <string name="action_none">कुछ नहीं</string>
+    <string name="action_lock">स्क्रीन लॉक करें</string>
+    <string name="action_screenshot">स्क्रीनशॉट लें</string>
+    <string name="action_flashlight">फ़्लैशलाइट चालू/बंद करें</string>
+    <string name="action_notifications">सूचनाएं खोलें</string>
+    <string name="action_quick_settings">फटाफट सेटिंग खोलें</string>
+    <string name="action_recents">हाल ही में इस्तेमाल किए गए ऐप्लिकेशन</string>
+    <string name="action_power_menu">पावर मेन्यू</string>
+    <string name="dialog_close">बंद करें</string>
+
+    <!-- Practice pad -->
+    <string name="section_practice">प्रैक्टिस करें</string>
+    <string name="practice_sub">अपनी रफ़्तार जांचने के लिए पैड पर दो बार टैप करें. इससे फ़ोन लॉक नहीं होगा.</string>
+    <string name="practice_idle">यहां दो बार टैप करें</string>
+    <string name="practice_waiting">फिर से टैप करें…</string>
+    <string name="practice_hit">यह गिना जाएगा\nटैप के बीच %1$d मि॰से॰</string>
+    <string name="practice_slow">बहुत धीमा (%1$d मि॰से॰)\nतेज़ी से टैप करें या टैप करने की रफ़्तार बढ़ाएं</string>
+
+    <!-- More -->
+    <string name="section_more">ज़्यादा</string>
+    <string name="setting_remind">TapNap रुकने पर मुझे बताएं</string>
+    <string name="setting_remind_sub">Android के सेवा बंद करने पर सूचना भेजता है</string>
+    <string name="more_tile">फटाफट सेटिंग टाइल</string>
+    <string name="more_tile_sub">सूचना पैनल से लॉक करें</string>
+    <string name="more_tile_btn">जोड़ें</string>
+    <string name="more_lock">लॉक करके देखें</string>
+    <string name="more_lock_sub">आपका फ़ोन अभी लॉक हो जाएगा</string>
+    <string name="more_lock_btn">लॉक करें</string>
+
+    <string name="privacy_note">TapNap सिर्फ़ यह देखता है कि कौनसी स्क्रीन या ऐप्लिकेशन खुला है और कोई टच, टैप था या स्वाइप. यह आपकी स्क्रीन की कोई भी जानकारी न तो पढ़ता है, न सेव करता है और न ही कहीं भेजता है. इसके पास इंटरनेट का ऐक्सेस भी नहीं है.</string>
+
+    <!-- Accessibility disclosure -->
+    <string name="disclosure_title">TapNap चालू करने से पहले</string>
+    <string name="disclosure_intro">TapNap, Android के सुलभता सेवा एपीआई का इस्तेमाल करता है. Android में सिर्फ़ इसी तरीके से कोई ऐप्लिकेशन, होम स्क्रीन पर दो बार टैप करने की पहचान करके फ़ोन लॉक कर सकता है.</string>
+    <string name="disclosure_uses">इस अनुमति से TapNap देखता है कि सामने कौनसी स्क्रीन है (होम स्क्रीन, लॉक स्क्रीन या कोई दूसरा ऐप्लिकेशन). यह पहचानता है कि आपकी उंगली ने स्क्रीन को कब छुआ और वह टैप था या स्वाइप. इसके बाद, यह आपकी चुनी हुई कार्रवाई करता है, जैसे कि स्क्रीन लॉक करना.</string>
+    <string name="disclosure_apps">स्टेटस बार पर दो बार टैप करने की सुविधा चालू करने पर, TapNap यह भी देखता है कि कौनसा ऐप्लिकेशन खुला है, ताकि बाहर रखे गए ऐप्लिकेशन छोड़े जा सकें. यह स्टेटस बार पर किए गए एक टैप को ऐप्लिकेशन तक पहुंचा देता है.</string>
+    <string name="disclosure_never">TapNap आपकी स्क्रीन पर मौजूद टेक्स्ट नहीं पढ़ता. यह कोई भी निजी डेटा इकट्ठा, सेव या शेयर नहीं करता. इसके पास इंटरनेट का ऐक्सेस भी नहीं है.</string>
+    <string name="disclosure_agree">सहमति दें और जारी रखें</string>
+    <string name="disclosure_decline">अभी नहीं</string>
+
+    <!-- Onboarding -->
+    <string name="onb_welcome_title">लॉक करने के लिए दो बार टैप करें</string>
+    <string name="onb_welcome_body">होम स्क्रीन पर किसी भी खाली जगह पर दो बार टैप करके अपना फ़ोन लॉक करें. डिसप्ले फिर से बंद करने के लिए, लॉक स्क्रीन पर दो बार टैप करें. फ़िंगरप्रिंट और चेहरे से अनलॉक करने की सुविधा पहले की तरह काम करती रहेगी.</string>
+    <string name="onb_start">शुरू करें</string>
+    <string name="onb_turn_on_title">TapNap चालू करें</string>
+    <string name="onb_turn_on_1">सुलभता सेटिंग खोलें पर टैप करें</string>
+    <string name="onb_turn_on_2">TapNap ढूंढें. यह डाउनलोड किए गए ऐप्लिकेशन में हो सकता है.</string>
+    <string name="onb_turn_on_3">TapNap का इस्तेमाल करें को चालू करें और पुष्टि करें</string>
+    <string name="onb_turn_on_waiting">TapNap के चालू होने का इंतज़ार किया जा रहा है…</string>
+    <string name="onb_turn_on_done">TapNap चालू है</string>
+    <string name="onb_later">बाद में</string>
+    <string name="onb_try_title">आज़माकर देखें</string>
+    <string name="onb_try_body">होम स्क्रीन पर जाएं और किसी खाली जगह पर दो बार टैप करें. क्या आप पहले प्रैक्टिस करना चाहते हैं? नीचे दिए गए पैड पर दो बार टैप करें.</string>
+    <string name="onb_try_more">कार्रवाइयां, टैप करने की रफ़्तार, स्टेटस बार पर दो बार टैप करने की सुविधा वगैरह, TapNap की सेटिंग में मौजूद हैं.</string>
+    <string name="onb_done">हो गया</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel">सेवा की स्थिति</string>
+    <string name="notif_off_title">TapNap बंद है</string>
+    <string name="notif_off_text">TapNap को फिर से चालू करने तक, दो बार टैप करने की सुविधा काम नहीं करेगी. ठीक करने के लिए टैप करें.</string>
+    <string name="notif_stopped_title">TapNap ने काम करना बंद कर दिया</string>
+    <string name="notif_stopped_text">Android ने TapNap की सेवा रोक दी है. टैप करें, फिर सुलभता सेटिंग में TapNap को बंद करके फिर से चालू करें.</string>
+
+    <!-- System surfaces -->
+    <string name="tile_label">स्क्रीन लॉक करें</string>
+    <string name="accessibility_description">इससे TapNap, होम स्क्रीन पर दो बार टैप करने पर स्क्रीन लॉक कर सकता है, लॉक स्क्रीन पर दो बार टैप करने पर डिसप्ले बंद कर सकता है, और आपकी चुनी हुई कोई दूसरी कार्रवाई कर सकता है. स्टेटस बार पर दो बार टैप करने की सुविधा चालू करने पर, TapNap यह भी देखता है कि कौनसा ऐप्लिकेशन खुला है, ताकि बाहर रखे गए ऐप्लिकेशन छोड़े जा सकें. TapNap सिर्फ़ यह देखता है कि कौनसी स्क्रीन या ऐप्लिकेशन खुला है और कोई टच, टैप था या स्वाइप. यह आपकी स्क्रीन की कोई भी जानकारी न तो पढ़ता है, न सेव करता है और न ही कहीं भेजता है.</string>
+    <string name="toast_enable_service">TapNap: पहले सुलभता सेटिंग में सेवा चालू करें</string>
+</resources>

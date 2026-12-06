@@ -47,6 +47,11 @@ android {
         }
     }
 
+    androidResources {
+        // Per-app language picker in Android 13+ settings, from the values-xx folders.
+        generateLocaleConfig = true
+    }
+
     buildFeatures {
         compose = true
         buildConfig = true
@@ -70,6 +75,9 @@ dependencies {
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.material:material-icons-core")
     implementation("androidx.activity:activity-compose:1.10.1")
+    implementation("com.google.android.play:review:2.0.2")
+    // The review library pulls in an old Fragment; 1.3+ is needed for the permission API.
+    implementation("androidx.fragment:fragment:1.8.5")
 
     testImplementation("junit:junit:4.13.2")
 }

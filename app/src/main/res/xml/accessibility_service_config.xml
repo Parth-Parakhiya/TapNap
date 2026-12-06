@@ -1,12 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Window events tell us whether the home or lock screen is in front;
-     click/scroll events tell us a touch was a swipe or tap on something
-     rather than a double tap on empty space. View IDs are used only to spot
-     the app drawer, recents and PIN entry. No screen text is read or stored. -->
+<!-- Window events tell us whether the home screen, lock screen or an app is in
+     front; click/scroll events tell us a touch was a swipe or tap on something
+     rather than a double tap on empty space. View IDs are used only to spot the
+     app drawer, recents, notification shade and PIN entry. Gestures are used
+     only to pass a single status-bar tap through to what is underneath.
+     No screen text is read or stored. -->
 <accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
     android:accessibilityEventTypes="typeWindowStateChanged|typeWindowsChanged|typeViewClicked|typeViewLongClicked|typeViewScrolled"
     android:accessibilityFeedbackType="feedbackGeneric"
     android:accessibilityFlags="flagRetrieveInteractiveWindows|flagReportViewIds"
+    android:canPerformGestures="true"
     android:canRetrieveWindowContent="true"
     android:description="@string/accessibility_description"
     android:isAccessibilityTool="false"

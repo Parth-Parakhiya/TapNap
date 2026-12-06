@@ -1,6 +1,7 @@
 package com.tapnap.app
 
 import android.accessibilityservice.AccessibilityService
+import android.accessibilityservice.GestureDescription
 import android.app.KeyguardManager
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -8,6 +9,8 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
+import android.graphics.Path
+import android.graphics.Rect
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
@@ -16,41 +19,59 @@ import android.os.SystemClock
 import android.os.VibrationEffect
 import android.os.VibratorManager
 import android.util.Log
+import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
+import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
 import android.widget.Toast
 
 /**
  * Double-tap the home screen to lock (or another chosen action), double-tap
- * the lock screen to turn the display off, and optionally triple-tap for a
- * second action.
+ * the lock screen to turn the display off, double-tap the status bar inside
+ * apps, and optionally triple-tap for a second action.
  *
- * Detection: [TouchWatcher] reports every finger-down while an active surface
- * (home or lock screen) is in front, and [TapSequenceDetector] counts taps.
- * Before acting we wait briefly (longer if a triple tap is possible) and
- * re-check that the touch did not turn into a swipe/click and that nothing
- * that should never trigger (app drawer, recents, PIN/pattern entry) is showing.
+ * Home and lock screen: [TouchWatcher] reports every finger-down and
+ * [screenTaps] counts them. Before acting we wait briefly (longer if a triple
+ * tap is possible) and re-check that the touch did not turn into a
+ * swipe/click and that nothing that must never trigger is showing (app
+ * drawer, recents, notification shade, PIN entry).
+ *
+ * Inside apps: [StatusBarStrip] sits over the status bar and classifies its
+ * own touches, so app activity can't interfere. Single taps are passed
+ * through to whatever is underneath (e.g. the ongoing-call chip), and a
+ * downward swipe opens the shade as usual.
  *
  * Locking uses GLOBAL_ACTION_LOCK_SCREEN, which acts like the power button,
  * so fingerprint / face unlock keep working (unlike Device Admin locking).
  */
 class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferenceChangeListener {
 
-    private enum class Surface { HOME, LOCK_SCREEN }
+    private enum class Surface { HOME, LOCK_SCREEN, APP }
 
     private val handler = Handler(Looper.getMainLooper())
-    private val detector = TapSequenceDetector()
+    private val screenTaps = TapSequenceDetector()
+    private val stripTaps = TapSequenceDetector()
+
     private var watcher: TouchWatcher? = null
+    private var strip: StatusBarStrip? = null
+    private var fade: FadeOverlay? = null
     private var torch: Torch? = null
+
     private var surface: Surface? = null
+    private var statusBarHeight = 0
     private var homePackage: String? = null
-    private var pendingFire: Runnable? = null
+    private var pending: Runnable? = null
+    private var stripSuppressedUntil = 0L
+    private val gameCache = HashMap<String, Boolean>()
 
     private lateinit var keyguard: KeyguardManager
     private lateinit var power: PowerManager
 
     private val screenReceiver = object : BroadcastReceiver() {
-        override fun onReceive(context: Context, intent: Intent) = refresh()
+        override fun onReceive(context: Context, intent: Intent) {
+            if (intent.action == Intent.ACTION_SCREEN_OFF) fade?.hide()
+            refresh()
+        }
     }
 
     override fun onServiceConnected() {
@@ -59,7 +80,9 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
         keyguard = getSystemService(KeyguardManager::class.java)
         power = getSystemService(PowerManager::class.java)
         homePackage = resolveHomePackage()
-        watcher = TouchWatcher(this) { onTouchDown() }
+        watcher = TouchWatcher(this) { onScreenTouchDown() }
+        strip = StatusBarStrip(this, ::onStripTap, ::onStripSwipeDown)
+        fade = FadeOverlay(this)
         torch = runCatching { Torch(this) }.getOrNull()
 
         Prefs.of(this).registerOnSharedPreferenceChangeListener(this)
@@ -82,7 +105,10 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
     }
 
     override fun onSharedPreferenceChanged(prefs: SharedPreferences?, key: String?) {
-        if (key == Prefs.KEY_HOME || key == Prefs.KEY_LOCK_SCREEN) refresh()
+        when (key) {
+            Prefs.KEY_HOME, Prefs.KEY_LOCK_SCREEN, Prefs.KEY_STATUS_BAR,
+            Prefs.KEY_IGNORE_GAMES, Prefs.KEY_EXCLUDED_APPS -> refresh()
+        }
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
@@ -112,23 +138,28 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
         super.onDestroy()
     }
 
+    /** Locks like the power button, with the optional fade. */
     fun lock(): Boolean {
         buzz()
+        val overlay = fade
+        if (overlay != null && Prefs.fade(this)) {
+            runCatching { overlay.play { performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN) } }
+                .onFailure { performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN) }
+            return true
+        }
         return performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN)
     }
 
-    // ---- tap detection -----------------------------------------------------
+    // ---- home & lock screen taps ---------------------------------------------
 
-    private fun onTouchDown() {
+    private fun onScreenTouchDown() {
         val now = SystemClock.uptimeMillis()
-        val expected = surface ?: return
+        val expected = surface?.takeIf { it != Surface.APP } ?: return
 
-        val tripleAction = Prefs.tripleAction(this)
-        val maxTaps = if (tripleAction == TapAction.NONE) 2 else 3
-        val taps = detector.onDown(now, Prefs.timeout(this), maxTaps)
+        val maxTaps = maxTaps()
+        val taps = screenTaps.onDown(now, Prefs.timeout(this), maxTaps)
 
-        pendingFire?.let { handler.removeCallbacks(it) }
-        pendingFire = null
+        cancelPending()
         if (taps < 2) {
             log { "down on $expected" }
             return
@@ -136,54 +167,29 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
 
         // With a triple tap configured, a double tap must wait to see whether
         // a third tap follows.
-        val waitForMore = taps < maxTaps
-        val delay = if (waitForMore) maxOf(Prefs.timeout(this), CONFIRM_DELAY_MS) else CONFIRM_DELAY_MS
+        val delay = if (taps < maxTaps) maxOf(Prefs.timeout(this), CONFIRM_DELAY_MS) else CONFIRM_DELAY_MS
         log { "$taps taps on $expected, confirming in ${delay}ms" }
 
-        val fire = Runnable {
-            pendingFire = null
-            detector.reset()
-            val quiet = detector.quietSince(now)
+        schedule(delay) {
+            screenTaps.reset()
+            val quiet = screenTaps.quietSince(now)
             val still = currentSurface() == expected
-            val blocked = isBlocked(expected)
+            val blocked = blockReason(expected)
             log { "confirm $taps taps: quiet=$quiet sameSurface=$still blocked=$blocked" }
-            if (BuildConfig.DEBUG && DUMP_IDS) log { "visible ids: ${visibleIds()}" }
-            if (quiet && still && !blocked) runFor(expected, taps)
+            if (BuildConfig.DEBUG && Prefs.of(this).getBoolean("debug_dump", false)) {
+                log { "visible ids: ${visibleIds()}" }
+            }
+            if (blocked != null && blocked.endsWith(":id/apps_view")) {
+                QuickChecks.mark(this, QuickChecks.Item.DRAWER)
+            }
+            if (quiet && still && blocked == null) runFor(expected, taps)
         }
-        pendingFire = fire
-        handler.postDelayed(fire, delay)
-    }
-
-    private fun runFor(surface: Surface, taps: Int) {
-        val action = when {
-            taps >= 3 -> Prefs.tripleAction(this)
-            surface == Surface.LOCK_SCREEN -> TapAction.LOCK // display off
-            else -> Prefs.doubleAction(this)
-        }
-        val ok = perform(action)
-        log { "run $action -> $ok" }
-        if (!ok || taps != 2) return
-        QuickChecks.mark(
-            this,
-            if (surface == Surface.HOME) QuickChecks.Item.HOME else QuickChecks.Item.LOCK_SCREEN,
-        )
-    }
-
-    private fun perform(action: TapAction): Boolean = when (action) {
-        TapAction.NONE -> false
-        TapAction.LOCK -> lock()
-        TapAction.SCREENSHOT -> performGlobalAction(GLOBAL_ACTION_TAKE_SCREENSHOT)
-        TapAction.FLASHLIGHT -> (torch?.toggle() ?: false).also { if (it) buzz() }
-        TapAction.NOTIFICATIONS -> buzzThen { performGlobalAction(GLOBAL_ACTION_NOTIFICATIONS) }
-        TapAction.QUICK_SETTINGS -> buzzThen { performGlobalAction(GLOBAL_ACTION_QUICK_SETTINGS) }
-        TapAction.RECENTS -> buzzThen { performGlobalAction(GLOBAL_ACTION_RECENTS) }
-        TapAction.POWER_MENU -> buzzThen { performGlobalAction(GLOBAL_ACTION_POWER_DIALOG) }
     }
 
     private fun markUiActivity(event: AccessibilityEvent) {
         if (event.packageName == packageName || isLockScreenTapEcho(event)) return
-        detector.onUiActivity(SystemClock.uptimeMillis())
-        if (BuildConfig.DEBUG && surface != null) {
+        screenTaps.onUiActivity(SystemClock.uptimeMillis())
+        if (BuildConfig.DEBUG && (surface == Surface.HOME || surface == Surface.LOCK_SCREEN)) {
             log {
                 "ui activity ${AccessibilityEvent.eventTypeToString(event.eventType)} " +
                     "from ${event.packageName} class=${event.className} " +
@@ -210,22 +216,135 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
         }
     }
 
-    // ---- where are we? -----------------------------------------------------
+    // ---- status bar taps inside apps -------------------------------------------
+
+    private fun onStripTap(x: Float, y: Float) {
+        val now = SystemClock.uptimeMillis()
+        val maxTaps = maxTaps()
+        val taps = stripTaps.onDown(now, Prefs.timeout(this), maxTaps)
+        cancelPending()
+        log { "status bar tap $taps" }
+
+        if (taps >= maxTaps) {
+            stripTaps.reset()
+            if (currentSurface() == Surface.APP) runFor(Surface.APP, taps)
+            return
+        }
+        // Wait to see whether more taps follow. A lone tap goes through to
+        // whatever is under the status bar (e.g. the ongoing-call chip).
+        schedule(Prefs.timeout(this)) {
+            stripTaps.reset()
+            when {
+                taps == 1 -> passThroughTap(x, y)
+                currentSurface() == Surface.APP -> runFor(Surface.APP, taps)
+            }
+        }
+    }
+
+    private fun onStripSwipeDown(twoFingers: Boolean) {
+        cancelPending()
+        stripTaps.reset()
+        performGlobalAction(
+            if (twoFingers) GLOBAL_ACTION_QUICK_SETTINGS else GLOBAL_ACTION_NOTIFICATIONS
+        )
+    }
+
+    private fun passThroughTap(x: Float, y: Float) {
+        val s = strip ?: return
+        stripSuppressedUntil = SystemClock.uptimeMillis() + PASS_THROUGH_MS
+        s.hide()
+        handler.postDelayed({
+            val path = Path().apply { moveTo(x, y) }
+            val gesture = GestureDescription.Builder()
+                .addStroke(GestureDescription.StrokeDescription(path, 0, 40))
+                .build()
+            val restore = object : GestureResultCallback() {
+                override fun onCompleted(g: GestureDescription?) = restoreStrip()
+                override fun onCancelled(g: GestureDescription?) = restoreStrip()
+            }
+            if (!dispatchGesture(gesture, restore, handler)) restoreStrip()
+        }, 40)
+    }
+
+    private fun restoreStrip() {
+        handler.postDelayed({
+            stripSuppressedUntil = 0L
+            refresh()
+        }, 60)
+    }
+
+    // ---- running actions -------------------------------------------------------
+
+    private fun runFor(surface: Surface, taps: Int) {
+        val action = when {
+            taps >= 3 -> Prefs.tripleAction(this)
+            surface == Surface.LOCK_SCREEN -> TapAction.LOCK // display off
+            else -> Prefs.doubleAction(this)
+        }
+        val ok = perform(action)
+        log { "run $action on $surface -> $ok" }
+        if (!ok) return
+        Prefs.recordSuccess(this)
+        if (taps != 2) return
+        when (surface) {
+            Surface.HOME -> QuickChecks.mark(this, QuickChecks.Item.HOME)
+            Surface.LOCK_SCREEN -> QuickChecks.mark(this, QuickChecks.Item.LOCK_SCREEN)
+            Surface.APP -> Unit
+        }
+    }
+
+    private fun perform(action: TapAction): Boolean = when (action) {
+        TapAction.NONE -> false
+        TapAction.LOCK -> lock()
+        TapAction.SCREENSHOT -> performGlobalAction(GLOBAL_ACTION_TAKE_SCREENSHOT)
+        TapAction.FLASHLIGHT -> (torch?.toggle() ?: false).also { if (it) buzz() }
+        TapAction.NOTIFICATIONS -> buzzThen { performGlobalAction(GLOBAL_ACTION_NOTIFICATIONS) }
+        TapAction.QUICK_SETTINGS -> buzzThen { performGlobalAction(GLOBAL_ACTION_QUICK_SETTINGS) }
+        TapAction.RECENTS -> buzzThen { performGlobalAction(GLOBAL_ACTION_RECENTS) }
+        TapAction.POWER_MENU -> buzzThen { performGlobalAction(GLOBAL_ACTION_POWER_DIALOG) }
+    }
+
+    private fun maxTaps() = if (Prefs.tripleAction(this) == TapAction.NONE) 2 else 3
+
+    private fun schedule(delayMs: Long, block: () -> Unit) {
+        val r = Runnable {
+            pending = null
+            block()
+        }
+        pending = r
+        handler.postDelayed(r, delayMs)
+    }
+
+    private fun cancelPending() {
+        pending?.let { handler.removeCallbacks(it) }
+        pending = null
+    }
+
+    // ---- where are we? ---------------------------------------------------------
 
     private fun refresh() {
-        val w = watcher ?: return
         val now = currentSurface()
         if (now != surface) {
             log { "surface $surface -> $now" }
-            detector.reset()
+            screenTaps.reset()
+            stripTaps.reset()
             surface = now
         }
-        if (now != null) w.show() else w.hide()
+        when (now) {
+            Surface.HOME, Surface.LOCK_SCREEN -> watcher?.show()
+            else -> watcher?.hide()
+        }
+        if (now == Surface.APP && SystemClock.uptimeMillis() >= stripSuppressedUntil) {
+            strip?.show(statusBarHeight)
+        } else if (now != Surface.APP) {
+            strip?.hide()
+        }
     }
 
     private fun currentSurface(): Surface? {
         if (!power.isInteractive) return null
-        val active = windows.firstOrNull { it.isActive }
+        val all = windows
+        val active = all.firstOrNull { it.isActive }
 
         if (keyguard.isKeyguardLocked) {
             if (!Prefs.lockScreen(this)) return null
@@ -234,37 +353,72 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
             return Surface.LOCK_SCREEN
         }
 
-        if (!Prefs.homeEnabled(this)) return null
         if (active?.type != AccessibilityWindowInfo.TYPE_APPLICATION) return null
-        val home = homePackage ?: resolveHomePackage().also { homePackage = it } ?: return null
-        return if (active.root?.packageName?.toString() == home) Surface.HOME else null
+        val pkg = active.root?.packageName?.toString() ?: return null
+        val home = homePackage ?: resolveHomePackage().also { homePackage = it }
+
+        if (pkg == home) return if (Prefs.homeEnabled(this)) Surface.HOME else null
+
+        if (!Prefs.statusBar(this) || isExcluded(pkg)) return null
+        statusBarHeight = visibleStatusBarHeight(all)
+        return if (statusBarHeight > 0) Surface.APP else null
+    }
+
+    /** Height of the status bar if it's on screen (hidden in full-screen video, games, …). */
+    private fun visibleStatusBarHeight(all: List<AccessibilityWindowInfo>): Int {
+        val screen = getSystemService(WindowManager::class.java).maximumWindowMetrics.bounds
+        val bounds = Rect()
+        return all.firstNotNullOfOrNull { w ->
+            if (w.type != AccessibilityWindowInfo.TYPE_SYSTEM) return@firstNotNullOfOrNull null
+            w.getBoundsInScreen(bounds)
+            val isStatusBar = bounds.top == 0 && bounds.left == 0 &&
+                bounds.width() >= screen.width() * 0.9 &&
+                bounds.height() in 1..(screen.height() / 8)
+            if (isStatusBar) bounds.height() else null
+        } ?: 0
+    }
+
+    private fun isExcluded(pkg: String): Boolean {
+        if (pkg == packageName) return false
+        if (pkg in Prefs.excludedApps(this)) return true
+        if (!Prefs.ignoreGames(this)) return false
+        return gameCache.getOrPut(pkg) { InstalledApps.isGame(this, pkg) }
     }
 
     /** Things that look like the right surface but must never trigger. */
-    private fun isBlocked(surface: Surface): Boolean {
-        val ids = when (surface) {
+    private fun blockReason(surface: Surface): String? {
+        val root = rootInActiveWindow ?: return null
+        val reason = when (surface) {
             Surface.HOME -> {
-                val home = homePackage ?: return false
-                LAUNCHER_BLOCKING_IDS.map { "$home:id/$it" }
+                val home = homePackage ?: return null
+                val height = getSystemService(WindowManager::class.java).maximumWindowMetrics.bounds.height()
+                // Debug builds can skip the known names to exercise the generic fallback.
+                val genericOnly = BuildConfig.DEBUG &&
+                    Prefs.of(this).getBoolean("debug_generic_only", false)
+                LauncherGuard.blockReason(root, home, height, useKnownIds = !genericOnly)
             }
-            Surface.LOCK_SCREEN -> BOUNCER_IDS.map { "$SYSTEM_UI:id/$it" }
+            Surface.LOCK_SCREEN -> LOCK_SCREEN_BLOCKING_IDS
+                .map { "$SYSTEM_UI:id/$it" }
+                .firstOrNull { id -> root.findAccessibilityNodeInfosByViewId(id).any { it.isVisibleToUser } }
+            Surface.APP -> null
         }
-        val root = rootInActiveWindow ?: return false
-        val hit = ids.firstOrNull { id ->
-            root.findAccessibilityNodeInfosByViewId(id).any { it.isVisibleToUser }
-        } ?: return false
-
-        log { "blocked by $hit" }
-        if (hit.endsWith(":id/apps_view")) QuickChecks.mark(this, QuickChecks.Item.DRAWER)
-        return true
+        if (reason != null) log { "blocked by $reason" }
+        return reason
     }
 
-    /** Debug aid: names of visible views in the active window (no text). */
+    /** Debug aid: names of visible views and scrollable lists in the active window (no text). */
     private fun visibleIds(): Set<String> {
         val out = sortedSetOf<String>()
-        fun walk(node: android.view.accessibility.AccessibilityNodeInfo?, depth: Int) {
+        fun walk(node: AccessibilityNodeInfo?, depth: Int) {
             if (node == null || depth > 40 || !node.isVisibleToUser) return
             node.viewIdResourceName?.substringAfter(":id/")?.let { out += it }
+            if (node.isScrollable) {
+                val b = Rect().also { node.getBoundsInScreen(it) }
+                val ci = node.collectionInfo
+                out += "SCROLL[${node.className?.toString()?.substringAfterLast('.')} " +
+                    "id=${node.viewIdResourceName?.substringAfter(":id/")} ${b.width()}x${b.height()} " +
+                    "rows=${ci?.rowCount} cols=${ci?.columnCount}]"
+            }
             for (i in 0 until node.childCount) walk(node.getChild(i), depth + 1)
         }
         walk(rootInActiveWindow, 0)
@@ -277,7 +431,7 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
             ?.activityInfo?.packageName
     }
 
-    // ---- misc ---------------------------------------------------------------
+    // ---- misc -------------------------------------------------------------------
 
     private fun tearDown() {
         if (instance == null) return
@@ -285,8 +439,12 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
         Prefs.of(this).unregisterOnSharedPreferenceChangeListener(this)
         runCatching { unregisterReceiver(screenReceiver) }
         watcher?.hide()
-        watcher = null
+        strip?.hide()
+        fade?.hide()
         torch?.release()
+        watcher = null
+        strip = null
+        fade = null
         torch = null
         surface = null
         instance = null
@@ -310,12 +468,8 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
     companion object {
         private const val TAG = "TapNap"
         private const val CONFIRM_DELAY_MS = 150L
-        /** Set to true to log visible view names on each confirm (debug builds only). */
-        private const val DUMP_IDS = false
+        private const val PASS_THROUGH_MS = 600L
         private const val SYSTEM_UI = "com.android.systemui"
-
-        /** Launcher3 / Pixel Launcher views: app drawer and recents. */
-        private val LAUNCHER_BLOCKING_IDS = listOf("apps_view", "overview_panel")
 
         /**
          * SystemUI views over the lock screen that must never trigger:
@@ -323,13 +477,13 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
          * events until it is open, so the swipe looks like a tap) and
          * PIN / pattern / password entry.
          */
-        private val BOUNCER_IDS = listOf(
-            "quick_settings_container",   // verified on Pixel, Android 17
-            "quick_qs_panel",             // verified on Pixel, Android 17
+        private val LOCK_SCREEN_BLOCKING_IDS = listOf(
+            "quick_settings_container",    // verified on Pixel, Android 17
+            "quick_qs_panel",              // verified on Pixel, Android 17
             "keyguard_security_container", // verified on Pixel, Android 17 (all bouncer types)
-            "pinEntry",                   // verified on Pixel, Android 17
-            "lockPatternView",            // AOSP pattern view
-            "passwordEntry",              // AOSP password field
+            "pinEntry",                    // verified on Pixel, Android 17
+            "lockPatternView",             // AOSP pattern view
+            "passwordEntry",               // AOSP password field
         )
 
         @Volatile
