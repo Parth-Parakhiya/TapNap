@@ -10,7 +10,7 @@
     <string name="status_stopped_title">O TapNap parou</string>
     <string name="status_stopped_body">O Android interrompeu o serviço do TapNap. Desative e ative novamente o TapNap nas configurações de acessibilidade.</string>
     <string name="status_off_button">Abrir configurações de acessibilidade</string>
-    <string name="status_off_steps">Acessibilidade → TapNap → Usar o TapNap</string>
+    <string name="status_off_steps">Acessibilidade → TapNap → Usar TapNap</string>
 
     <!-- Conflict -->
     <string name="conflict_title">Outro app de toque duplo está ativo</string>
@@ -112,9 +112,9 @@
     <string name="onb_welcome_body">Bloqueie o smartphone tocando duas vezes em qualquer espaço vazio da tela inicial. Toque duas vezes na tela de bloqueio para desligar a tela de novo. O desbloqueio por impressão digital e por rosto continua funcionando.</string>
     <string name="onb_start">Começar</string>
     <string name="onb_turn_on_title">Ative o TapNap</string>
-    <string name="onb_turn_on_1">Toque em Abrir configurações de acessibilidade</string>
-    <string name="onb_turn_on_2">Encontre o TapNap. Ele pode estar em Apps baixados.</string>
-    <string name="onb_turn_on_3">Ative Usar o TapNap e confirme</string>
+    <string name="onb_turn_on_1">Toque em “Abrir configurações de acessibilidade”</string>
+    <string name="onb_turn_on_2">Encontre o TapNap. Ele pode estar em “Apps baixados”.</string>
+    <string name="onb_turn_on_3">Ative “Usar TapNap” e confirme</string>
     <string name="onb_turn_on_waiting">Aguardando a ativação do TapNap…</string>
     <string name="onb_turn_on_done">O TapNap está ativado</string>
     <string name="onb_later">Mais tarde</string>

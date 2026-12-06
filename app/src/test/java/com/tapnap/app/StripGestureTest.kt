@@ -56,6 +56,22 @@ class StripGestureTest {
     }
 
     @Test
+    fun drawerParkedOffScreenHasNoVisibleSpan() {
+        // Nova keeps its closed drawer below the screen.
+        assertTrue(LauncherGuard.visibleSpan(top = 2992, bottom = 5984, screen = 2992) == 0)
+    }
+
+    @Test
+    fun openDrawerIsFullyOnScreen() {
+        assertTrue(LauncherGuard.visibleSpan(top = 342, bottom = 2992, screen = 2992) == 2650)
+    }
+
+    @Test
+    fun halfwayOpenDrawerCountsOnlyTheVisiblePart() {
+        assertTrue(LauncherGuard.visibleSpan(top = 1500, bottom = 4492, screen = 2992) == 1492)
+    }
+
+    @Test
     fun shortGridIsNotAnAppDrawer() {
         assertFalse(LauncherGuard.looksLikeAppGrid(rows = 6, cols = 5, height = 900, screenHeight = 2992))
     }

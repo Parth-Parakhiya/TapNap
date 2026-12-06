@@ -10,7 +10,7 @@
     <string name="status_stopped_title">TapNap が停止しました</string>
     <string name="status_stopped_body">Android によって TapNap のサービスが停止されました。ユーザー補助の設定で TapNap をオフにしてから、もう一度オンにしてください。</string>
     <string name="status_off_button">ユーザー補助の設定を開く</string>
-    <string name="status_off_steps">ユーザー補助 → TapNap → TapNap を使用</string>
+    <string name="status_off_steps">ユーザー補助 → TapNap → TapNapを使用</string>
 
     <!-- Conflict -->
     <string name="conflict_title">別のダブルタップ アプリがオンになっています</string>
@@ -112,7 +112,7 @@
     <string name="onb_turn_on_title">TapNap をオンにする</string>
     <string name="onb_turn_on_1">[ユーザー補助の設定を開く] をタップ</string>
     <string name="onb_turn_on_2">TapNap を探します（[ダウンロードしたアプリ] にある場合があります）</string>
-    <string name="onb_turn_on_3">[TapNap を使用] をオンにして確定</string>
+    <string name="onb_turn_on_3">[TapNapを使用] をオンにして確定</string>
     <string name="onb_turn_on_waiting">TapNap がオンになるのを待っています…</string>
     <string name="onb_turn_on_done">TapNap はオンです</string>
     <string name="onb_later">後で</string>

@@ -40,7 +40,7 @@ Before each new release, raise `versionCode` (and usually `versionName`) in `app
 > • Pick the action: lock, screenshot, flashlight, notifications, Quick Settings, recent apps or power menu.
 > • Optional triple-tap for a second action.
 > • Optional: double-tap the status bar to lock from inside any app. Games and apps you choose are excluded.
-> • Works with the Pixel Launcher and other launchers.
+> • Works with the Pixel Launcher, Nova, Niagara and other launchers.
 > • Quick Settings tile, haptic feedback, adjustable tap speed and a practice pad.
 > • Tells you if Android ever switches it off.
 >

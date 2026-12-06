@@ -158,9 +158,19 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
 
         val maxTaps = maxTaps()
         val taps = screenTaps.onDown(now, Prefs.timeout(this), maxTaps)
+        if (BuildConfig.DEBUG && Prefs.of(this).getBoolean("debug_dump_down", false)) {
+            log { "ids at down: ${visibleIds()}" }
+        }
 
         cancelPending()
         if (taps < 2) {
+            // A first tap that closes an open folder is "using the launcher",
+            // not tapping empty space, so it can't begin a double tap.
+            if (expected == Surface.HOME && folderOpen()) {
+                screenTaps.onUiActivity(now)
+                log { "down on HOME closes a folder; ignoring" }
+                return
+            }
             log { "down on $expected" }
             return
         }
@@ -355,6 +365,12 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
 
         if (active?.type != AccessibilityWindowInfo.TYPE_APPLICATION) return null
         val pkg = active.root?.packageName?.toString() ?: return null
+        // The user may switch launchers at any time; re-check when another
+        // launcher-capable app comes to the front.
+        if (pkg != homePackage && pkg in homeCandidates()) {
+            homePackage = resolveHomePackage()
+            log { "home app is now $homePackage" }
+        }
         val home = homePackage ?: resolveHomePackage().also { homePackage = it }
 
         if (pkg == home) return if (Prefs.homeEnabled(this)) Surface.HOME else null
@@ -385,17 +401,36 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
         return gameCache.getOrPut(pkg) { InstalledApps.isGame(this, pkg) }
     }
 
+    private fun folderOpen(): Boolean {
+        val root = rootInActiveWindow ?: return false
+        val home = homePackage ?: return false
+        return LauncherGuard.hasOverlayClosedByTap(root, home)
+    }
+
     /** Things that look like the right surface but must never trigger. */
     private fun blockReason(surface: Surface): String? {
         val root = rootInActiveWindow ?: return null
         val reason = when (surface) {
             Surface.HOME -> {
                 val home = homePackage ?: return null
+                // Keyboard up on the home screen = searching (any launcher).
+                if (windows.any { it.type == AccessibilityWindowInfo.TYPE_INPUT_METHOD }) {
+                    log { "blocked by keyboard" }
+                    return "keyboard"
+                }
                 val height = getSystemService(WindowManager::class.java).maximumWindowMetrics.bounds.height()
                 // Debug builds can skip the known names to exercise the generic fallback.
                 val genericOnly = BuildConfig.DEBUG &&
                     Prefs.of(this).getBoolean("debug_generic_only", false)
-                LauncherGuard.blockReason(root, home, height, useKnownIds = !genericOnly)
+                LauncherGuard.blockReason(
+                    root, home, height,
+                    useKnownIds = !genericOnly,
+                    debug = if (BuildConfig.DEBUG && Prefs.of(this).getBoolean("debug_dump", false)) {
+                        { msg -> Log.d(TAG, msg) }
+                    } else {
+                        null
+                    },
+                )
             }
             Surface.LOCK_SCREEN -> LOCK_SCREEN_BLOCKING_IDS
                 .map { "$SYSTEM_UI:id/$it" }
@@ -423,6 +458,17 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
         }
         walk(rootInActiveWindow, 0)
         return out
+    }
+
+    private var homeCandidatesCache: Set<String>? = null
+
+    /** Every installed app that can act as a home screen (cached; launchers rarely change). */
+    private fun homeCandidates(): Set<String> = homeCandidatesCache ?: run {
+        val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
+        packageManager.queryIntentActivities(intent, 0)
+            .map { it.activityInfo.packageName }
+            .toSet()
+            .also { homeCandidatesCache = it }
     }
 
     private fun resolveHomePackage(): String? {

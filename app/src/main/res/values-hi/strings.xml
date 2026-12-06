@@ -112,9 +112,9 @@
     <string name="onb_welcome_body">होम स्क्रीन पर किसी भी खाली जगह पर दो बार टैप करके अपना फ़ोन लॉक करें. डिसप्ले फिर से बंद करने के लिए, लॉक स्क्रीन पर दो बार टैप करें. फ़िंगरप्रिंट और चेहरे से अनलॉक करने की सुविधा पहले की तरह काम करती रहेगी.</string>
     <string name="onb_start">शुरू करें</string>
     <string name="onb_turn_on_title">TapNap चालू करें</string>
-    <string name="onb_turn_on_1">सुलभता सेटिंग खोलें पर टैप करें</string>
-    <string name="onb_turn_on_2">TapNap ढूंढें. यह डाउनलोड किए गए ऐप्लिकेशन में हो सकता है.</string>
-    <string name="onb_turn_on_3">TapNap का इस्तेमाल करें को चालू करें और पुष्टि करें</string>
+    <string name="onb_turn_on_1">“सुलभता सेटिंग खोलें” पर टैप करें</string>
+    <string name="onb_turn_on_2">TapNap ढूंढें. यह “डाउनलोड किए गए ऐप्लिकेशन” में हो सकता है.</string>
+    <string name="onb_turn_on_3">“TapNap का इस्तेमाल करें” को चालू करें और पुष्टि करें</string>
     <string name="onb_turn_on_waiting">TapNap के चालू होने का इंतज़ार किया जा रहा है…</string>
     <string name="onb_turn_on_done">TapNap चालू है</string>
     <string name="onb_later">बाद में</string>

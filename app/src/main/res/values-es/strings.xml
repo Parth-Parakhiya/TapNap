@@ -112,9 +112,9 @@
     <string name="onb_welcome_body">Bloquea el teléfono tocando dos veces cualquier espacio vacío de la pantalla de inicio. Toca dos veces la pantalla de bloqueo para volver a apagarla. El desbloqueo con huella y con la cara sigue funcionando.</string>
     <string name="onb_start">Empezar</string>
     <string name="onb_turn_on_title">Activa TapNap</string>
-    <string name="onb_turn_on_1">Toca Abrir ajustes de accesibilidad</string>
-    <string name="onb_turn_on_2">Busca TapNap. Puede estar en Aplicaciones descargadas.</string>
-    <string name="onb_turn_on_3">Activa Usar TapNap y confirma</string>
+    <string name="onb_turn_on_1">Toca «Abrir ajustes de accesibilidad»</string>
+    <string name="onb_turn_on_2">Busca TapNap. Puede estar en «Aplicaciones descargadas».</string>
+    <string name="onb_turn_on_3">Activa «Usar TapNap» y confirma</string>
     <string name="onb_turn_on_waiting">Esperando a que se active TapNap…</string>
     <string name="onb_turn_on_done">TapNap está activado</string>
     <string name="onb_later">Más tarde</string>

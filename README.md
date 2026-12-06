@@ -6,7 +6,7 @@ Built for Pixel phones, which don't have this gesture built in. Requires Android
 
 ## Features
 
-- **Double-tap anywhere empty on the home screen.** No widget needed. Taps in the app drawer, recent apps, on icons and after swipes are ignored, on the Pixel Launcher and (via a launcher-independent app-grid detector) on other launchers.
+- **Double-tap anywhere empty on the home screen.** No widget needed. Taps in the app drawer, recent apps, on icons and after swipes are ignored, Tested on the Pixel Launcher, Nova Launcher and Niagara Launcher; other launchers are covered by a launcher-independent app-grid detector. Open folders and an open keyboard (search) are respected too.
 - **Double-tap the lock screen** to turn the display off without unlocking. Ignored when the PIN screen, notification shade, camera or a call is showing.
 - **Double-tap the status bar inside any app** (optional, off by default). Swiping down still opens the shade; single taps pass through to the status bar (e.g. the call chip). Games and chosen apps can be excluded.
 - **Choose the action:** lock (default), screenshot, flashlight, notifications, Quick Settings, recent apps or power menu.
