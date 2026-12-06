@@ -45,6 +45,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -140,7 +142,9 @@ private fun ColumnScope.Welcome() {
         stringResource(R.string.onb_welcome_title),
         style = MaterialTheme.typography.headlineLarge,
         textAlign = TextAlign.Center,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .semantics { heading() },
     )
     Spacer(Modifier.height(16.dp))
     Text(
@@ -154,14 +158,22 @@ private fun ColumnScope.Welcome() {
 
 @Composable
 private fun Privacy() {
-    Text(stringResource(R.string.disclosure_title), style = MaterialTheme.typography.headlineMedium)
+    Text(
+        stringResource(R.string.disclosure_title),
+        style = MaterialTheme.typography.headlineMedium,
+        modifier = Modifier.semantics { heading() },
+    )
     Spacer(Modifier.height(20.dp))
     DisclosureBody()
 }
 
 @Composable
 private fun TurnOn(serviceOn: Boolean) {
-    Text(stringResource(R.string.onb_turn_on_title), style = MaterialTheme.typography.headlineMedium)
+    Text(
+        stringResource(R.string.onb_turn_on_title),
+        style = MaterialTheme.typography.headlineMedium,
+        modifier = Modifier.semantics { heading() },
+    )
     Spacer(Modifier.height(20.dp))
     listOf(R.string.onb_turn_on_1, R.string.onb_turn_on_2, R.string.onb_turn_on_3)
         .forEachIndexed { i, text ->
@@ -205,7 +217,11 @@ private fun TurnOn(serviceOn: Boolean) {
 
 @Composable
 private fun TryIt() {
-    Text(stringResource(R.string.onb_try_title), style = MaterialTheme.typography.headlineMedium)
+    Text(
+        stringResource(R.string.onb_try_title),
+        style = MaterialTheme.typography.headlineMedium,
+        modifier = Modifier.semantics { heading() },
+    )
     Spacer(Modifier.height(16.dp))
     Text(stringResource(R.string.onb_try_body), style = MaterialTheme.typography.bodyLarge)
     Spacer(Modifier.height(16.dp))

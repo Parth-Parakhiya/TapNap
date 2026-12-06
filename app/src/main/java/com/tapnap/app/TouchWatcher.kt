@@ -23,6 +23,8 @@ class TouchWatcher(
 
     @SuppressLint("ClickableViewAccessibility")
     private val view = View(service).apply {
+        // Invisible helper window: keep it out of the accessibility tree.
+        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
         setOnTouchListener { _, event ->
             if (event.actionMasked == MotionEvent.ACTION_OUTSIDE) onTouchDown()
             false

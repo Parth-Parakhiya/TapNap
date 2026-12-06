@@ -35,6 +35,10 @@ If Android backup is on for your phone, Android may include these settings in yo
 
 If you install TapNap from Google Play, it may ask Google Play to show the standard "rate this app" prompt after you've used it a while. That prompt is shown by Google Play; TapNap doesn't send any data for it.
 
+## Reporting a problem
+
+The "Report a problem" button lets you either email the developer (parthparakhiya.dev@gmail.com) through your own email app, or open a public bug report on GitHub in your browser. Both are pre-filled with your phone model, Android version, TapNap version, home-screen app and two TapNap settings, so the problem can be reproduced. Nothing is sent unless you choose to send it, and you can edit or delete any of it first. Emails are used only to answer your report. GitHub reports are public, and GitHub's own privacy policy applies to them.
+
 ## Permissions
 
 | Permission | Why |
@@ -57,4 +61,4 @@ If this policy changes, the updated version will be published at this same addre
 
 ## Contact
 
-For questions about this policy, contact the developer through the email address on TapNap's Google Play listing.
+For questions about this policy, email parthparakhiya.dev@gmail.com.

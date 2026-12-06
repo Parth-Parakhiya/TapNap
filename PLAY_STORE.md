@@ -22,7 +22,7 @@ Before each new release, raise `versionCode` (and usually `versionName`) in `app
 - **Default language:** English
 - **App or game:** App. **Free or paid:** Free
 - **Category:** Tools
-- **Contact email:** your developer email
+- **Contact email:** parthparakhiya.dev@gmail.com (the in-app "Report a problem" email goes here too)
 - **Privacy policy URL:** https://parth-parakhiya.github.io/TapNap/PRIVACY.html (served by GitHub Pages from `PRIVACY.md`; edit that file and push to update it)
 
 ### Store listing

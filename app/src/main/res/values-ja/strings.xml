@@ -132,4 +132,17 @@
     <string name="tile_label">画面をロック</string>
     <string name="accessibility_description">ホーム画面をダブルタップしたときに画面をロックし、ロック画面をダブルタップしたときに画面をオフにし、選択したその他の操作を実行できるようにします。ステータスバーのダブルタップをオンにすると、除外したアプリをスキップするために、開いているアプリも確認します。TapNap が確認するのは、表示中の画面やアプリと、操作がタップかスワイプかだけです。画面の内容を読み取ったり、保存したり、送信したりすることはありません。</string>
     <string name="toast_enable_service">TapNap: 先にユーザー補助の設定でサービスをオンにしてください</string>
+
+    <!-- Feedback and TalkBack -->
+    <string name="more_feedback">問題を報告</string>
+    <string name="more_feedback_sub">スマートフォンのモデルと Android のバージョンを入力済みの状態で、デベロッパーにメールするか不具合レポートを作成します</string>
+    <string name="more_feedback_btn">報告</string>
+    <string name="talkback_title">TalkBack がオンです</string>
+    <string name="talkback_body">TalkBack がオンの間は Android がすべてのタップを処理するため、ダブルタップは TapNap に届きません。代わりにクイック設定タイルを使ってロックしてください。</string>
+    <string name="feedback_choose">報告方法を選んでください。メールはデベロッパーにのみ届きます。GitHub のレポートは公開され、GitHub アカウントが必要です。</string>
+    <string name="feedback_email">メール</string>
+    <string name="feedback_github">GitHub</string>
+    <string name="feedback_email_subject">TapNap の不具合報告</string>
+    <string name="feedback_email_body">何が起こりましたか？本来どうなるはずでしたか？</string>
+    <string name="feedback_no_email">メールアプリが見つかりません。%1$s までご連絡ください</string>
 </resources>

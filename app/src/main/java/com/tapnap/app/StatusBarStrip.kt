@@ -62,6 +62,11 @@ class StatusBarStrip(
 
     @SuppressLint("ViewConstructor")
     private inner class TouchStrip(context: Context) : View(context) {
+        init {
+            // Invisible gesture strip: keep it out of the accessibility tree.
+            importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
+        }
+
         private val slop = ViewConfiguration.get(context).scaledTouchSlop.toFloat()
         private var downX = 0f
         private var downY = 0f

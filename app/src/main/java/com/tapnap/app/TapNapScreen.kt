@@ -69,6 +69,13 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
@@ -84,6 +91,8 @@ fun TapNapScreen(
     onRemindChanged: (Boolean) -> Unit,
     onDismissChecks: () -> Unit,
     onOpenExclusions: () -> Unit,
+    onReportByEmail: () -> Unit,
+    onReportOnGitHub: () -> Unit,
 ) {
     val context = LocalContext.current
     val prefs = remember { Prefs.of(context) }
@@ -99,6 +108,7 @@ fun TapNapScreen(
 
     var showDisclosure by remember { mutableStateOf(false) }
     var picking by remember { mutableStateOf<ActionSlot?>(null) }
+    var showReport by remember { mutableStateOf(false) }
 
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
 
@@ -128,6 +138,14 @@ fun TapNapScreen(
             )
 
             if (status.conflict) ConflictCard(onOpenSettings = onOpenAccessibility)
+
+            if (status.touchExploration) {
+                NoticeCard(
+                    icon = Icons.Filled.Info,
+                    title = stringResource(R.string.talkback_title),
+                    body = stringResource(R.string.talkback_body),
+                ) {}
+            }
 
             val checks = buildList {
                 if (homeEnabled) add(Check(R.string.check_home, status.homeChecked))
@@ -254,10 +272,34 @@ fun TapNapScreen(
                     enabled = status.serviceOn,
                     onClick = onLockNow,
                 )
+                ActionRow(
+                    title = stringResource(R.string.more_feedback),
+                    subtitle = stringResource(R.string.more_feedback_sub),
+                    action = stringResource(R.string.more_feedback_btn),
+                    onClick = { showReport = true },
+                )
             }
 
             PrivacyNote()
         }
+    }
+
+    if (showReport) {
+        AlertDialog(
+            onDismissRequest = { showReport = false },
+            title = { Text(stringResource(R.string.more_feedback)) },
+            text = { Text(stringResource(R.string.feedback_choose)) },
+            confirmButton = {
+                TextButton(onClick = { showReport = false; onReportByEmail() }) {
+                    Text(stringResource(R.string.feedback_email))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showReport = false; onReportOnGitHub() }) {
+                    Text(stringResource(R.string.feedback_github))
+                }
+            },
+        )
     }
 
     if (showDisclosure) {
@@ -342,7 +384,11 @@ private fun StatusCard(
                 Icon(look.icon, contentDescription = null, modifier = Modifier.size(28.dp))
             }
             Spacer(Modifier.height(16.dp))
-            Text(stringResource(look.title), style = MaterialTheme.typography.headlineSmall)
+            Text(
+                stringResource(look.title),
+                style = MaterialTheme.typography.headlineSmall,
+                modifier = Modifier.semantics { heading() },
+            )
             Spacer(Modifier.height(6.dp))
             Text(stringResource(look.body), style = MaterialTheme.typography.bodyLarge)
 
@@ -517,7 +563,9 @@ private fun Section(title: String, content: @Composable ColumnScope.() -> Unit) 
             text = title,
             style = MaterialTheme.typography.titleSmall,
             color = MaterialTheme.colorScheme.primary,
-            modifier = Modifier.padding(start = 16.dp, bottom = 8.dp),
+            modifier = Modifier
+                .padding(start = 16.dp, bottom = 8.dp)
+                .semantics { heading() },
         )
         Card(
             shape = RoundedCornerShape(24.dp),
@@ -608,7 +656,13 @@ private fun SpeedSlider(timeoutMs: Int, onChange: (Int) -> Unit) {
                 color = MaterialTheme.colorScheme.primary,
             )
         }
+        val label = stringResource(R.string.setting_speed)
+        val valueText = stringResource(R.string.setting_speed_value, timeoutMs)
         Slider(
+            modifier = Modifier.semantics {
+                contentDescription = label
+                stateDescription = valueText
+            },
             value = timeoutMs.toFloat(),
             onValueChange = { v ->
                 val snapped = (v / Prefs.TIMEOUT_STEP).roundToInt() * Prefs.TIMEOUT_STEP
@@ -675,9 +729,11 @@ internal fun PracticePad(timeoutMs: Int) {
         modifier = Modifier
             .padding(horizontal = 16.dp, vertical = 8.dp)
             .fillMaxWidth()
-            .height(168.dp)
+            .heightIn(min = 168.dp) // grows with large fonts instead of clipping
             .clip(RoundedCornerShape(20.dp))
             .background(bg)
+            // TalkBack reads the result aloud as it changes.
+            .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }
             .pointerInput(timeoutMs) {
                 awaitEachGesture {
                     val down = awaitFirstDown()
@@ -701,7 +757,10 @@ internal fun PracticePad(timeoutMs: Int) {
             },
         contentAlignment = Alignment.Center,
     ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier.padding(vertical = 24.dp),
+        ) {
             Icon(icon, contentDescription = null, tint = fg, modifier = Modifier.size(36.dp))
             Spacer(Modifier.height(12.dp))
             Text(

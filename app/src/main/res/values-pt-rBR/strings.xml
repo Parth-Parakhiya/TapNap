@@ -134,4 +134,17 @@
     <string name="tile_label">Bloquear tela</string>
     <string name="accessibility_description">Permite que o TapNap bloqueie a tela quando você toca duas vezes na tela inicial, desligue a tela quando você toca duas vezes na tela de bloqueio e execute qualquer outra ação escolhida. Se você ativar o toque duplo na barra de status, o TapNap também verifica qual app está aberto para ignorar os apps excluídos. O TapNap só verifica qual tela ou app está aberto e se um toque foi um toque ou um deslize. Ele nunca lê, salva ou envia nada da sua tela.</string>
     <string name="toast_enable_service">TapNap: primeiro ative o serviço nas configurações de acessibilidade</string>
+
+    <!-- Feedback and TalkBack -->
+    <string name="more_feedback">Informar um problema</string>
+    <string name="more_feedback_sub">Envie um e-mail ao desenvolvedor ou abra um relatório de bug, com o modelo do smartphone e a versão do Android</string>
+    <string name="more_feedback_btn">Informar</string>
+    <string name="talkback_title">O TalkBack está ativado</string>
+    <string name="talkback_body">Com o TalkBack ativado, o Android processa cada toque, então os toques duplos não chegam ao TapNap. Use o bloco de Configurações rápidas para bloquear.</string>
+    <string name="feedback_choose">Como você quer informar o problema? O e-mail vai só para o desenvolvedor. Relatórios no GitHub são públicos e exigem uma conta do GitHub.</string>
+    <string name="feedback_email">E-mail</string>
+    <string name="feedback_github">GitHub</string>
+    <string name="feedback_email_subject">Problema no TapNap</string>
+    <string name="feedback_email_body">O que aconteceu e o que você esperava?</string>
+    <string name="feedback_no_email">Nenhum app de e-mail encontrado. Escreva para %1$s</string>
 </resources>

@@ -17,7 +17,11 @@ class FadeOverlay(service: AccessibilityService) {
 
     private val windowManager = service.getSystemService(WindowManager::class.java)
     private val handler = Handler(Looper.getMainLooper())
-    private val view = View(service).apply { setBackgroundColor(Color.BLACK) }
+    private val view = View(service).apply {
+        setBackgroundColor(Color.BLACK)
+        // Visual effect only: keep it out of the accessibility tree.
+        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
+    }
     private var shown = false
 
     private val params = WindowManager.LayoutParams(

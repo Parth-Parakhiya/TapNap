@@ -8,10 +8,13 @@ import android.content.pm.PackageManager
 import android.graphics.drawable.Icon
 import android.os.Build
 import android.database.ContentObserver
+import android.net.Uri
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
+import android.view.accessibility.AccessibilityManager
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -22,6 +25,8 @@ import androidx.compose.runtime.setValue
 import com.google.android.play.core.review.ReviewManagerFactory
 
 private const val REVIEW_AFTER_SUCCESSES = 20
+private const val ISSUES_URL = "https://github.com/Parth-Parakhiya/TapNap/issues/new"
+private const val SUPPORT_EMAIL = "parthparakhiya.dev@gmail.com"
 
 /** Everything the screen needs to know about the outside world, refreshed on resume. */
 data class AppStatus(
@@ -32,6 +37,8 @@ data class AppStatus(
     val lockScreenChecked: Boolean = false,
     val drawerChecked: Boolean = false,
     val checksDismissed: Boolean = false,
+    /** TalkBack (touch exploration) intercepts touches, so tap detection can't work. */
+    val touchExploration: Boolean = false,
 )
 
 class MainActivity : ComponentActivity() {
@@ -83,6 +90,8 @@ class MainActivity : ComponentActivity() {
                             refreshStatus()
                         },
                         onOpenExclusions = { screen = Screen.EXCLUSIONS },
+                        onReportByEmail = { reportByEmail() },
+                        onReportOnGitHub = { reportOnGitHub() },
                     )
                     Screen.EXCLUSIONS -> ExclusionsScreen(onBack = { screen = Screen.MAIN })
                 }
@@ -129,6 +138,48 @@ class MainActivity : ComponentActivity() {
         super.onStop()
     }
 
+    /** Phone and app details that make a problem report reproducible. Nothing personal. */
+    private fun diagnostics(): String {
+        val version = packageManager.getPackageInfo(packageName, 0).versionName
+        val home = packageManager.resolveActivity(
+            Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME), 0,
+        )?.activityInfo?.packageName
+        return """
+            Phone: ${Build.MANUFACTURER} ${Build.MODEL}
+            Android: ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})
+            TapNap: $version
+            Launcher: $home
+            Status bar in apps: ${Prefs.statusBar(this)}, tap speed: ${Prefs.timeout(this)} ms
+        """.trimIndent()
+    }
+
+    /**
+     * Opens the user's email app with a pre-filled report. TapNap itself has no
+     * internet access; nothing is sent unless the user sends the email.
+     */
+    private fun reportByEmail() {
+        val intent = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:"))
+            .putExtra(Intent.EXTRA_EMAIL, arrayOf(SUPPORT_EMAIL))
+            .putExtra(Intent.EXTRA_SUBJECT, getString(R.string.feedback_email_subject))
+            .putExtra(Intent.EXTRA_TEXT, getString(R.string.feedback_email_body) + "\n\n---\n" + diagnostics())
+        runCatching { startActivity(intent) }
+            .onFailure {
+                Toast.makeText(
+                    this, getString(R.string.feedback_no_email, SUPPORT_EMAIL), Toast.LENGTH_LONG,
+                ).show()
+            }
+    }
+
+    /** Opens a pre-filled public GitHub issue in the browser. */
+    private fun reportOnGitHub() {
+        val body = "**What happened?**\n\n\n**What did you expect?**\n\n\n---\n" + diagnostics()
+        val url = Uri.parse(ISSUES_URL).buildUpon()
+            .appendQueryParameter("labels", "bug")
+            .appendQueryParameter("body", body)
+            .build()
+        runCatching { startActivity(Intent(Intent.ACTION_VIEW, url)) }
+    }
+
     private fun markOnboarded() {
         Prefs.of(this).edit().putBoolean(Prefs.KEY_ONBOARDED, true).apply()
     }
@@ -159,6 +210,7 @@ class MainActivity : ComponentActivity() {
             lockScreenChecked = QuickChecks.isDone(this, QuickChecks.Item.LOCK_SCREEN),
             drawerChecked = QuickChecks.isDone(this, QuickChecks.Item.DRAWER),
             checksDismissed = QuickChecks.isDismissed(this),
+            touchExploration = getSystemService(AccessibilityManager::class.java).isTouchExplorationEnabled,
         )
     }
 

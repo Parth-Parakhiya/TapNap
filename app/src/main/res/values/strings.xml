@@ -136,4 +136,17 @@
     <string name="tile_label">Lock screen</string>
     <string name="accessibility_description">Lets TapNap lock your screen when you double-tap your home screen, turn the display off when you double-tap the lock screen, and run any other tap action you choose. If you turn on the status-bar double-tap, TapNap also checks which app is open so it can skip excluded apps. TapNap only checks which screen or app is showing and whether a touch was a tap or a swipe. It never reads, saves or sends anything on your screen.</string>
     <string name="toast_enable_service">TapNap: turn on the service in Accessibility settings first</string>
+
+    <!-- Feedback and TalkBack -->
+    <string name="more_feedback">Report a problem</string>
+    <string name="more_feedback_sub">Email the developer or open a bug report, with your phone model and Android version filled in</string>
+    <string name="more_feedback_btn">Report</string>
+    <string name="talkback_title">TalkBack is on</string>
+    <string name="talkback_body">While TalkBack is on, Android handles every touch itself, so double-tap gestures can\'t reach TapNap. Use the Quick Settings tile to lock instead.</string>
+    <string name="feedback_choose">How would you like to report it? Email goes privately to the developer. GitHub reports are public and need a GitHub account.</string>
+    <string name="feedback_email">Email</string>
+    <string name="feedback_github">GitHub</string>
+    <string name="feedback_email_subject">TapNap problem report</string>
+    <string name="feedback_email_body">What happened, and what did you expect?</string>
+    <string name="feedback_no_email">No email app found. Write to %1$s</string>
 </resources>

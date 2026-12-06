@@ -134,4 +134,17 @@
     <string name="tile_label">स्क्रीन लॉक करें</string>
     <string name="accessibility_description">इससे TapNap, होम स्क्रीन पर दो बार टैप करने पर स्क्रीन लॉक कर सकता है, लॉक स्क्रीन पर दो बार टैप करने पर डिसप्ले बंद कर सकता है, और आपकी चुनी हुई कोई दूसरी कार्रवाई कर सकता है. स्टेटस बार पर दो बार टैप करने की सुविधा चालू करने पर, TapNap यह भी देखता है कि कौनसा ऐप्लिकेशन खुला है, ताकि बाहर रखे गए ऐप्लिकेशन छोड़े जा सकें. TapNap सिर्फ़ यह देखता है कि कौनसी स्क्रीन या ऐप्लिकेशन खुला है और कोई टच, टैप था या स्वाइप. यह आपकी स्क्रीन की कोई भी जानकारी न तो पढ़ता है, न सेव करता है और न ही कहीं भेजता है.</string>
     <string name="toast_enable_service">TapNap: पहले सुलभता सेटिंग में सेवा चालू करें</string>
+
+    <!-- Feedback and TalkBack -->
+    <string name="more_feedback">समस्या की शिकायत करें</string>
+    <string name="more_feedback_sub">डेवलपर को ईमेल करें या गड़बड़ी की रिपोर्ट खोलें. इसमें आपके फ़ोन का मॉडल और Android वर्शन पहले से भरा होता है</string>
+    <string name="more_feedback_btn">शिकायत करें</string>
+    <string name="talkback_title">TalkBack चालू है</string>
+    <string name="talkback_body">TalkBack चालू होने पर, Android हर टच को खुद संभालता है. इसलिए, दो बार टैप करने की जानकारी TapNap तक नहीं पहुंचती. लॉक करने के लिए, फटाफट सेटिंग टाइल का इस्तेमाल करें.</string>
+    <string name="feedback_choose">आप समस्या की शिकायत कैसे करना चाहते हैं? ईमेल सिर्फ़ डेवलपर को जाता है. GitHub पर रिपोर्ट सार्वजनिक होती हैं और इसके लिए GitHub खाते की ज़रूरत होती है.</string>
+    <string name="feedback_email">ईमेल</string>
+    <string name="feedback_github">GitHub</string>
+    <string name="feedback_email_subject">TapNap में समस्या</string>
+    <string name="feedback_email_body">क्या हुआ और आपको क्या उम्मीद थी?</string>
+    <string name="feedback_no_email">कोई ईमेल ऐप्लिकेशन नहीं मिला. %1$s पर लिखें</string>
 </resources>

@@ -134,4 +134,17 @@
     <string name="tile_label">Verrouiller l\'écran</string>
     <string name="accessibility_description">Permet à TapNap de verrouiller l\'écran quand vous appuyez deux fois sur l\'écran d\'accueil, d\'éteindre l\'écran quand vous appuyez deux fois sur l\'écran de verrouillage, et d\'exécuter toute autre action choisie. Si vous activez le double appui sur la barre d\'état, TapNap vérifie aussi quelle app est ouverte afin d\'ignorer les apps exclues. TapNap vérifie seulement quel écran ou quelle app est affiché et si un contact était un appui ou un balayage. Il ne lit, n\'enregistre et n\'envoie jamais le contenu de votre écran.</string>
     <string name="toast_enable_service">TapNap : activez d\'abord le service dans les paramètres d\'accessibilité</string>
+
+    <!-- Feedback and TalkBack -->
+    <string name="more_feedback">Signaler un problème</string>
+    <string name="more_feedback_sub">Envoyez un e-mail au développeur ou ouvrez un rapport de bug, avec le modèle du téléphone et la version d\'Android</string>
+    <string name="more_feedback_btn">Signaler</string>
+    <string name="talkback_title">TalkBack est activé</string>
+    <string name="talkback_body">Quand TalkBack est activé, Android gère lui-même chaque contact : les doubles appuis n\'atteignent donc pas TapNap. Utilisez plutôt le bloc Réglages rapides pour verrouiller.</string>
+    <string name="feedback_choose">Comment souhaitez-vous signaler le problème ? L\'e-mail est envoyé uniquement au développeur. Les rapports GitHub sont publics et nécessitent un compte GitHub.</string>
+    <string name="feedback_email">E-mail</string>
+    <string name="feedback_github">GitHub</string>
+    <string name="feedback_email_subject">Problème avec TapNap</string>
+    <string name="feedback_email_body">Que s\'est-il passé, et à quoi vous attendiez-vous ?</string>
+    <string name="feedback_no_email">Aucune app de messagerie trouvée. Écrivez à %1$s</string>
 </resources>

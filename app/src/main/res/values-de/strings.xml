@@ -134,4 +134,17 @@
     <string name="tile_label">Bildschirm sperren</string>
     <string name="accessibility_description">Ermöglicht TapNap, den Bildschirm zu sperren, wenn du zweimal auf den Startbildschirm tippst, das Display auszuschalten, wenn du zweimal auf den Sperrbildschirm tippst, und jede andere gewählte Aktion auszuführen. Wenn du Doppeltippen auf die Statusleiste aktivierst, prüft TapNap außerdem, welche App geöffnet ist, um ausgenommene Apps zu überspringen. TapNap prüft nur, welcher Bildschirm oder welche App angezeigt wird und ob eine Berührung ein Tippen oder Wischen war. Es liest, speichert oder sendet nie Inhalte deines Bildschirms.</string>
     <string name="toast_enable_service">TapNap: Aktiviere zuerst den Dienst in den Bedienungshilfen</string>
+
+    <!-- Feedback and TalkBack -->
+    <string name="more_feedback">Problem melden</string>
+    <string name="more_feedback_sub">Schreibe dem Entwickler eine E-Mail oder erstelle einen Fehlerbericht, mit Smartphone-Modell und Android-Version</string>
+    <string name="more_feedback_btn">Melden</string>
+    <string name="talkback_title">TalkBack ist aktiviert</string>
+    <string name="talkback_body">Wenn TalkBack aktiviert ist, verarbeitet Android jede Berührung selbst, sodass Doppeltipps TapNap nicht erreichen. Sperre stattdessen über die Kachel in den Schnelleinstellungen.</string>
+    <string name="feedback_choose">Wie möchtest du das Problem melden? E-Mails gehen nur an den Entwickler. Berichte auf GitHub sind öffentlich und erfordern ein GitHub-Konto.</string>
+    <string name="feedback_email">E-Mail</string>
+    <string name="feedback_github">GitHub</string>
+    <string name="feedback_email_subject">Problem mit TapNap</string>
+    <string name="feedback_email_body">Was ist passiert und was hast du erwartet?</string>
+    <string name="feedback_no_email">Keine E-Mail-App gefunden. Schreibe an %1$s</string>
 </resources>
