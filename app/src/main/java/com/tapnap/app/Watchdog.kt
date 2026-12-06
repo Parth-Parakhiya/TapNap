@@ -1,0 +1,108 @@
+package com.tapnap.app
+
+import android.Manifest
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.app.job.JobInfo
+import android.app.job.JobParameters
+import android.app.job.JobScheduler
+import android.app.job.JobService
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.app.Notification
+
+/**
+ * Android sometimes switches accessibility services off (after a crash, some
+ * updates, or by the user). A periodic job notices and posts one notification
+ * per "off" episode, so double-tap never silently stops working.
+ */
+object Watchdog {
+
+    enum class State { OK, OFF, STOPPED }
+
+    private const val JOB_ID = 1
+    private const val NOTIFICATION_ID = 1
+    private const val CHANNEL_ID = "service_status"
+    private const val KEY_LAST_NOTIFIED = "watchdog_last_notified"
+    private const val PERIOD_MS = 15 * 60 * 1000L
+
+    fun schedule(context: Context) {
+        val jobs = context.getSystemService(JobScheduler::class.java)
+        if (jobs.getPendingJob(JOB_ID) != null) return
+        jobs.schedule(
+            JobInfo.Builder(JOB_ID, ComponentName(context, WatchdogJob::class.java))
+                .setPeriodic(PERIOD_MS)
+                .setPersisted(true)
+                .build()
+        )
+    }
+
+    fun state(context: Context): State = when {
+        !AccessibilityStatus.isTapNapEnabled(context) -> State.OFF
+        TapNapService.instance == null -> State.STOPPED
+        else -> State.OK
+    }
+
+    fun check(context: Context) {
+        val prefs = Prefs.of(context)
+        val state = state(context)
+
+        if (state == State.OK || !Prefs.remind(context)) {
+            context.getSystemService(NotificationManager::class.java).cancel(NOTIFICATION_ID)
+            prefs.edit().putString(KEY_LAST_NOTIFIED, State.OK.name).apply()
+            return
+        }
+        if (prefs.getString(KEY_LAST_NOTIFIED, State.OK.name) == state.name) return
+
+        if (notify(context, state)) {
+            prefs.edit().putString(KEY_LAST_NOTIFIED, state.name).apply()
+        }
+    }
+
+    private fun notify(context: Context, state: State): Boolean {
+        if (context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) !=
+            PackageManager.PERMISSION_GRANTED
+        ) return false
+
+        val manager = context.getSystemService(NotificationManager::class.java)
+        manager.createNotificationChannel(
+            NotificationChannel(
+                CHANNEL_ID,
+                context.getString(R.string.notif_channel),
+                NotificationManager.IMPORTANCE_DEFAULT,
+            )
+        )
+
+        val (title, text) = when (state) {
+            State.STOPPED -> R.string.notif_stopped_title to R.string.notif_stopped_text
+            else -> R.string.notif_off_title to R.string.notif_off_text
+        }
+        val open = PendingIntent.getActivity(
+            context, 0,
+            Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+            PendingIntent.FLAG_IMMUTABLE,
+        )
+        val notification = Notification.Builder(context, CHANNEL_ID)
+            .setSmallIcon(R.drawable.ic_stat_tapnap)
+            .setContentTitle(context.getString(title))
+            .setContentText(context.getString(text))
+            .setStyle(Notification.BigTextStyle().bigText(context.getString(text)))
+            .setContentIntent(open)
+            .setAutoCancel(true)
+            .build()
+        manager.notify(NOTIFICATION_ID, notification)
+        return true
+    }
+}
+
+class WatchdogJob : JobService() {
+    override fun onStartJob(params: JobParameters): Boolean {
+        Watchdog.check(this)
+        return false
+    }
+
+    override fun onStopJob(params: JobParameters): Boolean = false
+}

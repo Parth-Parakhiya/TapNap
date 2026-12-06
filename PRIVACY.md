@@ -1,0 +1,48 @@
+# TapNap Privacy Policy
+
+_Last updated: 5 December 2026_
+
+TapNap is an Android app that lets you double-tap your home screen to lock your phone, and double-tap your lock screen to turn the display off.
+
+## The short version
+
+TapNap does not collect, store, sell or share any personal data. It has no internet access.
+
+## Accessibility Service
+
+TapNap uses Android's Accessibility Service API. This is the only way Android lets an app detect taps on the home screen and lock the phone. With this permission, TapNap:
+
+- checks which kind of screen is in front: the home screen, the lock screen or another app;
+- notices when a finger touches the screen. It does not learn where the touch landed;
+- checks whether a touch was a tap, or a swipe or button press, using the system's click and scroll events;
+- checks whether specific system screens are open, such as the app drawer, recent apps, notification shade or PIN entry, so it doesn't act there;
+- runs the action you chose, such as locking the screen, taking a screenshot or switching the flashlight.
+
+TapNap does **not** read text on your screen. It does not record what you type, and does not monitor which apps you use. Nothing it observes is stored or leaves your phone.
+
+## Data stored on your phone
+
+TapNap saves only your settings (for example, tap speed and chosen actions), plus a few flags for its own status checks. These stay in the app's private storage on your phone and are deleted when you uninstall it.
+
+## Permissions
+
+| Permission | Why |
+|---|---|
+| Accessibility Service | Detect home-screen and lock-screen taps, and lock the screen |
+| Vibrate | Optional haptic tick when an action runs |
+| Notifications | Optional alert if Android turns TapNap's service off |
+| Run at startup | Keeps that alert's periodic check scheduled after a reboot |
+
+TapNap does not request internet, location, contacts, storage, camera or microphone access. The flashlight action uses Android's torch API, which needs no camera permission.
+
+## Children
+
+TapNap is not directed at children and collects no data from anyone.
+
+## Changes
+
+If this policy changes, the updated version will be published at this same address, with a new date.
+
+## Contact
+
+For questions about this policy, contact the developer through the email address on TapNap's Google Play listing.

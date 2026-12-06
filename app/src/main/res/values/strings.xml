@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TapNap</string>
+
+    <!-- Status card -->
+    <string name="status_on_title">Ready</string>
+    <string name="status_on_body">Double-tap any empty spot on your home screen to lock.</string>
+    <string name="status_paused_title">Paused</string>
+    <string name="status_paused_body">Both home screen and lock screen are turned off below.</string>
+    <string name="status_off_title">TapNap is off</string>
+    <string name="status_off_body">Android needs you to turn on TapNap\'s accessibility service before it can lock your screen.</string>
+    <string name="status_stopped_title">TapNap stopped</string>
+    <string name="status_stopped_body">Android stopped TapNap\'s service. Turn TapNap off and on again in accessibility settings.</string>
+    <string name="status_off_button">Open accessibility settings</string>
+    <string name="status_off_steps">Accessibility → TapNap → Use TapNap</string>
+
+    <!-- Conflict -->
+    <string name="conflict_title">Another double-tap app is on</string>
+    <string name="conflict_body">Running two double-tap apps makes each tap fire twice. Turn the other app\'s accessibility service off.</string>
+    <string name="conflict_button">Open accessibility settings</string>
+
+    <!-- Quick check -->
+    <string name="check_title">Quick check</string>
+    <string name="check_body">Try each of these once. TapNap ticks them off by itself. It asks again after Android updates, because updates can change the screens TapNap relies on.</string>
+    <string name="check_home">Double-tap your home screen</string>
+    <string name="check_lock_screen">Wake your phone and double-tap the lock screen</string>
+    <string name="check_drawer">Open the app drawer and double-tap empty space. It should not lock.</string>
+    <string name="check_dismiss">Hide until the next update</string>
+
+    <!-- Where -->
+    <string name="section_where">Where</string>
+    <string name="setting_home">Home screen</string>
+    <string name="setting_home_sub">Double-tap any empty spot</string>
+    <string name="setting_lock_screen">Lock screen</string>
+    <string name="setting_lock_screen_sub">Double-tap turns the display back off</string>
+
+    <!-- Actions -->
+    <string name="section_actions">Actions</string>
+    <string name="setting_double_action">Double-tap on home screen</string>
+    <string name="setting_triple_action">Triple-tap</string>
+    <string name="setting_triple_hint">Double-tap waits a moment to see if a third tap follows</string>
+    <string name="setting_haptics">Vibrate</string>
+    <string name="setting_haptics_sub">A short tick when an action runs</string>
+    <string name="setting_speed">Tap speed</string>
+    <string name="setting_speed_value">%1$d ms</string>
+    <string name="setting_speed_fast">Quicker taps</string>
+    <string name="setting_speed_slow">More forgiving</string>
+
+    <string name="action_none">Nothing</string>
+    <string name="action_lock">Lock screen</string>
+    <string name="action_screenshot">Take screenshot</string>
+    <string name="action_flashlight">Flashlight on/off</string>
+    <string name="action_notifications">Open notifications</string>
+    <string name="action_quick_settings">Open Quick Settings</string>
+    <string name="action_recents">Recent apps</string>
+    <string name="action_power_menu">Power menu</string>
+    <string name="dialog_close">Close</string>
+
+    <!-- Practice pad -->
+    <string name="section_practice">Practise</string>
+    <string name="practice_sub">Double-tap the pad to check your speed. It doesn\'t lock your phone.</string>
+    <string name="practice_idle">Double-tap here</string>
+    <string name="practice_waiting">Tap again…</string>
+    <string name="practice_hit">That would count\n%1$d ms between taps</string>
+    <string name="practice_slow">Too slow (%1$d ms)\nTap faster or raise the tap speed</string>
+
+    <!-- More -->
+    <string name="section_more">More</string>
+    <string name="setting_remind">Tell me if TapNap stops</string>
+    <string name="setting_remind_sub">Sends a notification if Android turns the service off</string>
+    <string name="more_tile">Quick Settings tile</string>
+    <string name="more_tile_sub">Lock from the notification shade</string>
+    <string name="more_tile_btn">Add</string>
+    <string name="more_lock">Test locking</string>
+    <string name="more_lock_sub">Locks your phone right now</string>
+    <string name="more_lock_btn">Lock</string>
+
+    <string name="privacy_note">TapNap only checks which screen is showing and whether a touch was a tap or a swipe. It never reads, saves or sends anything on your screen, and has no internet access.</string>
+
+    <!-- Accessibility disclosure (shown before opening accessibility settings) -->
+    <string name="disclosure_title">Before you turn on TapNap</string>
+    <string name="disclosure_intro">TapNap uses Android\'s Accessibility Service API. This is the only way Android lets an app notice double-taps on your home screen and lock your phone.</string>
+    <string name="disclosure_uses">With this permission, TapNap checks which screen is in front (home screen, lock screen or another app), notices when your finger touches the screen, and sees whether a touch was a tap or a swipe. It then runs the action you chose, such as locking the screen.</string>
+    <string name="disclosure_never">TapNap does not read text on your screen. It does not collect, store or share any personal data, and it has no internet access.</string>
+    <string name="disclosure_agree">Agree and continue</string>
+    <string name="disclosure_decline">Not now</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel">Service status</string>
+    <string name="notif_off_title">TapNap is turned off</string>
+    <string name="notif_off_text">Double-tap won\'t work until you turn TapNap back on. Tap to fix.</string>
+    <string name="notif_stopped_title">TapNap stopped working</string>
+    <string name="notif_stopped_text">Android stopped TapNap\'s service. Tap, then turn TapNap off and on again in accessibility settings.</string>
+
+    <!-- System surfaces -->
+    <string name="tile_label">Lock screen</string>
+    <string name="accessibility_description">Lets TapNap lock your screen when you double-tap your home screen, turn the display off when you double-tap the lock screen, and run any other tap action you choose. TapNap only checks which screen is showing and whether a touch was a tap or a swipe. It never reads, saves or sends anything on your screen.</string>
+    <string name="toast_enable_service">TapNap: turn on the service in Accessibility settings first</string>
+</resources>

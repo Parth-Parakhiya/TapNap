@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Crescent moon (the "nap") with a double-tap ripple (the "tap").
+     Everything sits inside the 66dp adaptive-icon safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Moon: circle (50,56) r22 minus circle (64,46) r18 -->
+    <path
+        android:fillColor="#FFFFF1D0"
+        android:pathData="M50.58,34.01 A22,22 0 1,0 70.99,62.59 A18,18 0 0,1 50.58,34.01 Z" />
+
+    <!-- Tap point -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M63.5,40 a4.5,4.5 0 1,0 9,0 a4.5,4.5 0 1,0 -9,0 z" />
+
+    <!-- Inner ring -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M59.5,40 a8.5,8.5 0 1,0 17,0 a8.5,8.5 0 1,0 -17,0"
+        android:strokeWidth="2.4"
+        android:strokeAlpha="0.9"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round" />
+
+    <!-- Outer ring -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M55,40 a13,13 0 1,0 26,0 a13,13 0 1,0 -26,0"
+        android:strokeWidth="2.4"
+        android:strokeAlpha="0.45"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeLineCap="round" />
+
+    <!-- Stars -->
+    <path
+        android:fillColor="#B3FFFFFF"
+        android:pathData="M34.5,77 a1.5,1.5 0 1,0 3,0 a1.5,1.5 0 1,0 -3,0 z" />
+    <path
+        android:fillColor="#80FFFFFF"
+        android:pathData="M77.8,70 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0 z" />
+</vector>
