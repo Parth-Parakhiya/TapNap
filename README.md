@@ -2,7 +2,7 @@
 
 Double-tap the home screen to lock your Android phone. Double-tap the lock screen to turn the display back off. Fingerprint and face unlock keep working.
 
-Built for Pixel phones, which don't have this gesture built in. Requires Android 12 or newer.
+Built for Pixel phones, which don't have this gesture built in. Requires Android 12 or newer; tested on Android 12, 13, 14, 15 and 16 (emulators) and 17 (Pixel).
 
 ## Features
 
@@ -37,6 +37,12 @@ Open the project in Android Studio, or use the command line:
 ./gradlew testDebugUnitTest   # unit tests
 ./gradlew installDebug        # install on a connected phone
 ./gradlew bundleRelease       # signed Play Store bundle (needs signing/, see PLAY_STORE.md)
+```
+
+On-device checks for any Android version (needs that version's emulator image):
+
+```bash
+ANDROID_HOME=/path/to/Sdk tools/emulator-test.sh 35
 ```
 
 Debug builds log detection decisions under the `TapNap` tag (`adb logcat -s TapNap`). They also include a test hook for changing settings from a PC:
