@@ -28,6 +28,8 @@ object Watchdog {
     private const val NOTIFICATION_ID = 1
     private const val CHANNEL_ID = "service_status"
     private const val KEY_LAST_NOTIFIED = "watchdog_last_notified"
+    private const val KEY_STOPPED_SINCE = "watchdog_stopped_since"
+    private const val STOPPED_GRACE_MS = 30_000L
     private const val PERIOD_MS = 15 * 60 * 1000L
 
     fun schedule(context: Context) {
@@ -48,14 +50,32 @@ object Watchdog {
     }
 
     fun check(context: Context) {
-        val prefs = Prefs.of(context)
+        val prefs = Prefs.state(context)
         val state = state(context)
 
-        // Before first-run setup is done, "off" is expected, not a problem.
-        if (state == State.OK || !Prefs.remind(context) || !Prefs.onboarded(context)) {
+        // Only remind people who finished setup and had TapNap running on this
+        // phone: someone who declined access or never turned it on isn't nagged.
+        val watching = Prefs.remind(context) && Prefs.onboarded(context) && Prefs.everEnabled(context)
+        if (state == State.OK || !watching) {
             context.getSystemService(NotificationManager::class.java).cancel(NOTIFICATION_ID)
-            prefs.edit().putString(KEY_LAST_NOTIFIED, State.OK.name).apply()
+            prefs.edit()
+                .putString(KEY_LAST_NOTIFIED, State.OK.name)
+                .remove(KEY_STOPPED_SINCE)
+                .apply()
             return
+        }
+        if (state == State.STOPPED) {
+            // Android binds the service a moment after it's switched on (and
+            // after app updates); only a stop that lasts is a problem.
+            val now = System.currentTimeMillis()
+            val since = prefs.getLong(KEY_STOPPED_SINCE, 0L)
+            if (since == 0L) {
+                prefs.edit().putLong(KEY_STOPPED_SINCE, now).apply()
+                return
+            }
+            if (now - since < STOPPED_GRACE_MS) return
+        } else {
+            prefs.edit().remove(KEY_STOPPED_SINCE).apply()
         }
         if (prefs.getString(KEY_LAST_NOTIFIED, State.OK.name) == state.name) return
 

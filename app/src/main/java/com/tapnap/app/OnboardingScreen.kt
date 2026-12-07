@@ -59,7 +59,8 @@ import androidx.compose.ui.unit.dp
 fun OnboardingScreen(
     serviceOn: Boolean,
     onOpenAccessibility: () -> Unit,
-    onFinish: () -> Unit,
+    /** Called when the flow ends; [completed] is false when the user declined or chose Later. */
+    onFinish: (completed: Boolean) -> Unit,
 ) {
     var step by rememberSaveable { mutableIntStateOf(0) }
     LaunchedEffect(serviceOn) { if (serviceOn && step == STEP_TURN_ON) step = STEP_TRY }
@@ -107,20 +108,20 @@ fun OnboardingScreen(
                         Text(stringResource(R.string.onb_start))
                     }
                     STEP_PRIVACY -> {
-                        TextButton(onClick = onFinish) { Text(stringResource(R.string.disclosure_decline)) }
+                        TextButton(onClick = { onFinish(false) }) { Text(stringResource(R.string.disclosure_decline)) }
                         Spacer(Modifier.width(8.dp))
                         Button(onClick = { step = STEP_TURN_ON }) {
                             Text(stringResource(R.string.disclosure_agree))
                         }
                     }
                     STEP_TURN_ON -> {
-                        TextButton(onClick = onFinish) { Text(stringResource(R.string.onb_later)) }
+                        TextButton(onClick = { onFinish(false) }) { Text(stringResource(R.string.onb_later)) }
                         Spacer(Modifier.width(8.dp))
                         Button(onClick = onOpenAccessibility) {
                             Text(stringResource(R.string.status_off_button))
                         }
                     }
-                    else -> Button(onClick = onFinish) { Text(stringResource(R.string.onb_done)) }
+                    else -> Button(onClick = { onFinish(true) }) { Text(stringResource(R.string.onb_done)) }
                 }
             }
         }

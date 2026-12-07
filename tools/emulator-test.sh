@@ -85,6 +85,15 @@ lockscreen() {
   done
   return 1
 }
+# Precondition for the shade check: pull the shade down and confirm Quick Settings is on screen.
+shade_open() {
+  for _ in 1 2; do
+    A shell input swipe $CX 10 $CX $((H * 70 / 100)) 400; sleep 2
+    A exec-out uiautomator dump /dev/tty 2>/dev/null |
+      grep -qE 'qs_pager|quick_qs_panel|quick_settings_panel|qqs_tile_layout|split_shade_status_bar' && return 0
+  done
+  return 1
+}
 # Precondition for the drawer check: the All Apps key on newer launchers, a swipe from empty space on older ones.
 open_drawer() {
   if [ "${API%%.*}" -ge 37 ]; then A shell input keyevent KEYCODE_ALL_APPS
@@ -103,13 +112,12 @@ if lockscreen; then
   result "lock-screen double-tap turns display off" $r "$S | $L"
 else skip "lock-screen double-tap turns display off" "lock screen never appeared"; fi
 
-if lockscreen; then
-  A shell input swipe $CX 10 $CX $((H * 70 / 100)) 400; sleep 2   # pull the shade down
+if lockscreen && shade_open; then
   tap2 $CX $((H * 50 / 100))
   L=$(log); S=$(wake); [[ "$L" != *"run LOCK on LOCK_SCREEN"* && "$S" == Awake ]] && r=ok || r=no
   result "lock screen with shade open is ignored" $r "$S | $L"
   A shell input keyevent KEYCODE_BACK; sleep 1
-else skip "lock screen with shade open is ignored" "lock screen never appeared"; fi
+else skip "lock screen with shade open is ignored" "lock screen or shade never appeared"; fi
 
 unlock; open_drawer
 tap2 15 $((H / 2))

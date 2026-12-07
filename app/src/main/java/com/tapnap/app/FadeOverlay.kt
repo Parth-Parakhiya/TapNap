@@ -1,6 +1,8 @@
 package com.tapnap.app
 
 import android.accessibilityservice.AccessibilityService
+import android.animation.Animator
+import android.animation.AnimatorListenerAdapter
 import android.graphics.Color
 import android.graphics.PixelFormat
 import android.os.Handler
@@ -38,28 +40,46 @@ class FadeOverlay(service: AccessibilityService) {
         fitInsetsTypes = 0
     }
 
-    /** Fades in, then runs [onBlack]. The overlay removes itself shortly after. */
-    fun play(onBlack: () -> Unit) {
+    /** Runs once when the current fade ends or is cancelled; null when none is pending. */
+    private var pendingBlack: (() -> Unit)? = null
+
+    /**
+     * Fades in, then runs [onBlack] exactly once: when the fade finishes, or
+     * straight away if it is cancelled (screen off, service teardown, another
+     * fade). Returns false, without calling [onBlack], if the overlay can't be
+     * shown; the caller should then lock without a fade.
+     */
+    fun play(onBlack: () -> Unit): Boolean {
         hide()
         view.alpha = 0f
         shown = runCatching { windowManager.addView(view, params) }.isSuccess
-        if (!shown) {
-            onBlack() // no fade possible right now; still lock
-            return
-        }
+        if (!shown) return false
+        pendingBlack = onBlack
         view.animate()
             .alpha(1f)
             .setDuration(DURATION_MS)
             .setInterpolator(DecelerateInterpolator())
-            .withEndAction(onBlack)
+            .setListener(object : AnimatorListenerAdapter() {
+                override fun onAnimationEnd(animation: Animator) = runPending()
+                override fun onAnimationCancel(animation: Animator) = runPending()
+            })
             .start()
         handler.postDelayed({ hide() }, DURATION_MS + LINGER_MS)
+        return true
+    }
+
+    private fun runPending() {
+        val block = pendingBlack ?: return
+        pendingBlack = null
+        block()
     }
 
     fun hide() {
         handler.removeCallbacksAndMessages(null)
+        view.animate().cancel() // triggers onAnimationCancel -> any pending lock still runs
+        runPending()
+        view.animate().setListener(null)
         if (!shown) return
-        view.animate().cancel()
         runCatching { windowManager.removeViewImmediate(view) }
         shown = false
     }

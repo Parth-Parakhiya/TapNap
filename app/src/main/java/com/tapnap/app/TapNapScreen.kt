@@ -275,7 +275,7 @@ fun TapNapScreen(
                     title = stringResource(R.string.more_lock),
                     subtitle = stringResource(R.string.more_lock_sub),
                     action = stringResource(R.string.more_lock_btn),
-                    enabled = status.serviceOn,
+                    enabled = status.serviceOn && !status.serviceStopped,
                     onClick = onLockNow,
                 )
                 ActionRow(

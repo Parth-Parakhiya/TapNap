@@ -79,6 +79,7 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
         override fun onReceive(context: Context, intent: Intent) {
             homeCandidatesCache = null
             gameCache.clear()
+            notHomeMemo = null
             homePackage = resolveHomePackage()
             refresh()
         }
@@ -86,7 +87,9 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
 
     override fun onServiceConnected() {
         super.onServiceConnected()
+        tornDown = false
         instance = this
+        Prefs.state(this).edit().putBoolean(Prefs.KEY_EVER_ENABLED, true).apply()
         keyguard = getSystemService(KeyguardManager::class.java)
         power = getSystemService(PowerManager::class.java)
         homePackage = resolveHomePackage()
@@ -156,16 +159,21 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
         super.onDestroy()
     }
 
-    /** Locks like the power button, with the optional fade. */
-    fun lock(): Boolean {
+    /**
+     * Locks like the power button, with the optional fade. Returns whether the
+     * lock was started; [onLocked] receives Android's actual result, which with
+     * the fade on arrives a moment later.
+     */
+    fun lock(onLocked: (Boolean) -> Unit = {}): Boolean {
         buzz()
+        val doLock = { onLocked(performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN)) }
         val overlay = fade
-        if (overlay != null && Prefs.fade(this)) {
-            runCatching { overlay.play { performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN) } }
-                .onFailure { performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN) }
+        if (overlay != null && Prefs.fade(this) && runCatching { overlay.play(doLock) }.getOrDefault(false)) {
             return true
         }
-        return performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN)
+        val ok = performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN)
+        onLocked(ok)
+        return ok
     }
 
     // ---- home & lock screen taps ---------------------------------------------
@@ -290,7 +298,12 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
         val s = strip ?: return
         stripSuppressedUntil = SystemClock.uptimeMillis() + PASS_THROUGH_MS
         s.hide()
-        handler.postDelayed({
+        handler.postDelayed(Runnable {
+            // The app may have changed in the meantime; never tap into another screen.
+            if (currentSurface() != Surface.APP) {
+                restoreStrip()
+                return@Runnable
+            }
             val path = Path().apply { moveTo(x, y) }
             val gesture = GestureDescription.Builder()
                 .addStroke(GestureDescription.StrokeDescription(path, 0, 40))
@@ -318,15 +331,25 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
             surface == Surface.LOCK_SCREEN -> TapAction.LOCK // display off
             else -> Prefs.doubleAction(this)
         }
-        val ok = perform(action)
-        log { "run $action on $surface -> $ok" }
-        if (!ok) return
-        Prefs.recordSuccess(this)
-        if (taps != 2) return
-        when (surface) {
-            Surface.HOME -> QuickChecks.mark(this, QuickChecks.Item.HOME)
-            Surface.LOCK_SCREEN -> QuickChecks.mark(this, QuickChecks.Item.LOCK_SCREEN)
-            Surface.APP -> Unit
+        // Count a success only once the action really happened (a faded lock
+        // reports its result after the fade).
+        val onResult = { ok: Boolean ->
+            log { "run $action on $surface -> $ok" }
+            if (ok) {
+                Prefs.recordSuccess(this)
+                if (taps == 2) {
+                    when (surface) {
+                        Surface.HOME -> QuickChecks.mark(this, QuickChecks.Item.HOME)
+                        Surface.LOCK_SCREEN -> QuickChecks.mark(this, QuickChecks.Item.LOCK_SCREEN)
+                        Surface.APP -> Unit
+                    }
+                }
+            }
+        }
+        if (action == TapAction.LOCK) {
+            lock(onResult) // reports through onResult in every case
+        } else {
+            onResult(perform(action))
         }
     }
 
@@ -395,15 +418,11 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
 
         if (active?.type != AccessibilityWindowInfo.TYPE_APPLICATION) return null
         val pkg = active.root?.packageName?.toString() ?: return null
-        // The user may switch launchers at any time; re-check when another
-        // launcher-capable app comes to the front.
-        if (pkg != homePackage && pkg in homeCandidates()) {
-            homePackage = resolveHomePackage()
-            log { "home app is now $homePackage" }
+        if (pkg != lastForeground) {
+            lastForeground = pkg
+            notHomeMemo = null // a new app in front: re-check it once
         }
-        val home = homePackage ?: resolveHomePackage().also { homePackage = it }
-
-        if (pkg == home) return if (Prefs.homeEnabled(this)) Surface.HOME else null
+        if (isHomeApp(pkg)) return if (Prefs.homeEnabled(this)) Surface.HOME else null
 
         if (!Prefs.statusBar(this) || isExcluded(pkg)) return null
         statusBarHeight = visibleStatusBarHeight(all)
@@ -524,25 +543,63 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
 
     private var homeCandidatesCache: Set<String>? = null
 
-    /** Every installed app that can act as a home screen (cached; launchers rarely change). */
+    /** A launcher-capable app already found not to be the home app; skips re-checking it per event. */
+    private var notHomeMemo: String? = null
+    private var lastForeground: String? = null
+
+    /**
+     * Every installed app that can act as a home screen (cached; launchers
+     * rarely change). Excludes the system chooser and Settings' fallback home,
+     * which aren't real launchers.
+     */
     private fun homeCandidates(): Set<String> = homeCandidatesCache ?: run {
         val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
         packageManager.queryIntentActivities(intent, 0)
             .map { it.activityInfo.packageName }
+            .filter { it !in NOT_LAUNCHERS }
             .toSet()
             .also { homeCandidatesCache = it }
     }
 
+    /** The default home app, or null if none is set (Android then shows its chooser). */
     private fun resolveHomePackage(): String? {
         val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)
         return packageManager.resolveActivity(intent, PackageManager.MATCH_DEFAULT_ONLY)
             ?.activityInfo?.packageName
+            ?.takeIf { it !in NOT_LAUNCHERS }
+    }
+
+    /**
+     * Is [pkg] the home screen? The user may switch launchers at any time, or
+     * have no default (always picking "Just once"), so a launcher-capable app
+     * in front is checked once against the default; with no default set, the
+     * launcher in front counts as home.
+     */
+    private fun isHomeApp(pkg: String): Boolean {
+        if (pkg == homePackage) return true
+        if (pkg == notHomeMemo || pkg !in homeCandidates()) return false
+        val default = resolveHomePackage()
+        if (default == null || default == pkg) {
+            homePackage = pkg
+            notHomeMemo = null
+            log { "home app is now $pkg${if (default == null) " (no default launcher set)" else ""}" }
+            return true
+        }
+        homePackage = default
+        notHomeMemo = pkg
+        return false
     }
 
     // ---- misc -------------------------------------------------------------------
 
+    private var tornDown = false
+
+    // Idempotent per service object. Clears the shared `instance` only if it
+    // still points at this object: an old service's late onDestroy must not
+    // wipe a newer, live one.
     private fun tearDown() {
-        if (instance == null) return
+        if (tornDown) return
+        tornDown = true
         handler.removeCallbacksAndMessages(null)
         Prefs.of(this).unregisterOnSharedPreferenceChangeListener(this)
         runCatching { unregisterReceiver(screenReceiver) }
@@ -556,7 +613,7 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
         fade = null
         torch = null
         surface = null
-        instance = null
+        if (instance === this) instance = null
     }
 
     private inline fun buzzThen(action: () -> Boolean): Boolean {
@@ -579,6 +636,9 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
         private const val CONFIRM_DELAY_MS = 150L
         private const val PASS_THROUGH_MS = 600L
         private const val SYSTEM_UI = "com.android.systemui"
+
+        /** HOME handlers that aren't launchers: the system chooser and Settings' fallback home. */
+        private val NOT_LAUNCHERS = setOf("android", "com.android.settings")
 
         /**
          * SystemUI views over the lock screen that must never trigger:

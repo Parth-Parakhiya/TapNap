@@ -2,7 +2,7 @@
 
 Double-tap the home screen to lock your Android phone. Double-tap the lock screen to turn the display back off. Fingerprint and face unlock keep working.
 
-Built for Pixel phones, which don't have this gesture built in. Requires Android 12 or newer; tested on Android 12–17 emulators and a Pixel on Android 17.
+Built for Pixel phones, which don't have this gesture built in. Requires Android 12 or newer. The current build (targetSdk 37) is tested on Android 12 and 17 emulators and a Pixel on Android 17; Android 13–16 emulators were tested with the previous targetSdk 36 build.
 
 ## Features
 

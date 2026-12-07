@@ -74,10 +74,11 @@ class MainActivity : ComponentActivity() {
                     Screen.ONBOARDING -> OnboardingScreen(
                         serviceOn = status.serviceOn,
                         onOpenAccessibility = openAccessibility,
-                        onFinish = {
+                        onFinish = { completed ->
                             markOnboarded()
                             screen = Screen.MAIN
-                            if (Prefs.remind(this)) askForNotifications()
+                            // Only someone who finished setup gets asked about reminders.
+                            if (completed && Prefs.remind(this)) askForNotifications()
                         },
                     )
                     Screen.MAIN -> TapNapScreen(
@@ -104,7 +105,9 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
-        if (Prefs.onboarded(this) && Prefs.remind(this)) askForNotifications()
+        if (savedInstanceState == null && Prefs.onboarded(this) && Prefs.everEnabled(this) && Prefs.remind(this)) {
+            askForNotifications()
+        }
     }
 
     override fun onResume() {
@@ -196,7 +199,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun markOnboarded() {
-        Prefs.of(this).edit().putBoolean(Prefs.KEY_ONBOARDED, true).apply()
+        Prefs.state(this).edit().putBoolean(Prefs.KEY_ONBOARDED, true).apply()
     }
 
     /**
@@ -205,7 +208,7 @@ class MainActivity : ComponentActivity() {
      * no-op for builds not installed from Google Play.
      */
     private fun maybeAskForReview() {
-        val prefs = Prefs.of(this)
+        val prefs = Prefs.state(this)
         if (screen != Screen.MAIN || prefs.getBoolean(Prefs.KEY_REVIEW_ASKED, false)) return
         if (prefs.getInt(Prefs.KEY_SUCCESS_COUNT, 0) < REVIEW_AFTER_SUCCESSES) return
         prefs.edit().putBoolean(Prefs.KEY_REVIEW_ASKED, true).apply()

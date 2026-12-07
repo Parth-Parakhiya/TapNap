@@ -27,7 +27,7 @@ object QuickChecks {
     private val build: String get() = Build.FINGERPRINT
 
     fun mark(context: Context, item: Item) {
-        val prefs = Prefs.of(context)
+        val prefs = Prefs.state(context)
         if (isDone(context, item)) return
         val edit = prefs.edit()
         if (prefs.getString(KEY_BUILD, null) != build) {
@@ -38,14 +38,14 @@ object QuickChecks {
     }
 
     fun isDone(context: Context, item: Item): Boolean {
-        val prefs = Prefs.of(context)
+        val prefs = Prefs.state(context)
         return prefs.getString(KEY_BUILD, null) == build && prefs.getBoolean(key(item), false)
     }
 
     fun isDismissed(context: Context): Boolean =
-        Prefs.of(context).getString(KEY_DISMISSED_BUILD, null) == build
+        Prefs.state(context).getString(KEY_DISMISSED_BUILD, null) == build
 
     fun dismiss(context: Context) {
-        Prefs.of(context).edit().putString(KEY_DISMISSED_BUILD, build).apply()
+        Prefs.state(context).edit().putString(KEY_DISMISSED_BUILD, build).apply()
     }
 }
