@@ -98,11 +98,12 @@ object Prefs {
 
     fun fade(context: Context): Boolean = of(context).getBoolean(KEY_FADE, true)
 
-    fun doubleAction(context: Context): TapAction =
-        TapAction.from(of(context).getString(KEY_DOUBLE_ACTION, null), TapAction.LOCK)
+    val DOUBLE_TAP = Slot(KEY_DOUBLE_ACTION, ActionChoice.of(TapAction.LOCK))
+    val TRIPLE_TAP = Slot(KEY_TRIPLE_ACTION, ActionChoice.NONE)
 
-    fun tripleAction(context: Context): TapAction =
-        TapAction.from(of(context).getString(KEY_TRIPLE_ACTION, null), TapAction.NONE)
+    fun doubleAction(context: Context): ActionChoice = GesturePrefs.action(context, DOUBLE_TAP)
+
+    fun tripleAction(context: Context): ActionChoice = GesturePrefs.action(context, TRIPLE_TAP)
 
     fun remind(context: Context): Boolean = of(context).getBoolean(KEY_REMIND, true)
 

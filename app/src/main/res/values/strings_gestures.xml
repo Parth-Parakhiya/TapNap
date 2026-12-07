@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Actions -->
+    <string name="action_home">Go home</string>
+    <string name="action_back">Back</string>
+    <string name="action_split_screen">Split screen</string>
+    <string name="action_shortcuts_panel">Shortcuts panel</string>
+    <string name="action_camera">Open camera</string>
+    <string name="action_assistant">Assistant</string>
+    <string name="action_open_app">Open an app</string>
+    <string name="action_open_app_named">Open %1$s</string>
+    <string name="action_play_pause">Play / pause</string>
+    <string name="action_next_track">Next track</string>
+    <string name="action_previous_track">Previous track</string>
+    <string name="action_volume_panel">Volume controls</string>
+    <string name="action_dnd">Do Not Disturb on/off</string>
+    <string name="action_ring_vibrate">Ring / vibrate</string>
+    <string name="action_auto_rotate">Auto-rotate on/off</string>
+    <!-- Short names for shortcuts-panel tiles, like Quick Settings tiles. -->
+    <string name="tile_lock">Lock</string>
+    <string name="tile_screenshot">Screenshot</string>
+    <string name="tile_flashlight">Flashlight</string>
+    <string name="tile_notifications">Notifications</string>
+    <string name="tile_quick_settings">Quick Settings</string>
+    <string name="tile_recents">Recents</string>
+    <string name="tile_home">Home</string>
+    <string name="tile_camera">Camera</string>
+    <string name="tile_play_pause">Play / pause</string>
+    <string name="tile_next">Next</string>
+    <string name="tile_previous">Previous</string>
+    <string name="tile_volume">Volume</string>
+    <string name="tile_dnd">Do Not Disturb</string>
+    <string name="tile_vibrate">Vibrate</string>
+    <string name="tile_auto_rotate">Auto-rotate</string>
+    <string name="action_group_system">System</string>
+    <string name="action_group_tools">Tools and apps</string>
+    <string name="action_group_media">Media</string>
+    <string name="action_group_settings">Phone settings</string>
+    <string name="action_needs_dnd">Needs Do Not Disturb access</string>
+    <string name="action_needs_write">Needs permission to change system settings</string>
+    <string name="action_screen_off_only">With the screen off, only actions marked with a moon run.</string>
+    <string name="action_works_screen_off">Works with the screen off</string>
+    <string name="picker_choose_app">Choose an app</string>
+
+    <!-- Pop-up messages -->
+    <string name="hud_dnd_on">Do Not Disturb on</string>
+    <string name="hud_dnd_off">Do Not Disturb off</string>
+    <string name="hud_vibrate">Vibrate</string>
+    <string name="hud_ring">Ring</string>
+    <string name="hud_rotate_on">Auto-rotate on</string>
+    <string name="hud_rotate_off">Auto-rotate off</string>
+    <string name="hud_brightness">Brightness %1$d%%</string>
+    <string name="hud_adaptive_off">Adaptive brightness turned off</string>
+    <string name="hud_adaptive_on">Adaptive brightness is on</string>
+    <string name="hud_needs_access">Open TapNap to allow access first</string>
+    <string name="hud_app_missing">That app isn\'t installed any more</string>
+    <string name="hud_flashlight_off_soon">Flashlight turns off in %1$d min</string>
+
+    <!-- Gestures hub -->
+    <string name="gestures_title">Gestures</string>
+    <string name="gestures_entry">More gestures</string>
+    <string name="gestures_entry_off">Chop chop, back tap, edge swipes, floating button and more</string>
+    <plurals name="gestures_entry_on">
+        <item quantity="one">%1$d gesture on</item>
+        <item quantity="other">%1$d gestures on</item>
+    </plurals>
+    <string name="gestures_section_motion">Motion</string>
+    <string name="gestures_section_touch">On screen</string>
+    <string name="gestures_section_buttons">Buttons and sensors</string>
+    <string name="gestures_section_settings">For all gestures</string>
+    <string name="gestures_intro">Bring other phones\' best gestures to yours. Each one is off until you turn it on.</string>
+
+    <string name="chop_title">Chop chop</string>
+    <string name="chop_desc">Two quick chopping motions</string>
+    <string name="chop_how">Hold your phone firmly and move it down sharply twice, like a karate chop. Do it again to undo, for example to turn the flashlight off.</string>
+    <string name="twist_title">Twist twice</string>
+    <string name="twist_desc">Twist your wrist back and forth twice</string>
+    <string name="twist_how">Hold your phone and twist your wrist quickly away and back, twice, like turning a door handle.</string>
+    <string name="back_tap_title">Back tap</string>
+    <string name="back_tap_desc">Tap the back of your phone</string>
+    <string name="back_tap_how">Tap the back of your phone firmly with a fingertip, near the cameras, two or three times. Hold the phone still while you tap.</string>
+    <string name="shake_title">Shake</string>
+    <string name="shake_desc">Shake your phone firmly</string>
+    <string name="shake_how">Shake your phone firmly back and forth three times.</string>
+    <string name="flip_title">Flip to silence</string>
+    <string name="flip_desc">Face down turns on Do Not Disturb</string>
+    <string name="flip_how">Put your phone face down. After a moment it vibrates and Do Not Disturb turns on. Pick it up to turn it off again.</string>
+    <string name="put_away_title">Put away to lock</string>
+    <string name="put_away_desc">Lock when face down or in a pocket</string>
+    <string name="put_away_how">Put the phone face down, or into a pocket or bag, while the screen is on. It locks after a short wait.</string>
+    <string name="wave_title">Wave to control music</string>
+    <string name="wave_desc">Wave over the screen to pause or skip</string>
+    <string name="wave_how">Wave your hand over the top of the screen, near the front camera, without touching it. Cover it for a moment for a third action.</string>
+    <string name="volume_title">Hold a volume key</string>
+    <string name="volume_desc">Press and hold volume up or down</string>
+    <string name="volume_how">Press and hold a volume key. A short press still changes the volume as usual.</string>
+    <string name="edge_title">Edge gestures</string>
+    <string name="edge_desc">Swipe in from a handle on the edge</string>
+    <string name="edge_how">Swipe in from the handle on the side of the screen: straight, at an angle up or down, or swipe in and hold. A tap on the handle goes through to the app.</string>
+    <string name="bubble_title">Floating button</string>
+    <string name="bubble_desc">A small button over your apps</string>
+    <string name="bubble_how">Tap, double-tap or long-press the button. Drag it anywhere and it moves to the nearest edge.</string>
+    <string name="panel_title">Shortcuts panel</string>
+    <string name="panel_desc">Your favourite apps and actions</string>
+    <string name="panel_how">Open it from an edge handle, the floating button or any gesture by choosing “Shortcuts panel” as the action.</string>
+    <string name="brightness_title">Slide for brightness</string>
+    <string name="brightness_desc">Slide along the status bar</string>
+    <string name="brightness_how">Slide your finger left or right along the status bar at the top of the screen.</string>
+    <string name="pocket_title">Pocket protection</string>
+    <string name="pocket_desc">Motion gestures don\'t run while the sensor near the earpiece is covered, for example in a pocket or bag</string>
+
+    <!-- Gesture pages: shared -->
+    <string name="g_use">Use %1$s</string>
+    <string name="g_on">On</string>
+    <string name="g_off">Off</string>
+    <string name="g_how">How to do it</string>
+    <string name="g_action">Action</string>
+    <string name="g_options">Options</string>
+    <string name="g_sensitivity">Sensitivity</string>
+    <string name="g_sens_firm">Needs more force</string>
+    <string name="g_sens_light">Reacts to less</string>
+    <string name="g_screen_off">With the screen off too</string>
+    <string name="g_screen_off_sub">Works with the display off, for example from your pocket. Uses more battery.</string>
+    <string name="g_lock_screen">On the lock screen</string>
+    <string name="g_lock_screen_sub">Also works while your phone is locked</string>
+    <string name="g_try">Try it</string>
+    <string name="g_try_sub">While this page is open, TapNap only shows that it noticed the gesture. Nothing else runs.</string>
+    <string name="g_try_idle">Do the gesture now</string>
+    <string name="g_try_hit">Got it!</string>
+    <string name="g_try_strength">Last movement: %1$d%% of what\'s needed</string>
+    <string name="g_try_off">Turn on TapNap to try gestures</string>
+    <string name="g_seconds">%1$s s</string>
+    <string name="g_percent" translatable="false">%1$d%%</string>
+    <string name="g_dp" translatable="false">%1$d dp</string>
+    <string name="g_no_sensor">Your phone doesn\'t have the sensor this gesture needs.</string>
+    <string name="g_no_screen_off">Your phone can\'t run this gesture with the screen off.</string>
+    <string name="g_builtin_quick_tap">Your Pixel has Quick Tap built in (Settings → System → Gestures). If it\'s on, turn one of them off so a tap doesn\'t run two actions.</string>
+    <string name="g_builtin_flip">Your Pixel has Flip to Shhh built in. If it\'s on, use one or the other.</string>
+    <string name="g_permission_dnd_title">Allow Do Not Disturb access</string>
+    <string name="g_permission_dnd_body">TapNap needs this to turn Do Not Disturb on and off.</string>
+    <string name="g_permission_write_title">Allow changing system settings</string>
+    <string name="g_permission_write_body">TapNap needs this to change brightness and auto-rotate.</string>
+    <string name="g_permission_button">Allow</string>
+
+    <!-- Flashlight -->
+    <string name="torch_section">Flashlight</string>
+    <string name="torch_level">Flashlight brightness</string>
+    <string name="torch_level_fixed">Your phone\'s flashlight has one brightness</string>
+    <string name="torch_auto_off">Turn off by itself</string>
+    <string name="torch_auto_off_never">Never</string>
+    <plurals name="torch_auto_off_after">
+        <item quantity="one">After %1$d minute</item>
+        <item quantity="other">After %1$d minutes</item>
+    </plurals>
+
+    <!-- Back tap -->
+    <string name="back_tap_double">Double tap</string>
+    <string name="back_tap_triple">Triple tap</string>
+
+    <!-- Flip -->
+    <string name="flip_mode">Turns on</string>
+    <string name="flip_mode_dnd">Do Not Disturb (your settings)</string>
+    <string name="flip_mode_alarms">Alarms only</string>
+    <string name="flip_mode_vibrate">Vibrate</string>
+    <string name="flip_hold">Wait before turning on</string>
+
+    <!-- Put away -->
+    <string name="put_away_face_down">Face down</string>
+    <string name="put_away_face_down_sub">Lock when the phone lies face down</string>
+    <string name="put_away_pocket">In a pocket or bag</string>
+    <string name="put_away_pocket_sub">Lock when the sensor near the earpiece stays covered</string>
+    <string name="put_away_delay">Wait before locking</string>
+    <string name="put_away_note">Never during calls.</string>
+
+    <!-- Wave -->
+    <string name="wave_once">Wave once</string>
+    <string name="wave_twice">Wave twice</string>
+    <string name="wave_cover">Cover for a moment</string>
+    <string name="wave_media_only">Only while music or video plays</string>
+    <string name="wave_media_only_sub">Turn off to wave at any time the screen is on. Uses a little more battery.</string>
+
+    <!-- Volume keys -->
+    <string name="volume_up">Hold volume up</string>
+    <string name="volume_down">Hold volume down</string>
+    <string name="volume_hold">Hold for</string>
+    <string name="volume_note">Volume keys keep their usual jobs during calls and in camera apps, and while the screen is off.</string>
+
+    <!-- Edge -->
+    <string name="edge_sides">Handles</string>
+    <string name="edge_left">Left edge</string>
+    <string name="edge_right">Right edge</string>
+    <string name="edge_moves_for">Gestures on the %1$s</string>
+    <string name="edge_side_left">left edge</string>
+    <string name="edge_side_right">right edge</string>
+    <string name="edge_swipe_in">Swipe in</string>
+    <string name="edge_swipe_in_up">Swipe in and up</string>
+    <string name="edge_swipe_in_down">Swipe in and down</string>
+    <string name="edge_swipe_in_hold">Swipe in and hold</string>
+    <string name="edge_slide_up">Slide up the edge</string>
+    <string name="edge_slide_down">Slide down the edge</string>
+    <string name="edge_double_tap">Double-tap the handle</string>
+    <string name="edge_look">Look and size</string>
+    <string name="edge_position">Position</string>
+    <string name="edge_position_top">Top</string>
+    <string name="edge_position_bottom">Bottom</string>
+    <string name="edge_length">Length</string>
+    <string name="edge_width">Thickness</string>
+    <string name="edge_style">Handle</string>
+    <string name="edge_style_hidden">Invisible</string>
+    <string name="edge_style_subtle">Subtle</string>
+    <string name="edge_style_visible">Visible</string>
+    <string name="edge_hide_fullscreen">Hide in full-screen apps and games</string>
+    <string name="edge_hide_keyboard">Hide while typing</string>
+    <string name="edge_back_note">With gesture navigation, Android\'s back swipe still works on the rest of each edge. Android lets an app use at most %1$d dp of an edge, so longer handles are cut to that.</string>
+
+    <!-- Floating button -->
+    <string name="bubble_tap">Tap</string>
+    <string name="bubble_double">Double-tap</string>
+    <string name="bubble_long">Long-press</string>
+    <string name="bubble_size">Size</string>
+    <string name="bubble_idle">Opacity when not in use</string>
+    <string name="bubble_lock_screen">Show on the lock screen</string>
+    <string name="bubble_label">TapNap floating button</string>
+
+    <!-- Shortcuts panel -->
+    <string name="panel_items">Shortcuts</string>
+    <string name="panel_add_app">Add app</string>
+    <string name="panel_add_action">Add action</string>
+    <string name="panel_remove">Remove %1$s</string>
+    <string name="panel_move_up">Move %1$s up</string>
+    <string name="panel_move_down">Move %1$s down</string>
+    <string name="panel_columns">Columns</string>
+    <string name="panel_labels">Show names</string>
+    <string name="panel_blur">Blur behind the panel</string>
+    <string name="panel_empty">No shortcuts yet</string>
+    <string name="panel_edit">Edit</string>
+    <string name="panel_preview">Open the panel</string>
+
+    <!-- Status-bar brightness -->
+    <string name="brightness_adaptive">Turn off adaptive brightness when sliding</string>
+    <string name="brightness_adaptive_sub">If this is off, sliding does nothing while adaptive brightness is on</string>
+    <string name="brightness_speed">Slide speed</string>
+    <string name="brightness_speed_slow">Finer</string>
+    <string name="brightness_speed_fast">Faster</string>
+
+    <!-- Disclosure addition -->
+    <string name="disclosure_gestures">If you turn on extra gestures, TapNap also reads the motion and proximity sensors to recognise them, watches the volume keys while “Hold a volume key” is on, and shows its handles, floating button and panel over other apps. Sensor readings are used on the spot and never saved or sent.</string>
+</resources>

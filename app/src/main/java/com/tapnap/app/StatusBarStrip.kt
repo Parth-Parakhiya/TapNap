@@ -14,13 +14,24 @@ import android.view.WindowManager
  * Invisible strip over the status bar while an app is in front. Taps go to
  * [onTap] (the service counts double/triple taps and passes single taps
  * through to whatever is underneath); a downward swipe opens the shade,
- * just like the real status bar.
+ * just like the real status bar. With brightness sliding on, a sideways
+ * drag goes to [slide].
  */
 class StatusBarStrip(
     service: AccessibilityService,
     private val onTap: (x: Float, y: Float) -> Unit,
     private val onSwipeDown: (twoFingers: Boolean) -> Unit,
+    private val slide: Slide,
 ) {
+    interface Slide {
+        fun enabled(): Boolean
+
+        /** Returns false if brightness can't be changed right now. */
+        fun begin(): Boolean
+        fun update(fractionOfWidth: Float)
+        fun end()
+    }
+
     private val windowManager = service.getSystemService(WindowManager::class.java)
     private val view = TouchStrip(service)
     private var shown = false
@@ -73,6 +84,8 @@ class StatusBarStrip(
         private var downY = 0f
         private var maxPointers = 1
         private var decided = false
+        private var sliding = false
+        private var slideOn = false
 
         @SuppressLint("ClickableViewAccessibility")
         override fun onTouchEvent(event: MotionEvent): Boolean {
@@ -82,22 +95,48 @@ class StatusBarStrip(
                     downY = event.rawY
                     maxPointers = 1
                     decided = false
+                    sliding = false
+                    slideOn = slide.enabled()
                 }
                 MotionEvent.ACTION_POINTER_DOWN ->
                     maxPointers = maxOf(maxPointers, event.pointerCount)
-                MotionEvent.ACTION_MOVE -> if (!decided) {
-                    val kind = StripGesture.classify(event.rawX - downX, event.rawY - downY, slop, ended = false)
-                    if (kind == StripGesture.Kind.SWIPE_DOWN) {
-                        decided = true
-                        onSwipeDown(maxPointers >= 2)
-                    } else if (kind == StripGesture.Kind.OTHER) {
-                        decided = true
+                MotionEvent.ACTION_MOVE -> when {
+                    sliding -> slide.update((event.rawX - downX) / width.coerceAtLeast(1))
+                    !decided -> {
+                        val kind = StripGesture.classify(
+                            event.rawX - downX, event.rawY - downY, slop, ended = false, slideEnabled = slideOn,
+                        )
+                        when (kind) {
+                            StripGesture.Kind.SWIPE_DOWN -> {
+                                decided = true
+                                onSwipeDown(maxPointers >= 2)
+                            }
+                            StripGesture.Kind.SLIDE -> {
+                                decided = true
+                                sliding = slide.begin()
+                                if (sliding) {
+                                    // Start from here, so the level doesn't jump by the slop.
+                                    downX = event.rawX
+                                }
+                            }
+                            StripGesture.Kind.OTHER -> decided = true
+                            else -> Unit
+                        }
                     }
                 }
-                MotionEvent.ACTION_UP -> if (!decided) {
-                    val kind = StripGesture.classify(event.rawX - downX, event.rawY - downY, slop, ended = true)
+                MotionEvent.ACTION_UP -> if (sliding) {
+                    sliding = false
+                    slide.end()
+                } else if (!decided) {
+                    val kind = StripGesture.classify(
+                        event.rawX - downX, event.rawY - downY, slop, ended = true, slideEnabled = slideOn,
+                    )
                     if (kind == StripGesture.Kind.TAP && maxPointers == 1) onTap(downX, downY)
                     if (kind == StripGesture.Kind.SWIPE_DOWN) onSwipeDown(maxPointers >= 2)
+                }
+                MotionEvent.ACTION_CANCEL -> if (sliding) {
+                    sliding = false
+                    slide.end()
                 }
             }
             return true

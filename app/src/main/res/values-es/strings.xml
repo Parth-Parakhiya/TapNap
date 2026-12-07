@@ -99,7 +99,7 @@
     <string name="more_lock_sub">Bloquea el teléfono ahora mismo</string>
     <string name="more_lock_btn">Bloquear</string>
 
-    <string name="privacy_note">TapNap solo comprueba qué pantalla o app se muestra y si un toque fue un toque o un deslizamiento. Nunca lee, guarda ni envía nada de tu pantalla, y no tiene acceso a internet.</string>
+    <string name="privacy_note">TapNap solo comprueba qué pantalla o app se muestra y si un toque fue un toque o un deslizamiento, además de los sensores de movimiento y los botones de volumen para los gestos que actives. Nunca lee, guarda ni envía nada de tu pantalla y no tiene acceso a internet.</string>
 
     <!-- Accessibility disclosure -->
     <string name="disclosure_title">Antes de activar TapNap</string>
@@ -135,7 +135,7 @@
 
     <!-- System surfaces -->
     <string name="tile_label">Bloquear pantalla</string>
-    <string name="accessibility_description">Permite que TapNap bloquee la pantalla cuando tocas dos veces la pantalla de inicio, que apague la pantalla cuando tocas dos veces la pantalla de bloqueo y que ejecute cualquier otra acción que elijas. Si activas el doble toque en la barra de estado, TapNap también comprueba qué app está abierta para omitir las apps excluidas. TapNap solo comprueba qué pantalla o app se muestra y si un toque fue un toque o un deslizamiento. Nunca lee, guarda ni envía nada de tu pantalla.</string>
+    <string name="accessibility_description">Permite a TapNap bloquear la pantalla cuando tocas dos veces la pantalla de inicio, apagar la pantalla cuando tocas dos veces la pantalla de bloqueo y ejecutar cualquier otra acción que elijas. Si activas el doble toque en la barra de estado, TapNap también comprueba qué app está abierta para omitir las apps excluidas. TapNap solo comprueba qué pantalla o app se muestra y si un toque fue un toque o un deslizamiento. Los gestos extra que actives también usan los sensores de movimiento y de proximidad, pueden observar los botones de volumen y muestran asas, un botón flotante o un panel sobre las apps. TapNap nunca lee, guarda ni envía nada de tu pantalla.</string>
     <string name="toast_enable_service">TapNap: primero activa el servicio en los ajustes de accesibilidad</string>
 
     <!-- Feedback and TalkBack -->

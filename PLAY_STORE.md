@@ -68,6 +68,17 @@ Suggested answers:
 - **Gestures:** the service declares `canPerformGestures` only to re-dispatch a single tap on the optional status-bar strip to the app underneath, so the strip never blocks status-bar controls.
 - **Video:** Google will likely ask for a short screen recording showing the disclosure, enabling the service and the double-tap working.
 
+### If the extra gestures ship (the `gestures` branch)
+
+They add to the declaration above. Suggested extra text:
+
+- **Core functionality:**
+  > Optional gestures, each off by default: motion gestures (chop, twist, back tap, shake, flip, put away) read the accelerometer, gyroscope and proximity sensor; edge handles, a floating button and a shortcuts panel are accessibility overlays (TYPE_ACCESSIBILITY_OVERLAY) that run actions the user picks; "hold a volume key" uses FLAG_REQUEST_FILTER_KEY_EVENTS, requested at runtime only while that setting is on, to tell a hold from a press. Short presses are replayed as normal volume changes, and only volume up and down are examined.
+- **Data accessed:** adds sensor values (used in the moment, never stored), volume key events (only while the setting is on), and whether media is playing.
+- **Gestures:** `canPerformGestures` is also used to pass a tap on an edge handle through to the app underneath.
+- **Permissions to explain:** `ACCESS_NOTIFICATION_POLICY` (flip to silence, Do Not Disturb action), `WRITE_SETTINGS` (brightness slide, auto-rotate action), `HIGH_SAMPLING_RATE_SENSORS` (back tap).
+- **Video:** also show an edge swipe, the floating button and one motion gesture.
+
 ### Data safety
 
 - **Does your app collect or share any of the required user data types?** No.

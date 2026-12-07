@@ -99,7 +99,7 @@
     <string name="more_lock_sub">Bloqueia o smartphone agora</string>
     <string name="more_lock_btn">Bloquear</string>
 
-    <string name="privacy_note">O TapNap só verifica qual tela ou app está aberto e se um toque foi um toque ou um deslize. Ele nunca lê, salva ou envia nada da sua tela e não tem acesso à internet.</string>
+    <string name="privacy_note">O TapNap só verifica qual tela ou app está aparecendo e se um toque foi um toque ou um deslize, além dos sensores de movimento e dos botões de volume para os gestos que você ativar. Ele nunca lê, salva nem envia nada da sua tela e não tem acesso à internet.</string>
 
     <!-- Accessibility disclosure -->
     <string name="disclosure_title">Antes de ativar o TapNap</string>
@@ -135,7 +135,7 @@
 
     <!-- System surfaces -->
     <string name="tile_label">Bloquear tela</string>
-    <string name="accessibility_description">Permite que o TapNap bloqueie a tela quando você toca duas vezes na tela inicial, desligue a tela quando você toca duas vezes na tela de bloqueio e execute qualquer outra ação escolhida. Se você ativar o toque duplo na barra de status, o TapNap também verifica qual app está aberto para ignorar os apps excluídos. O TapNap só verifica qual tela ou app está aberto e se um toque foi um toque ou um deslize. Ele nunca lê, salva ou envia nada da sua tela.</string>
+    <string name="accessibility_description">Permite que o TapNap bloqueie a tela quando você toca duas vezes na tela inicial, desligue a tela quando você toca duas vezes na tela de bloqueio e execute qualquer outra ação que você escolher. Se você ativar o toque duplo na barra de status, o TapNap também verifica qual app está aberto para pular os apps excluídos. O TapNap só verifica qual tela ou app está aparecendo e se um toque foi um toque ou um deslize. Os gestos extras que você ativar também usam os sensores de movimento e de proximidade, podem observar os botões de volume e mostram alças, um botão flutuante ou um painel sobre os apps. O TapNap nunca lê, salva nem envia nada da sua tela.</string>
     <string name="toast_enable_service">TapNap: primeiro ative o serviço nas configurações de acessibilidade</string>
 
     <!-- Feedback and TalkBack -->

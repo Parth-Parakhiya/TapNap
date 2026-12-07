@@ -2,7 +2,7 @@
 
 _Last updated: 6 December 2026_
 
-TapNap is an Android app that lets you double-tap your home screen to lock your phone, and double-tap your lock screen to turn the display off.
+TapNap is an Android app that lets you double-tap your home screen to lock your phone, and double-tap your lock screen to turn the display off. It also has optional extra gestures, such as chop for the flashlight, back tap, edge swipes and a floating button.
 
 ## The short version
 
@@ -23,7 +23,21 @@ TapNap uses Android's Accessibility Service API. This is the only way Android le
 - checks which app is in front (its package name), so it can skip games and apps you exclude;
 - places an invisible strip over the status bar while an app is open, and passes single taps on it through to the app underneath.
 
+**Only if you turn on edge gestures, the floating button or the shortcuts panel**, TapNap also checks which app is in front, for the same reason: to hide them in apps you exclude. It shows its handles, button and panel on top of other apps. If you choose "Open an app" as an action, or add apps to the shortcuts panel, TapNap lists your installed apps so you can pick one.
+
 The name of the app in front is used only at that moment, on your phone. It is never logged, stored or sent anywhere.
+
+## Optional extra gestures
+
+Every extra gesture is off until you turn it on in **Gestures**. Depending on which ones you turn on, TapNap:
+
+- reads the motion sensors (accelerometer and gyroscope) to recognise chop, twist, back tap, shake, flip and put-away;
+- reads the proximity sensor (near the earpiece) to recognise a hand wave, to notice the phone is in a pocket, and for pocket protection;
+- watches the volume keys while "Hold a volume key" is on, to tell a hold from a press. A short press is passed straight back to Android as a normal volume change. TapNap never sees other keys: Android only gives it key events while this setting is on, and it ignores every key except volume up and volume down;
+- checks whether music or video is playing, to listen for hand waves only then (if you keep that setting on);
+- changes Do Not Disturb, ringer mode, screen brightness or auto-rotate, only when you choose those actions and grant Android's matching permission.
+
+Sensor readings are used in the moment to recognise a gesture, and then thrown away. They are never stored or sent anywhere.
 
 TapNap does **not** read text on your screen. It does not record what you type, and does not monitor which apps you use. Nothing it observes is stored or leaves your phone.
 
@@ -48,8 +62,11 @@ The "Report a problem" button lets you either email the developer (parthparakhiy
 | Notifications | Optional alert if Android turns TapNap's service off |
 | See launchable apps | List your apps in the optional status-bar exclusion picker |
 | Run at startup | Keeps that alert's periodic check scheduled after a reboot |
+| Do Not Disturb access | Only for flip to silence and the Do Not Disturb action, after you grant it |
+| Modify system settings | Only for brightness slide and the auto-rotate action, after you grant it |
+| High-rate sensors | Back tap needs the motion sensor read quickly to tell a tap from a bump |
 
-TapNap does not request internet, location, contacts, storage, camera or microphone access. The flashlight action uses Android's torch API, which needs no camera permission.
+TapNap does not request internet, location, contacts, storage, camera or microphone access. The flashlight action uses Android's torch API, which needs no camera permission. The camera action opens your camera app; TapNap itself never uses the camera.
 
 ## Children
 

@@ -1,16 +1,20 @@
 package com.tapnap.app
 
 import android.accessibilityservice.AccessibilityService
+import android.accessibilityservice.AccessibilityServiceInfo
 import android.accessibilityservice.GestureDescription
 import android.app.KeyguardManager
+import android.app.NotificationManager
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
+import android.content.res.Configuration
 import android.graphics.Path
 import android.graphics.Rect
+import android.media.AudioManager
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
@@ -18,17 +22,28 @@ import android.os.PowerManager
 import android.os.SystemClock
 import android.os.VibrationEffect
 import android.os.VibratorManager
+import android.provider.MediaStore
 import android.util.Log
+import android.view.KeyEvent
 import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
 import android.widget.Toast
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
 
 /**
  * Double-tap the home screen to lock (or another chosen action), double-tap
  * the lock screen to turn the display off, double-tap the status bar inside
- * apps, and optionally triple-tap for a second action.
+ * apps, and optionally triple-tap for a second action. Also runs the extra
+ * gestures: motion and proximity ([MotionHub]), volume-key holds
+ * ([VolumeKeys]), edge handles ([EdgeHandles]), the floating button
+ * ([FloatingButton]), the shortcuts panel ([ShortcutsPanel]) and status-bar
+ * brightness ([BrightnessSlide]).
  *
  * Home and lock screen: [TouchWatcher] reports every finger-down and
  * [screenTaps] counts them. Before acting we wait briefly (longer if a triple
@@ -44,32 +59,67 @@ import android.widget.Toast
  * Locking uses GLOBAL_ACTION_LOCK_SCREEN, which acts like the power button,
  * so fingerprint / face unlock keep working (unlike Device Admin locking).
  */
-class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferenceChangeListener {
+class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferenceChangeListener,
+    EdgeHandles.Listener, FloatingButton.Listener {
 
     private enum class Surface { HOME, LOCK_SCREEN, APP }
 
+    /** What is in front right now; null while the screen is off. */
+    private data class Front(
+        val locked: Boolean,
+        /** An app (camera, call, alarm) shown over the lock screen. */
+        val appOverLock: Boolean,
+        /** The app in front, or null if it isn't an app (shade, our own panel, …). */
+        val pkg: String?,
+        val isHome: Boolean,
+        val statusBarHeight: Int,
+        val keyboard: Boolean,
+    )
+
     private val handler = Handler(Looper.getMainLooper())
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val screenTaps = TapSequenceDetector()
     private val stripTaps = TapSequenceDetector()
+    private val edgeTaps = TapSequenceDetector()
 
     private var watcher: TouchWatcher? = null
     private var strip: StatusBarStrip? = null
     private var fade: FadeOverlay? = null
     private var torch: Torch? = null
+    private var hud: Hud? = null
+    private var panel: ShortcutsPanel? = null
+    private var edges: EdgeHandles? = null
+    /** What the edge handles look like right now (null while hidden), so the floating button can keep clear. */
+    private var edgesShown: EdgeHandles.Config? = null
+    private var bubble: FloatingButton? = null
+    private var runner: ActionRunner? = null
+    private var motion: MotionHub? = null
+    private var volume: VolumeKeys? = null
+    private var brightness: BrightnessSlide? = null
 
     private var surface: Surface? = null
-    private var statusBarHeight = 0
     private var homePackage: String? = null
     private var pending: Runnable? = null
+    private var edgePending: Runnable? = null
     private var stripSuppressedUntil = 0L
+    private var edgesSuppressedUntil = 0L
     private val gameCache = HashMap<String, Boolean>()
+    private var cameraApps: Set<String>? = null
+    private var flipRestore: (() -> Unit)? = null
 
     private lateinit var keyguard: KeyguardManager
     private lateinit var power: PowerManager
+    private lateinit var audio: AudioManager
 
     private val screenReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
-            if (intent.action == Intent.ACTION_SCREEN_OFF) fade?.hide()
+            if (intent.action == Intent.ACTION_SCREEN_OFF) {
+                fade?.hide()
+                panel?.remove()
+                hud?.hide()
+                volume?.cancel()
+            }
+            if (intent.action != Intent.ACTION_USER_PRESENT) motion?.update(power.isInteractive)
             refresh()
         }
     }
@@ -78,6 +128,7 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
     private val packageReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             homeCandidatesCache = null
+            cameraApps = null
             gameCache.clear()
             notHomeMemo = null
             homePackage = resolveHomePackage()
@@ -92,11 +143,30 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
         Prefs.state(this).edit().putBoolean(Prefs.KEY_EVER_ENABLED, true).apply()
         keyguard = getSystemService(KeyguardManager::class.java)
         power = getSystemService(PowerManager::class.java)
+        audio = getSystemService(AudioManager::class.java)
         homePackage = resolveHomePackage()
         watcher = TouchWatcher(this) { onScreenTouchDown() }
-        strip = StatusBarStrip(this, ::onStripTap, ::onStripSwipeDown)
         fade = FadeOverlay(this)
         torch = runCatching { Torch(this) }.getOrNull()
+        hud = Hud(this)
+        brightness = BrightnessSlide(this) { hud }
+        strip = StatusBarStrip(this, ::onStripTap, ::onStripSwipeDown, object : StatusBarStrip.Slide {
+            override fun enabled() = GesturePrefs.on(this@TapNapService, GesturePrefs.BRIGHTNESS_ON)
+            override fun begin() = brightness?.begin() ?: false
+            override fun update(fractionOfWidth: Float) {
+                brightness?.update(fractionOfWidth)
+            }
+            override fun end() {
+                brightness?.end()
+            }
+        })
+        val actions = ActionRunner(this, { torch }, { hud })
+        runner = actions
+        panel = ShortcutsPanel(this, actions::isActive, ::onPanelPick) { refresh() }
+        edges = EdgeHandles(this, this)
+        bubble = FloatingButton(this, this)
+        motion = MotionHub(this, ::onMotion)
+        volume = VolumeKeys(this, ::volumeKeysApply) { slot -> runGesture(GesturePrefs.action(this, slot)) }
 
         Prefs.of(this).registerOnSharedPreferenceChangeListener(this)
         val filter = IntentFilter().apply {
@@ -118,17 +188,32 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
             registerReceiver(packageReceiver, packages)
         }
 
+        // A gesture page in the app is open: run its detector for the live tester.
+        scope.launch {
+            GestureLab.testing.collect {
+                motion?.update(power.isInteractive)
+                refresh()
+            }
+        }
+
         Watchdog.schedule(this)
         Watchdog.check(this) // clears any "TapNap is off" notification
 
         log { "service connected, home=$homePackage" }
+        updateKeyFilter()
+        motion?.update(power.isInteractive)
         refresh()
     }
 
     override fun onSharedPreferenceChanged(prefs: SharedPreferences?, key: String?) {
-        when (key) {
-            Prefs.KEY_HOME, Prefs.KEY_LOCK_SCREEN, Prefs.KEY_STATUS_BAR,
-            Prefs.KEY_IGNORE_GAMES, Prefs.KEY_EXCLUDED_APPS -> refresh()
+        when {
+            key == Prefs.KEY_HOME || key == Prefs.KEY_LOCK_SCREEN || key == Prefs.KEY_STATUS_BAR ||
+                key == Prefs.KEY_IGNORE_GAMES || key == Prefs.KEY_EXCLUDED_APPS -> refresh()
+            GesturePrefs.isGestureKey(key) -> {
+                updateKeyFilter()
+                motion?.update(power.isInteractive)
+                refresh()
+            }
         }
     }
 
@@ -144,7 +229,18 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
             }
 
             AccessibilityEvent.TYPE_WINDOWS_CHANGED -> refresh()
+
+            else -> Unit
         }
+    }
+
+    override fun onKeyEvent(event: KeyEvent): Boolean = volume?.onKeyEvent(event) ?: false
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        edges?.relayout()
+        bubble?.relayout()
+        refresh()
     }
 
     override fun onInterrupt() = Unit
@@ -168,7 +264,9 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
         buzz()
         val doLock = { onLocked(performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN)) }
         val overlay = fade
-        if (overlay != null && Prefs.fade(this) && runCatching { overlay.play(doLock) }.getOrDefault(false)) {
+        if (overlay != null && power.isInteractive && Prefs.fade(this) &&
+            runCatching { overlay.play(doLock) }.getOrDefault(false)
+        ) {
             return true
         }
         val ok = performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN)
@@ -179,6 +277,7 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
     // ---- home & lock screen taps ---------------------------------------------
 
     private fun onScreenTouchDown() {
+        motion?.onTouch()
         val now = SystemClock.uptimeMillis()
         val expected = surface?.takeIf { it != Surface.APP } ?: return
 
@@ -266,6 +365,13 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
     // ---- status bar taps inside apps -------------------------------------------
 
     private fun onStripTap(x: Float, y: Float) {
+        when (surface) {
+            Surface.APP -> Unit
+            // On the home screen the watcher already counted this touch.
+            Surface.HOME, Surface.LOCK_SCREEN -> return
+            // The strip is only there for brightness sliding: let the tap through.
+            null -> return passThroughTap(x, y, Layer.STRIP)
+        }
         val now = SystemClock.uptimeMillis()
         val maxTaps = maxTaps()
         val taps = stripTaps.onDown(now, Prefs.timeout(this), maxTaps)
@@ -282,7 +388,7 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
         schedule(Prefs.timeout(this)) {
             stripTaps.reset()
             if (currentSurface() != Surface.APP) return@schedule
-            if (taps == 1) passThroughTap(x, y) else runFor(Surface.APP, taps)
+            if (taps == 1) passThroughTap(x, y, Layer.STRIP) else runFor(Surface.APP, taps)
         }
     }
 
@@ -294,14 +400,26 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
         )
     }
 
-    private fun passThroughTap(x: Float, y: Float) {
-        val s = strip ?: return
-        stripSuppressedUntil = SystemClock.uptimeMillis() + PASS_THROUGH_MS
-        s.hide()
+    private enum class Layer { STRIP, EDGES }
+
+    /** Lets a tap on one of TapNap's strips reach the app underneath. */
+    private fun passThroughTap(x: Float, y: Float, layer: Layer) {
+        val until = SystemClock.uptimeMillis() + PASS_THROUGH_MS
+        when (layer) {
+            Layer.STRIP -> {
+                stripSuppressedUntil = until
+                strip?.hide()
+            }
+            Layer.EDGES -> {
+                edgesSuppressedUntil = until
+                edges?.hide()
+            }
+        }
+        val before = front()?.pkg
         handler.postDelayed(Runnable {
             // The app may have changed in the meantime; never tap into another screen.
-            if (currentSurface() != Surface.APP) {
-                restoreStrip()
+            if (front()?.pkg == null || front()?.pkg != before) {
+                restoreLayers()
                 return@Runnable
             }
             val path = Path().apply { moveTo(x, y) }
@@ -309,32 +427,236 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
                 .addStroke(GestureDescription.StrokeDescription(path, 0, 40))
                 .build()
             val restore = object : GestureResultCallback() {
-                override fun onCompleted(g: GestureDescription?) = restoreStrip()
-                override fun onCancelled(g: GestureDescription?) = restoreStrip()
+                override fun onCompleted(g: GestureDescription?) = restoreLayers()
+                override fun onCancelled(g: GestureDescription?) = restoreLayers()
             }
-            if (!dispatchGesture(gesture, restore, handler)) restoreStrip()
+            if (!dispatchGesture(gesture, restore, handler)) restoreLayers()
         }, 40)
     }
 
-    private fun restoreStrip() {
+    private fun restoreLayers() {
         handler.postDelayed({
             stripSuppressedUntil = 0L
+            edgesSuppressedUntil = 0L
             refresh()
         }, 60)
+    }
+
+    // ---- edge handles ------------------------------------------------------------------
+
+    override fun onEdgeMove(side: Side, move: EdgeMove) {
+        cancelEdgePending()
+        val choice = GesturePrefs.action(this, GesturePrefs.edge(side, move))
+        log { "edge $side $move -> ${choice.encode()}" }
+        runGesture(choice, side)
+    }
+
+    override fun onEdgeTap(side: Side, x: Float, y: Float) {
+        val double = GesturePrefs.action(this, GesturePrefs.edge(side, EdgeMove.DOUBLE_TAP))
+        if (double.isNone) return passThroughTap(x, y, Layer.EDGES)
+        val taps = edgeTaps.onDown(SystemClock.uptimeMillis(), Prefs.timeout(this), 2)
+        cancelEdgePending()
+        if (taps >= 2) {
+            edgeTaps.reset()
+            runGesture(double, side)
+            return
+        }
+        val r = Runnable {
+            edgePending = null
+            edgeTaps.reset()
+            passThroughTap(x, y, Layer.EDGES)
+        }
+        edgePending = r
+        handler.postDelayed(r, Prefs.timeout(this))
+    }
+
+    override fun onEdgeThreshold() = buzz(VibrationEffect.EFFECT_TICK)
+
+    private fun cancelEdgePending() {
+        edgePending?.let { handler.removeCallbacks(it) }
+        edgePending = null
+    }
+
+    // ---- floating button ---------------------------------------------------------------
+
+    private fun bubbleSlot(press: FloatingButton.Press) = when (press) {
+        FloatingButton.Press.TAP -> GesturePrefs.BUBBLE_TAP
+        FloatingButton.Press.DOUBLE -> GesturePrefs.BUBBLE_DOUBLE
+        FloatingButton.Press.LONG -> GesturePrefs.BUBBLE_LONG
+    }
+
+    override fun hasAction(press: FloatingButton.Press): Boolean =
+        !GesturePrefs.action(this, bubbleSlot(press)).isNone
+
+    override fun onBubble(press: FloatingButton.Press, side: Side) {
+        runGesture(GesturePrefs.action(this, bubbleSlot(press)), side)
+    }
+
+    override fun onBubbleMoved(side: Side, yFraction: Float) {
+        Prefs.of(this).edit()
+            .putString(GesturePrefs.BUBBLE_SIDE, side.name)
+            .putInt(GesturePrefs.BUBBLE_Y, (yFraction * 1000).toInt())
+            .apply()
+    }
+
+    // ---- shortcuts panel ---------------------------------------------------------------
+
+    /** Opens the shortcuts panel, sliding in from [anchor] (centred if null). */
+    fun openPanel(anchor: Side?): Boolean {
+        val p = panel ?: return false
+        if (p.isOpen) {
+            p.close()
+            return true
+        }
+        val ok = p.open(anchor)
+        refresh() // hides the handles and floating button while it's open
+        return ok
+    }
+
+    private fun onPanelPick(item: PanelItem) {
+        val choice = when (item) {
+            is PanelItem.Action -> ActionChoice(item.action)
+            is PanelItem.App -> ActionChoice(TapAction.OPEN_APP, item.packageName)
+        }
+        runner?.run(choice)
+    }
+
+    /** Opens TapNap's settings on [feature]'s page (the panel's Edit button). */
+    fun openSettings(feature: Feature) {
+        runCatching { startActivity(MainActivity.intentFor(this, feature)) }
+    }
+
+    // ---- motion, sensors and buttons -----------------------------------------------------
+
+    private fun onMotion(g: MotionHub.Gesture) {
+        when (g) {
+            MotionHub.Gesture.FLIP_DOWN -> return flipDown()
+            MotionHub.Gesture.FLIP_UP -> return flipUp()
+            else -> Unit
+        }
+        if (inCall()) return
+        val screenOn = power.isInteractive
+        if (g == MotionHub.Gesture.PUT_AWAY) {
+            if (screenOn) lock()
+            return
+        }
+        val isMovement = g.feature in MOVEMENTS
+        if (isMovement && screenOn && keyguard.isKeyguardLocked &&
+            !GesturePrefs.on(this, GesturePrefs.MOTION_LOCK_SCREEN)
+        ) return
+        val slot = when (g) {
+            MotionHub.Gesture.CHOP -> GesturePrefs.CHOP
+            MotionHub.Gesture.TWIST -> GesturePrefs.TWIST
+            MotionHub.Gesture.BACK_TAP_2 -> GesturePrefs.BACK_TAP_DOUBLE
+            MotionHub.Gesture.BACK_TAP_3 -> GesturePrefs.BACK_TAP_TRIPLE
+            MotionHub.Gesture.SHAKE -> GesturePrefs.SHAKE
+            MotionHub.Gesture.WAVE -> GesturePrefs.WAVE
+            MotionHub.Gesture.WAVE_TWICE -> GesturePrefs.WAVE_TWICE
+            MotionHub.Gesture.COVER_HOLD -> GesturePrefs.COVER_HOLD
+            else -> return
+        }
+        val choice = GesturePrefs.action(this, slot)
+        if (choice.isNone) return
+        // In a pocket or bag, movements are walking, not gestures.
+        if (isMovement && GesturePrefs.on(this, GesturePrefs.POCKET_GUARD)) {
+            motion?.checkCovered { covered ->
+                if (covered) log { "$g ignored: in a pocket" } else runGesture(choice)
+            }
+        } else {
+            runGesture(choice)
+        }
+    }
+
+    private fun runGesture(choice: ActionChoice, anchor: Side? = null) {
+        runner?.run(choice, anchor) { ok -> if (ok) Prefs.recordSuccess(this) }
+    }
+
+    private fun inCall(): Boolean = audio.mode != AudioManager.MODE_NORMAL
+
+    /** Face down: turn on the chosen quiet mode, remembering how to undo it. */
+    private fun flipDown() {
+        if (flipRestore != null) return
+        val nm = getSystemService(NotificationManager::class.java)
+        when (GesturePrefs.flipMode(this)) {
+            FlipMode.DND, FlipMode.PRIORITY_ALARMS -> {
+                if (!nm.isNotificationPolicyAccessGranted) return
+                if (nm.currentInterruptionFilter != NotificationManager.INTERRUPTION_FILTER_ALL) return
+                val filter = if (GesturePrefs.flipMode(this) == FlipMode.DND) {
+                    NotificationManager.INTERRUPTION_FILTER_PRIORITY
+                } else {
+                    NotificationManager.INTERRUPTION_FILTER_ALARMS
+                }
+                nm.setInterruptionFilter(filter)
+                flipRestore = {
+                    if (nm.currentInterruptionFilter == filter) {
+                        nm.setInterruptionFilter(NotificationManager.INTERRUPTION_FILTER_ALL)
+                    }
+                }
+            }
+            FlipMode.VIBRATE -> {
+                if (audio.ringerMode != AudioManager.RINGER_MODE_NORMAL) return
+                if (runCatching { audio.ringerMode = AudioManager.RINGER_MODE_VIBRATE }.isFailure) return
+                flipRestore = {
+                    if (audio.ringerMode == AudioManager.RINGER_MODE_VIBRATE) {
+                        runCatching { audio.ringerMode = AudioManager.RINGER_MODE_NORMAL }
+                    }
+                }
+            }
+        }
+        log { "flip: quiet on" }
+        buzz(VibrationEffect.EFFECT_DOUBLE_CLICK, always = true)
+    }
+
+    private fun flipUp() {
+        val restore = flipRestore ?: return
+        flipRestore = null
+        restore()
+        log { "flip: quiet off" }
+        buzz(VibrationEffect.EFFECT_CLICK, always = true)
+    }
+
+    private fun volumeKeysApply(): Boolean {
+        if (!power.isInteractive) return false
+        if (keyguard.isKeyguardLocked && !GesturePrefs.on(this, GesturePrefs.VOLUME_LOCK_SCREEN)) return false
+        return lastForeground !in cameraPackages()
+    }
+
+    /** Camera apps use the volume keys as a shutter button. */
+    private fun cameraPackages(): Set<String> = cameraApps ?: run {
+        listOf(MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA, MediaStore.INTENT_ACTION_VIDEO_CAMERA)
+            .flatMap { packageManager.queryIntentActivities(Intent(it), 0) }
+            .map { it.activityInfo.packageName }
+            .toSet()
+            .also { cameraApps = it }
+    }
+
+    /** Ask Android for key events only while a volume-key hold is set up. */
+    private fun updateKeyFilter() {
+        val info = serviceInfo ?: return
+        val want = volume?.wanted() == true
+        val has = info.flags and AccessibilityServiceInfo.FLAG_REQUEST_FILTER_KEY_EVENTS != 0
+        if (want == has) return
+        info.flags = if (want) {
+            info.flags or AccessibilityServiceInfo.FLAG_REQUEST_FILTER_KEY_EVENTS
+        } else {
+            info.flags and AccessibilityServiceInfo.FLAG_REQUEST_FILTER_KEY_EVENTS.inv()
+        }
+        serviceInfo = info
+        if (!want) volume?.cancel()
     }
 
     // ---- running actions -------------------------------------------------------
 
     private fun runFor(surface: Surface, taps: Int) {
-        val action = when {
+        val choice = when {
             taps >= 3 -> Prefs.tripleAction(this)
-            surface == Surface.LOCK_SCREEN -> TapAction.LOCK // display off
+            surface == Surface.LOCK_SCREEN -> ActionChoice.of(TapAction.LOCK) // display off
             else -> Prefs.doubleAction(this)
         }
         // Count a success only once the action really happened (a faded lock
         // reports its result after the fade).
-        val onResult = { ok: Boolean ->
-            log { "run $action on $surface -> $ok" }
+        runner?.run(choice) { ok ->
+            log { "run ${choice.encode()} on $surface -> $ok" }
             if (ok) {
                 Prefs.recordSuccess(this)
                 if (taps == 2) {
@@ -346,25 +668,9 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
                 }
             }
         }
-        if (action == TapAction.LOCK) {
-            lock(onResult) // reports through onResult in every case
-        } else {
-            onResult(perform(action))
-        }
     }
 
-    private fun perform(action: TapAction): Boolean = when (action) {
-        TapAction.NONE -> false
-        TapAction.LOCK -> lock()
-        TapAction.SCREENSHOT -> performGlobalAction(GLOBAL_ACTION_TAKE_SCREENSHOT)
-        TapAction.FLASHLIGHT -> (torch?.toggle() ?: false).also { if (it) buzz() }
-        TapAction.NOTIFICATIONS -> buzzThen { performGlobalAction(GLOBAL_ACTION_NOTIFICATIONS) }
-        TapAction.QUICK_SETTINGS -> buzzThen { performGlobalAction(GLOBAL_ACTION_QUICK_SETTINGS) }
-        TapAction.RECENTS -> buzzThen { performGlobalAction(GLOBAL_ACTION_RECENTS) }
-        TapAction.POWER_MENU -> buzzThen { performGlobalAction(GLOBAL_ACTION_POWER_DIALOG) }
-    }
-
-    private fun maxTaps() = if (Prefs.tripleAction(this) == TapAction.NONE) 2 else 3
+    private fun maxTaps() = if (Prefs.tripleAction(this).isNone) 2 else 3
 
     private fun schedule(delayMs: Long, block: () -> Unit) {
         val r = Runnable {
@@ -383,7 +689,8 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
     // ---- where are we? ---------------------------------------------------------
 
     private fun refresh() {
-        val now = currentSurface()
+        val f = front()
+        val now = surfaceOf(f)
         if (now != surface) {
             log { "surface $surface -> $now" }
             // A pending action or status-bar pass-through belongs to the old
@@ -393,43 +700,125 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
             stripTaps.reset()
             surface = now
         }
-        when (now) {
-            Surface.HOME, Surface.LOCK_SCREEN -> watcher?.show()
-            else -> watcher?.hide()
+        // Screen touches are needed for home/lock-screen taps, and to tell
+        // back taps from taps on the screen.
+        val backTap = GesturePrefs.on(this, GesturePrefs.BACK_TAP_ON) || GestureLab.testing.value == Feature.BACK_TAP
+        if (now == Surface.HOME || now == Surface.LOCK_SCREEN || (f != null && backTap)) {
+            watcher?.show()
+        } else {
+            watcher?.hide()
         }
-        if (now == Surface.APP && SystemClock.uptimeMillis() >= stripSuppressedUntil) {
-            strip?.show(statusBarHeight)
-        } else if (now != Surface.APP) {
+
+        val inApp = f != null && !f.locked && f.pkg != null && f.statusBarHeight > 0
+        val brightnessStrip = inApp && GesturePrefs.on(this, GesturePrefs.BRIGHTNESS_ON) &&
+            (f!!.isHome || !isExcluded(f.pkg!!))
+        if ((now == Surface.APP || brightnessStrip) && f != null) {
+            if (SystemClock.uptimeMillis() >= stripSuppressedUntil) strip?.show(f.statusBarHeight)
+        } else {
             strip?.hide()
         }
+        updateEdges(f)
+        updateBubble(f)
     }
 
-    private fun currentSurface(): Surface? {
+    private fun hiddenFor(f: Front, hideFullscreen: String, hideKeyboard: String): Boolean =
+        (GesturePrefs.on(this, hideFullscreen) && !f.isHome && !f.locked && f.statusBarHeight == 0) ||
+            (GesturePrefs.on(this, hideKeyboard) && f.keyboard)
+
+    private fun updateEdges(f: Front?) {
+        val e = edges ?: return
+        val show = f != null && GesturePrefs.on(this, GesturePrefs.EDGE_ON) && panel?.isOpen != true &&
+            !f.locked && f.pkg != null && (f.isHome || !isExcluded(f.pkg)) &&
+            !hiddenFor(f, GesturePrefs.EDGE_HIDE_FULLSCREEN, GesturePrefs.EDGE_HIDE_KEYBOARD) &&
+            SystemClock.uptimeMillis() >= edgesSuppressedUntil
+        if (!show) {
+            e.hide()
+            edgesShown = null
+            return
+        }
+        val holdUsed = Side.entries.any { !GesturePrefs.action(this, GesturePrefs.edge(it, EdgeMove.SWIPE_IN_HOLD)).isNone }
+        val config = EdgeHandles.Config(
+                left = GesturePrefs.on(this, GesturePrefs.EDGE_LEFT),
+                right = GesturePrefs.on(this, GesturePrefs.EDGE_RIGHT),
+                positionPercent = GesturePrefs.int(this, GesturePrefs.EDGE_POSITION),
+                lengthDp = GesturePrefs.int(this, GesturePrefs.EDGE_LENGTH_DP).coerceAtMost(GesturePrefs.MAX_EXCLUSION_DP),
+                widthDp = GesturePrefs.int(this, GesturePrefs.EDGE_WIDTH_DP),
+                style = GesturePrefs.edgeStyle(this),
+                holdEnabled = holdUsed,
+            )
+        e.show(config)
+        edgesShown = config
+    }
+
+    private fun updateBubble(f: Front?) {
+        val b = bubble ?: return
+        val allowedHere = when {
+            f == null -> false
+            f.locked -> GesturePrefs.on(this, GesturePrefs.BUBBLE_LOCK_SCREEN) && !f.appOverLock
+            else -> f.pkg != null && (f.isHome || !isExcluded(f.pkg))
+        }
+        val show = allowedHere && GesturePrefs.on(this, GesturePrefs.BUBBLE_ON) && panel?.isOpen != true &&
+            !hiddenFor(f!!, GesturePrefs.BUBBLE_HIDE_FULLSCREEN, GesturePrefs.BUBBLE_HIDE_KEYBOARD)
+        if (!show) {
+            b.hide()
+            return
+        }
+        val prefs = Prefs.of(this)
+        b.show(
+            FloatingButton.Config(
+                sizeDp = GesturePrefs.int(this, GesturePrefs.BUBBLE_SIZE_DP),
+                idleAlpha = GesturePrefs.int(this, GesturePrefs.BUBBLE_IDLE_ALPHA) / 100f,
+                side = if (prefs.getString(GesturePrefs.BUBBLE_SIDE, null) == Side.LEFT.name) Side.LEFT else Side.RIGHT,
+                yFraction = prefs.getInt(GesturePrefs.BUBBLE_Y, DEFAULT_BUBBLE_Y) / 1000f,
+                leftInsetDp = edgesShown?.takeIf { it.left }?.widthDp ?: 0,
+                rightInsetDp = edgesShown?.takeIf { it.right }?.widthDp ?: 0,
+            ),
+        )
+    }
+
+    private fun front(): Front? {
         if (!power.isInteractive) return null
         val all = windows
         val active = all.firstOrNull { it.isActive }
+        val keyboard = all.any { it.type == AccessibilityWindowInfo.TYPE_INPUT_METHOD }
 
         if (keyguard.isKeyguardLocked) {
-            if (!Prefs.lockScreen(this)) return null
-            // An app shown over the lock screen (camera, incoming call, alarm) wins.
-            if (active?.type == AccessibilityWindowInfo.TYPE_APPLICATION) return null
-            return Surface.LOCK_SCREEN
+            return Front(
+                locked = true,
+                appOverLock = active?.type == AccessibilityWindowInfo.TYPE_APPLICATION,
+                pkg = null, isHome = false, statusBarHeight = 0, keyboard = keyboard,
+            )
         }
-
-        if (active?.type != AccessibilityWindowInfo.TYPE_APPLICATION) return null
-        val pkg = active.root?.packageName?.toString() ?: return null
+        val pkg = active?.takeIf { it.type == AccessibilityWindowInfo.TYPE_APPLICATION }
+            ?.root?.packageName?.toString()
+            ?: return Front(false, false, null, false, 0, keyboard)
         if (pkg != lastForeground) {
             lastForeground = pkg
             notHomeMemo = null // a new app in front: re-check it once
         }
-        if (isHomeApp(pkg)) return if (Prefs.homeEnabled(this)) Surface.HOME else null
-
-        if (!Prefs.statusBar(this) || isExcluded(pkg)) return null
-        statusBarHeight = visibleStatusBarHeight(all)
-        return if (statusBarHeight > 0) Surface.APP else null
+        return Front(
+            locked = false,
+            appOverLock = false,
+            pkg = pkg,
+            isHome = isHomeApp(pkg),
+            statusBarHeight = visibleStatusBarHeight(all),
+            keyboard = keyboard,
+        )
     }
 
-    /** Height of the status bar if it's on screen (hidden in full-screen video, games, …). */
+    private fun surfaceOf(f: Front?): Surface? = when {
+        f == null -> null
+        // An app shown over the lock screen (camera, incoming call, alarm) wins.
+        f.locked -> if (!Prefs.lockScreen(this) || f.appOverLock) null else Surface.LOCK_SCREEN
+        f.pkg == null -> null
+        f.isHome -> if (Prefs.homeEnabled(this)) Surface.HOME else null
+        !Prefs.statusBar(this) || isExcluded(f.pkg) -> null
+        f.statusBarHeight > 0 -> Surface.APP
+        else -> null
+    }
+
+    private fun currentSurface(): Surface? = surfaceOf(front())
+
     private fun visibleStatusBarHeight(all: List<AccessibilityWindowInfo>): Int {
         val screen = getSystemService(WindowManager::class.java).maximumWindowMetrics.bounds
         val bounds = Rect()
@@ -601,30 +990,43 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
         if (tornDown) return
         tornDown = true
         handler.removeCallbacksAndMessages(null)
+        scope.cancel()
         Prefs.of(this).unregisterOnSharedPreferenceChangeListener(this)
         runCatching { unregisterReceiver(screenReceiver) }
         runCatching { unregisterReceiver(packageReceiver) }
         watcher?.hide()
         strip?.hide()
         fade?.hide()
+        hud?.hide()
+        panel?.remove()
+        edges?.hide()
+        bubble?.hide()
+        motion?.release()
+        volume?.cancel()
+        flipRestore?.invoke()
         torch?.release()
         watcher = null
         strip = null
         fade = null
+        hud = null
+        panel = null
+        edges = null
+        bubble = null
+        motion = null
+        volume = null
+        runner = null
+        brightness = null
         torch = null
+        flipRestore = null
         surface = null
         if (instance === this) instance = null
     }
 
-    private inline fun buzzThen(action: () -> Boolean): Boolean {
-        buzz()
-        return action()
-    }
-
-    private fun buzz() {
-        if (!Prefs.haptics(this)) return
+    /** A short haptic tick, if the user wants them. [always] ignores that setting (flip confirmation). */
+    fun buzz(effect: Int = VibrationEffect.EFFECT_CLICK, always: Boolean = false) {
+        if (!always && !Prefs.haptics(this)) return
         val vibrator = getSystemService(VibratorManager::class.java)?.defaultVibrator ?: return
-        vibrator.vibrate(VibrationEffect.createPredefined(VibrationEffect.EFFECT_CLICK))
+        vibrator.vibrate(VibrationEffect.createPredefined(effect))
     }
 
     private inline fun log(message: () -> String) {
@@ -636,6 +1038,10 @@ class TapNapService : AccessibilityService(), SharedPreferences.OnSharedPreferen
         private const val CONFIRM_DELAY_MS = 150L
         private const val PASS_THROUGH_MS = 600L
         private const val SYSTEM_UI = "com.android.systemui"
+        private const val DEFAULT_BUBBLE_Y = 400
+
+        /** Gestures made by moving the phone (a pocket can fake these). */
+        private val MOVEMENTS = setOf(Feature.CHOP, Feature.TWIST, Feature.SHAKE, Feature.BACK_TAP)
 
         /** HOME handlers that aren't launchers: the system chooser and Settings' fallback home. */
         private val NOT_LAUNCHERS = setOf("android", "com.android.settings")

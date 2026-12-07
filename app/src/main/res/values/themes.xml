@@ -2,4 +2,10 @@
 <resources>
     <!-- Window theme only; the UI itself is themed in Compose (Theme.kt). -->
     <style name="Theme.TapNap" parent="@android:style/Theme.Material.Light.NoActionBar" />
+
+    <!-- LaunchActivity: shows nothing, only opens the camera or an app. -->
+    <style name="Theme.TapNap.Invisible" parent="@android:style/Theme.Translucent.NoTitleBar">
+        <item name="android:windowAnimationStyle">@null</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+    </style>
 </resources>

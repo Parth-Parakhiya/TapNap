@@ -92,6 +92,7 @@ fun TapNapScreen(
     onRemindChanged: (Boolean) -> Unit,
     onDismissChecks: () -> Unit,
     onOpenExclusions: () -> Unit,
+    onOpenGestures: () -> Unit,
     onReportByEmail: () -> Unit,
     onReportOnGitHub: () -> Unit,
 ) {
@@ -133,7 +134,7 @@ fun TapNapScreen(
         ) {
             StatusCard(
                 status = status,
-                anyEnabled = homeEnabled || lockScreenEnabled || statusBar,
+                anyEnabled = homeEnabled || lockScreenEnabled || statusBar || gesturesOn(context) > 0,
                 onTurnOn = { showDisclosure = true },
                 onOpenSettings = onOpenAccessibility,
             )
@@ -208,13 +209,13 @@ fun TapNapScreen(
             Section(stringResource(R.string.section_actions)) {
                 PickerRow(
                     title = stringResource(R.string.setting_double_action),
-                    value = stringResource(doubleAction.label),
+                    value = actionLabel(doubleAction),
                     onClick = { picking = ActionSlot.DOUBLE },
                 )
                 PickerRow(
                     title = stringResource(R.string.setting_triple_action),
-                    value = stringResource(tripleAction.label),
-                    hint = if (tripleAction != TapAction.NONE) {
+                    value = actionLabel(tripleAction),
+                    hint = if (!tripleAction.isNone) {
                         stringResource(R.string.setting_triple_hint)
                     } else {
                         null
@@ -241,6 +242,10 @@ fun TapNapScreen(
                     timeout = it
                     prefs.edit().putInt(Prefs.KEY_TIMEOUT, it).apply()
                 }
+            }
+
+            Section(stringResource(R.string.gestures_title)) {
+                GesturesEntryRow(onOpen = onOpenGestures)
             }
 
             Section(stringResource(R.string.section_practice)) {
@@ -325,21 +330,20 @@ fun TapNapScreen(
     }
 
     picking?.let { slot ->
-        ActionPickerDialog(
+        ActionPickerSheet(
             title = stringResource(
                 if (slot == ActionSlot.DOUBLE) R.string.setting_double_action
                 else R.string.setting_triple_action
             ),
-            choices = if (slot == ActionSlot.DOUBLE) TapAction.doubleTapChoices
-            else TapAction.tripleTapChoices,
+            allowNone = slot == ActionSlot.TRIPLE,
             selected = if (slot == ActionSlot.DOUBLE) doubleAction else tripleAction,
-            onPick = { action ->
+            onPick = { choice ->
                 if (slot == ActionSlot.DOUBLE) {
-                    doubleAction = action
-                    prefs.edit().putString(Prefs.KEY_DOUBLE_ACTION, action.name).apply()
+                    doubleAction = choice
+                    GesturePrefs.setAction(context, Prefs.DOUBLE_TAP, choice)
                 } else {
-                    tripleAction = action
-                    prefs.edit().putString(Prefs.KEY_TRIPLE_ACTION, action.name).apply()
+                    tripleAction = choice
+                    GesturePrefs.setAction(context, Prefs.TRIPLE_TAP, choice)
                 }
                 picking = null
             },
@@ -468,7 +472,7 @@ private fun QuickCheckCard(checks: List<Check>, onDismiss: () -> Unit) {
 }
 
 @Composable
-private fun NoticeCard(
+internal fun NoticeCard(
     icon: ImageVector,
     title: String,
     body: String,
@@ -508,6 +512,7 @@ internal fun DisclosureBody() {
         Text(stringResource(R.string.disclosure_intro))
         Text(stringResource(R.string.disclosure_uses))
         Text(stringResource(R.string.disclosure_apps))
+        Text(stringResource(R.string.disclosure_gestures))
         Text(stringResource(R.string.disclosure_never))
     }
 }
@@ -529,49 +534,10 @@ internal fun DisclosureDialog(onAgree: () -> Unit, onDecline: () -> Unit) {
     )
 }
 
-@Composable
-private fun ActionPickerDialog(
-    title: String,
-    choices: List<TapAction>,
-    selected: TapAction,
-    onPick: (TapAction) -> Unit,
-    onDismiss: () -> Unit,
-) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(title) },
-        text = {
-            Column {
-                choices.forEach { action ->
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(12.dp))
-                            .selectable(
-                                selected = action == selected,
-                                role = Role.RadioButton,
-                                onClick = { onPick(action) },
-                            )
-                            .padding(vertical = 4.dp),
-                    ) {
-                        RadioButton(selected = action == selected, onClick = null)
-                        Spacer(Modifier.width(12.dp))
-                        Text(stringResource(action.label), style = MaterialTheme.typography.bodyLarge)
-                    }
-                }
-            }
-        },
-        confirmButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.dialog_close)) }
-        },
-    )
-}
-
 // ---- Building blocks --------------------------------------------------------
 
 @Composable
-private fun Section(title: String, content: @Composable ColumnScope.() -> Unit) {
+internal fun Section(title: String, content: @Composable ColumnScope.() -> Unit) {
     Column {
         Text(
             text = title,
@@ -594,7 +560,7 @@ private fun Section(title: String, content: @Composable ColumnScope.() -> Unit) 
 }
 
 @Composable
-private fun SwitchRow(
+internal fun SwitchRow(
     title: String,
     subtitle: String,
     checked: Boolean,
@@ -614,7 +580,7 @@ private fun SwitchRow(
 }
 
 @Composable
-private fun PickerRow(title: String, value: String, hint: String? = null, onClick: () -> Unit) {
+internal fun PickerRow(title: String, value: String, hint: String? = null, onClick: () -> Unit) {
     ListItem(
         content = { Text(title) },
         supportingContent = {
@@ -635,7 +601,7 @@ private fun PickerRow(title: String, value: String, hint: String? = null, onClic
 }
 
 @Composable
-private fun ActionRow(
+internal fun ActionRow(
     title: String,
     subtitle: String,
     action: String,

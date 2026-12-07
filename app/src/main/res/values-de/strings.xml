@@ -97,7 +97,7 @@
     <string name="more_lock_sub">Sperrt dein Smartphone sofort</string>
     <string name="more_lock_btn">Sperren</string>
 
-    <string name="privacy_note">TapNap prüft nur, welcher Bildschirm oder welche App angezeigt wird und ob eine Berührung ein Tippen oder Wischen war. Es liest, speichert oder sendet nie Inhalte deines Bildschirms und hat keinen Internetzugriff.</string>
+    <string name="privacy_note">TapNap prüft nur, welcher Bildschirm oder welche App angezeigt wird und ob eine Berührung ein Tippen oder Wischen war, sowie die Bewegungssensoren und Lautstärketasten für Gesten, die du einschaltest. Es liest, speichert oder sendet nie etwas von deinem Bildschirm und hat keinen Internetzugriff.</string>
 
     <!-- Accessibility disclosure -->
     <string name="disclosure_title">Bevor du TapNap aktivierst</string>
@@ -133,7 +133,7 @@
 
     <!-- System surfaces -->
     <string name="tile_label">Bildschirm sperren</string>
-    <string name="accessibility_description">Ermöglicht TapNap, den Bildschirm zu sperren, wenn du zweimal auf den Startbildschirm tippst, das Display auszuschalten, wenn du zweimal auf den Sperrbildschirm tippst, und jede andere gewählte Aktion auszuführen. Wenn du Doppeltippen auf die Statusleiste aktivierst, prüft TapNap außerdem, welche App geöffnet ist, um ausgenommene Apps zu überspringen. TapNap prüft nur, welcher Bildschirm oder welche App angezeigt wird und ob eine Berührung ein Tippen oder Wischen war. Es liest, speichert oder sendet nie Inhalte deines Bildschirms.</string>
+    <string name="accessibility_description">Damit kann TapNap den Bildschirm sperren, wenn du zweimal auf den Startbildschirm tippst, das Display ausschalten, wenn du zweimal auf den Sperrbildschirm tippst, und jede andere gewählte Aktion ausführen. Wenn du das Doppeltippen auf die Statusleiste einschaltest, prüft TapNap auch, welche App offen ist, um ausgeschlossene Apps zu überspringen. TapNap prüft nur, welcher Bildschirm oder welche App angezeigt wird und ob eine Berührung ein Tippen oder Wischen war. Weitere Gesten, die du einschaltest, nutzen auch die Bewegungs- und Näherungssensoren, können die Lautstärketasten beobachten und zeigen Griffe, eine schwebende Taste oder eine Leiste über Apps. TapNap liest, speichert oder sendet nie etwas von deinem Bildschirm.</string>
     <string name="toast_enable_service">TapNap: Aktiviere zuerst den Dienst in den Bedienungshilfen</string>
 
     <!-- Feedback and TalkBack -->

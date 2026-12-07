@@ -77,6 +77,8 @@ dependencies {
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.material:material-icons-core")
+    // Icons for the gesture pages, shortcuts panel and pop-ups (R8 keeps only the ones used).
+    implementation("androidx.compose.material:material-icons-extended")
     implementation("androidx.activity:activity-compose:1.13.0")
     implementation("com.google.android.play:review:2.0.2")
     // The review library pulls in an old Fragment; 1.3+ is needed for the permission API.

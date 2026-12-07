@@ -28,6 +28,8 @@ private const val REVIEW_AFTER_SUCCESSES = 20
 private const val ISSUES_URL = "https://github.com/Parth-Parakhiya/TapNap/issues/new"
 private const val SUPPORT_EMAIL = "parthparakhiya.dev@gmail.com"
 private const val KEY_SCREEN = "screen"
+private const val KEY_FEATURE = "feature"
+private const val EXTRA_FEATURE = "com.tapnap.app.FEATURE"
 
 /** Everything the screen needs to know about the outside world, refreshed on resume. */
 data class AppStatus(
@@ -40,14 +42,18 @@ data class AppStatus(
     val checksDismissed: Boolean = false,
     /** TalkBack (touch exploration) intercepts touches, so tap detection can't work. */
     val touchExploration: Boolean = false,
+    /** Special access some gestures and actions need. */
+    val dndAccess: Boolean = false,
+    val writeSettings: Boolean = false,
 )
 
 class MainActivity : ComponentActivity() {
 
-    private enum class Screen { ONBOARDING, MAIN, EXCLUSIONS }
+    private enum class Screen { ONBOARDING, MAIN, EXCLUSIONS, GESTURES, GESTURE }
 
     private var status by mutableStateOf(AppStatus())
     private var screen by mutableStateOf(Screen.MAIN)
+    private var feature by mutableStateOf(Feature.CHOP)
 
     private val notificationPermission =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { }
@@ -64,6 +70,10 @@ class MainActivity : ComponentActivity() {
             Screen.entries.firstOrNull { it.name == name }
         }
         screen = saved ?: if (Prefs.onboarded(this)) Screen.MAIN else Screen.ONBOARDING
+        savedInstanceState?.getString(KEY_FEATURE)?.let { name ->
+            Feature.entries.firstOrNull { it.name == name }?.let { feature = it }
+        }
+        if (savedInstanceState == null) openFeatureFrom(intent)
 
         setContent {
             TapNapTheme {
@@ -98,10 +108,23 @@ class MainActivity : ComponentActivity() {
                             refreshStatus()
                         },
                         onOpenExclusions = { screen = Screen.EXCLUSIONS },
+                        onOpenGestures = { screen = Screen.GESTURES },
                         onReportByEmail = { reportByEmail() },
                         onReportOnGitHub = { reportOnGitHub() },
                     )
                     Screen.EXCLUSIONS -> ExclusionsScreen(onBack = { screen = Screen.MAIN })
+                    Screen.GESTURES -> GesturesHubScreen(
+                        onOpen = {
+                            feature = it
+                            screen = Screen.GESTURE
+                        },
+                        onBack = { screen = Screen.MAIN },
+                    )
+                    Screen.GESTURE -> GestureScreen(
+                        feature = feature,
+                        status = status,
+                        onBack = { screen = Screen.GESTURES },
+                    )
                 }
             }
         }
@@ -152,6 +175,21 @@ class MainActivity : ComponentActivity() {
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putString(KEY_SCREEN, screen.name)
+        outState.putString(KEY_FEATURE, feature.name)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        openFeatureFrom(intent)
+    }
+
+    /** Opened from the shortcuts panel's Edit button (or similar): go straight to that page. */
+    private fun openFeatureFrom(intent: Intent?) {
+        val name = intent?.getStringExtra(EXTRA_FEATURE) ?: return
+        val f = Feature.entries.firstOrNull { it.name == name } ?: return
+        if (!Prefs.onboarded(this)) return
+        feature = f
+        screen = Screen.GESTURE
     }
 
     /** Phone and app details that make a problem report reproducible. Nothing personal. */
@@ -229,6 +267,8 @@ class MainActivity : ComponentActivity() {
             drawerChecked = QuickChecks.isDone(this, QuickChecks.Item.DRAWER),
             checksDismissed = QuickChecks.isDismissed(this),
             touchExploration = getSystemService(AccessibilityManager::class.java).isTouchExplorationEnabled,
+            dndAccess = ActionRunner.hasAccess(this, TapAction.Needs.DND_ACCESS),
+            writeSettings = ActionRunner.hasAccess(this, TapAction.Needs.WRITE_SETTINGS),
         )
     }
 
@@ -238,6 +278,14 @@ class MainActivity : ComponentActivity() {
             PackageManager.PERMISSION_GRANTED
         ) return
         notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+    }
+
+    companion object {
+        /** Opens TapNap on a gesture's settings page. */
+        fun intentFor(context: android.content.Context, feature: Feature): Intent =
+            Intent(context, MainActivity::class.java)
+                .putExtra(EXTRA_FEATURE, feature.name)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
     }
 
     private fun addTile() {

@@ -99,7 +99,7 @@
     <string name="more_lock_sub">Locks your phone right now</string>
     <string name="more_lock_btn">Lock</string>
 
-    <string name="privacy_note">TapNap only checks which screen or app is showing and whether a touch was a tap or a swipe. It never reads, saves or sends anything on your screen, and has no internet access.</string>
+    <string name="privacy_note">TapNap only checks which screen or app is showing and whether a touch was a tap or a swipe, plus the motion sensors and volume keys for gestures you turn on. It never reads, saves or sends anything on your screen, and has no internet access.</string>
 
     <!-- Accessibility disclosure (shown before opening accessibility settings) -->
     <string name="disclosure_title">Before you turn on TapNap</string>
@@ -135,7 +135,7 @@
 
     <!-- System surfaces -->
     <string name="tile_label">Lock screen</string>
-    <string name="accessibility_description">Lets TapNap lock your screen when you double-tap your home screen, turn the display off when you double-tap the lock screen, and run any other tap action you choose. If you turn on the status-bar double-tap, TapNap also checks which app is open so it can skip excluded apps. TapNap only checks which screen or app is showing and whether a touch was a tap or a swipe. It never reads, saves or sends anything on your screen.</string>
+    <string name="accessibility_description">Lets TapNap lock your screen when you double-tap your home screen, turn the display off when you double-tap the lock screen, and run any other tap action you choose. If you turn on the status-bar double-tap, TapNap also checks which app is open so it can skip excluded apps. TapNap only checks which screen or app is showing and whether a touch was a tap or a swipe. Extra gestures you turn on also use the motion and proximity sensors, can watch the volume keys, and show handles, a floating button or a panel over apps. TapNap never reads, saves or sends anything on your screen.</string>
     <string name="toast_enable_service">TapNap: turn on the service in Accessibility settings first</string>
 
     <!-- Feedback and TalkBack -->

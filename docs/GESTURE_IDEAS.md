@@ -1,6 +1,8 @@
 # Gesture ideas from other brands
 
-A backlog of phone-maker gestures that TapNap could bring to every Android phone. Each one is checked against what an app can actually do on stock Android without root. Nothing here is built yet.
+A backlog of phone-maker gestures that TapNap could bring to every Android phone. Each one is checked against what an app can actually do on stock Android without root.
+
+**Status (on the `gestures` branch, not yet in the Play build):** built: all of "Can do", hold a volume key, the edge panel (shortcuts panel), the floating button, wave to control music, slide for brightness and put away to lock. Still to do on a real phone: tune the chop, twist, back-tap and shake thresholds with recorded sensor data, and measure battery for the screen-off options before deciding their defaults.
 
 **When:** after TapNap passes Google Play's Internal testing review, so new features don't complicate the first approval.
 
