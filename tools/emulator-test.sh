@@ -65,6 +65,11 @@ A shell locksettings set-disabled false >/dev/null    # emulators ship with no l
 A shell settings put secure lock_screen_lock_after_timeout 0   # lock as soon as the screen is off
 for k in double_action triple_action status_bar_in_apps; do pref $k; done   # back to defaults
 pref debug_dump --ez value true
+# Notifications on the lock screen (e.g. Android's "Set a screen lock" reminder)
+# can sit where the lock-screen checks tap. Snooze them for the run.
+for key in $(A shell cmd notification list | tr -d '' | grep -v '^-1|'); do
+  A shell cmd notification snooze --for 3600000 "'$key'" >/dev/null 2>&1
+done
 sleep 6
 
 read -r W H < <(A shell wm size | tail -1 | sed 's/.*: //; s/x/ /' | tr -d '\r')
