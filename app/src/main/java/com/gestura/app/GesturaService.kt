@@ -27,6 +27,7 @@ import android.util.Log
 import android.view.KeyEvent
 import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
+import androidx.compose.ui.graphics.vector.ImageVector
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
 import android.widget.Toast
@@ -90,6 +91,7 @@ class GesturaService : AccessibilityService(), SharedPreferences.OnSharedPrefere
     private var adjustCard: EdgeAdjustCard? = null
     private var panel: ShortcutsPanel? = null
     private var edges: EdgeHandles? = null
+    private var edgeBubble: EdgeBubble? = null
     /** What the edge handles look like right now (null while hidden), so the floating button can keep clear. */
     private var edgesShown: EdgeHandles.Config? = null
     private var bubble: FloatingButton? = null
@@ -167,6 +169,7 @@ class GesturaService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         runner = actions
         panel = ShortcutsPanel(this, actions::isActive, ::onPanelPick) { refresh() }
         edges = EdgeHandles(this, this)
+        edgeBubble = EdgeBubble(this)
         bubble = FloatingButton(this, this)
         motion = MotionHub(this, ::onMotion)
         volume = VolumeKeys(this, ::volumeKeysApply) { slot -> runGesture(GesturePrefs.action(this, slot)) }
@@ -424,6 +427,7 @@ class GesturaService : AccessibilityService(), SharedPreferences.OnSharedPrefere
             Layer.EDGES -> {
                 edgesSuppressedUntil = until
                 edges?.hide()
+                edgeBubble?.hide()
             }
         }
         val before = front()?.pkg
@@ -459,12 +463,35 @@ class GesturaService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         cancelEdgePending()
         val choice = GesturePrefs.action(this, GesturePrefs.edge(side, move))
         log { "edge $side $move -> ${choice.encode()}" }
+        edgeIcon(side, move)?.let { edgeBubble?.fire(it) }
         // A swipe in that has no action of its own is still Android's back gesture.
         if (choice.isNone && move in BACK_MOVES) {
             performGlobalAction(GLOBAL_ACTION_BACK)
             return
         }
         runGesture(choice, side)
+    }
+
+    override fun onEdgeDown(side: Side) {
+        edgeBubble?.prepare(side)
+    }
+
+    override fun onEdgeDrag(side: Side, y: Float, pull: Float, move: EdgeMove?) {
+        edgeBubble?.drag(y, pull, move?.let { edgeIcon(side, it) })
+    }
+
+    override fun onEdgeRelease(side: Side) {
+        edgeBubble?.release()
+    }
+
+    /** The icon of what [move] on [side] runs, or null if it runs nothing. */
+    private fun edgeIcon(side: Side, move: EdgeMove): ImageVector? {
+        val choice = GesturePrefs.action(this, GesturePrefs.edge(side, move))
+        return when {
+            !choice.isNone -> choice.action.icon
+            move in BACK_MOVES -> TapAction.BACK.icon
+            else -> null
+        }
     }
 
     override fun onEdgeTap(side: Side, x: Float, y: Float) {
@@ -766,7 +793,6 @@ class GesturaService : AccessibilityService(), SharedPreferences.OnSharedPrefere
             edgesShown = null
             return
         }
-        val holdUsed = Side.entries.any { !GesturePrefs.action(this, GesturePrefs.edge(it, EdgeMove.SWIPE_IN_HOLD)).isNone }
         fun span(side: Side, onKey: String) = if (GesturePrefs.on(this, onKey)) {
             EdgeHandles.Span(
                 GesturePrefs.int(this, GesturePrefs.edgePosition(side)),
@@ -775,12 +801,18 @@ class GesturaService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         } else {
             null
         }
+        val left = span(Side.LEFT, GesturePrefs.EDGE_LEFT)
+        val right = span(Side.RIGHT, GesturePrefs.EDGE_RIGHT)
+        // Only wait for a hold where one does something; elsewhere a slow swipe stays a swipe.
+        val holdSides = Side.entries.filter {
+            !GesturePrefs.action(this, GesturePrefs.edge(it, EdgeMove.SWIPE_IN_HOLD)).isNone
+        }.toSet()
         val config = EdgeHandles.Config(
-            left = span(Side.LEFT, GesturePrefs.EDGE_LEFT),
-            right = span(Side.RIGHT, GesturePrefs.EDGE_RIGHT),
+            left = left,
+            right = right,
             widthDp = GesturePrefs.int(this, GesturePrefs.EDGE_WIDTH_DP),
             style = GesturePrefs.edgeStyle(this),
-            holdEnabled = holdUsed,
+            holdSides = holdSides,
             editing = adjusting,
         )
         e.show(config)
@@ -1039,6 +1071,7 @@ class GesturaService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         adjustCard?.hide()
         panel?.remove()
         edges?.hide()
+        edgeBubble?.hide()
         bubble?.hide()
         motion?.release()
         volume?.cancel()

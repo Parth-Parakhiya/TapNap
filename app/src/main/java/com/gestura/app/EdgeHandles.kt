@@ -37,6 +37,17 @@ class EdgeHandles(
         fun onEdgeTap(side: Side, x: Float, y: Float)
         fun onEdgeThreshold()
 
+        /** Live feedback while a finger is on a handle. */
+        fun onEdgeDown(side: Side)
+
+        /**
+         * @param y finger height on screen
+         * @param pull how far in, where 1 is far enough to count as a swipe
+         * @param move the swipe it would be if let go now, or null for a slide along the edge
+         */
+        fun onEdgeDrag(side: Side, y: Float, pull: Float, move: EdgeMove?)
+        fun onEdgeRelease(side: Side)
+
         /** The user moved or resized a handle in adjust mode. */
         fun onEdgeAdjusted(side: Side, positionPermille: Int, lengthDp: Int)
     }
@@ -53,7 +64,7 @@ class EdgeHandles(
         val right: Span?,
         val widthDp: Int,
         val style: HandleStyle,
-        val holdEnabled: Boolean,
+        val holdSides: Set<Side>,
         val editing: Boolean = false,
     ) {
         fun span(side: Side) = if (side == Side.LEFT) left else right
@@ -201,14 +212,23 @@ class EdgeHandles(
                     consumed = false
                     pull = 0f
                     invalidate()
+                    listener.onEdgeDown(side)
                 }
                 MotionEvent.ACTION_MOVE -> if (!consumed) {
                     pull = (inward / minSwipe).coerceIn(0f, 1f)
+                    // Which swipe this is heading for: judge the direction as if it had gone far enough.
+                    val heading = if (inward > slop) {
+                        (EdgeGesture.classify(maxOf(inward, minSwipe), dy, slop, minSwipe) as? EdgeGesture.Result.Move)
+                            ?.move?.takeIf { it in INWARD }
+                    } else {
+                        null
+                    }
+                    listener.onEdgeDrag(side, event.rawY, inward / minSwipe, heading)
                     if (!crossed && inward >= minSwipe && abs(dy) <= inward * 2.5f) {
                         crossed = true
                         listener.onEdgeThreshold()
                     }
-                    if (crossed && config?.holdEnabled == true &&
+                    if (crossed && config?.holdSides?.contains(side) == true &&
                         (hypot(event.rawX - anchorX, event.rawY - anchorY) > slop || !handler.hasCallbacks(hold))
                     ) {
                         anchorX = event.rawX
@@ -300,6 +320,7 @@ class EdgeHandles(
             pressed = false
             pull = 0f
             invalidate()
+            listener.onEdgeRelease(side)
         }
 
         override fun onDraw(canvas: Canvas) {
@@ -373,5 +394,6 @@ class EdgeHandles(
         private const val EDIT_WIDTH_DP = 44
         private const val MIN_LENGTH_DP = 64
         private const val GRAB_DP = 28
+        private val INWARD = setOf(EdgeMove.SWIPE_IN, EdgeMove.SWIPE_IN_UP, EdgeMove.SWIPE_IN_DOWN)
     }
 }
