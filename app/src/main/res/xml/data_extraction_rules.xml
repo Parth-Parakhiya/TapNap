@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Back up only TapNap's settings, so they come back on a new phone. -->
+<!-- Back up only Gestura's settings, so they come back on a new phone. -->
 <data-extraction-rules>
     <cloud-backup>
-        <include domain="sharedpref" path="tapnap.xml" />
+        <include domain="sharedpref" path="gestura.xml" />
     </cloud-backup>
     <device-transfer>
-        <include domain="sharedpref" path="tapnap.xml" />
+        <include domain="sharedpref" path="gestura.xml" />
     </device-transfer>
 </data-extraction-rules>

@@ -5,12 +5,12 @@
     <string name="status_on_body">Appuyez deux fois sur un espace vide de l\'écran d\'accueil pour verrouiller.</string>
     <string name="status_paused_title">En pause</string>
     <string name="status_paused_body">L\'écran d\'accueil, l\'écran de verrouillage et la barre d\'état sont tous désactivés ci-dessous.</string>
-    <string name="status_off_title">TapNap est désactivé</string>
-    <string name="status_off_body">Pour que TapNap puisse verrouiller l\'écran, Android vous demande d\'activer son service d\'accessibilité.</string>
-    <string name="status_stopped_title">TapNap s\'est arrêté</string>
-    <string name="status_stopped_body">Android a arrêté le service de TapNap. Désactivez puis réactivez TapNap dans les paramètres d\'accessibilité.</string>
+    <string name="status_off_title">Gestura est désactivé</string>
+    <string name="status_off_body">Pour que Gestura puisse verrouiller l\'écran, Android vous demande d\'activer son service d\'accessibilité.</string>
+    <string name="status_stopped_title">Gestura s\'est arrêté</string>
+    <string name="status_stopped_body">Android a arrêté le service de Gestura. Désactivez puis réactivez Gestura dans les paramètres d\'accessibilité.</string>
     <string name="status_off_button">Ouvrir les paramètres d\'accessibilité</string>
-    <string name="status_off_steps">Accessibilité → TapNap → Utiliser TapNap</string>
+    <string name="status_off_steps">Accessibilité → Gestura → Utiliser Gestura</string>
 
     <!-- Conflict -->
     <string name="conflict_title">Une autre app de double appui est active</string>
@@ -19,7 +19,7 @@
 
     <!-- Quick check -->
     <string name="check_title">Vérification rapide</string>
-    <string name="check_body">Essayez chacune de ces actions une fois. TapNap les coche automatiquement. Il vous le redemande après chaque mise à jour d\'Android, car celles-ci peuvent modifier les écrans sur lesquels TapNap s\'appuie.</string>
+    <string name="check_body">Essayez chacune de ces actions une fois. Gestura les coche automatiquement. Il vous le redemande après chaque mise à jour d\'Android, car celles-ci peuvent modifier les écrans sur lesquels Gestura s\'appuie.</string>
     <string name="check_home">Appuyez deux fois sur l\'écran d\'accueil</string>
     <string name="check_lock_screen">Réveillez le téléphone et appuyez deux fois sur l\'écran de verrouillage</string>
     <string name="check_drawer">Ouvrez le panneau des applications et appuyez deux fois sur un espace vide. Le téléphone ne doit pas se verrouiller.</string>
@@ -90,7 +90,7 @@
 
     <!-- More -->
     <string name="section_more">Plus</string>
-    <string name="setting_remind">Me prévenir si TapNap s\'arrête</string>
+    <string name="setting_remind">Me prévenir si Gestura s\'arrête</string>
     <string name="setting_remind_sub">Envoie une notification si Android désactive le service</string>
     <string name="more_tile">Bloc Réglages rapides</string>
     <string name="more_tile_sub">Verrouillez depuis le volet des notifications</string>
@@ -102,11 +102,11 @@
     <string name="privacy_note">TapNap vérifie seulement quel écran ou quelle app est affiché et si un contact était un appui ou un balayage, ainsi que les capteurs de mouvement et les boutons de volume pour les gestes que vous activez. Il ne lit, n\'enregistre et n\'envoie jamais rien de votre écran, et n\'a pas accès à Internet.</string>
 
     <!-- Accessibility disclosure -->
-    <string name="disclosure_title">Avant d\'activer TapNap</string>
-    <string name="disclosure_intro">TapNap utilise l\'API du service d\'accessibilité d\'Android. C\'est le seul moyen, sur Android, pour qu\'une app détecte un double appui sur l\'écran d\'accueil et verrouille le téléphone.</string>
-    <string name="disclosure_uses">Avec cette autorisation, TapNap vérifie quel écran est au premier plan (écran d\'accueil, écran de verrouillage ou une autre app), détecte quand votre doigt touche l\'écran et s\'il s\'agissait d\'un appui ou d\'un balayage. Il exécute ensuite l\'action choisie, par exemple verrouiller l\'écran.</string>
-    <string name="disclosure_apps">Si vous activez le double appui sur la barre d\'état, TapNap vérifie aussi quelle app est ouverte, afin d\'ignorer les apps exclues, et transmet les appuis simples sur la barre d\'état à l\'app.</string>
-    <string name="disclosure_never">TapNap ne lit pas le texte affiché à l\'écran. Il ne collecte, ne stocke et ne partage aucune donnée personnelle, et n\'a pas accès à Internet.</string>
+    <string name="disclosure_title">Avant d\'activer Gestura</string>
+    <string name="disclosure_intro">Gestura utilise l\'API du service d\'accessibilité d\'Android. C\'est le seul moyen, sur Android, pour qu\'une app détecte un double appui sur l\'écran d\'accueil et verrouille le téléphone.</string>
+    <string name="disclosure_uses">Avec cette autorisation, Gestura vérifie quel écran est au premier plan (écran d\'accueil, écran de verrouillage ou une autre app), détecte quand votre doigt touche l\'écran et s\'il s\'agissait d\'un appui ou d\'un balayage. Il exécute ensuite l\'action choisie, par exemple verrouiller l\'écran.</string>
+    <string name="disclosure_apps">Si vous activez le double appui sur la barre d\'état, Gestura vérifie aussi quelle app est ouverte, afin d\'ignorer les apps exclues, et transmet les appuis simples sur la barre d\'état à l\'app.</string>
+    <string name="disclosure_never">Gestura ne lit pas le texte affiché à l\'écran. Il ne collecte, ne stocke et ne partage aucune donnée personnelle, et n\'a pas accès à Internet.</string>
     <string name="disclosure_agree">Accepter et continuer</string>
     <string name="disclosure_decline">Pas maintenant</string>
 
@@ -114,40 +114,40 @@
     <string name="onb_welcome_title">Double appui pour verrouiller</string>
     <string name="onb_welcome_body">Verrouillez votre téléphone en appuyant deux fois sur un espace vide de l\'écran d\'accueil. Appuyez deux fois sur l\'écran de verrouillage pour éteindre à nouveau l\'écran. Le déverrouillage par empreinte et par reconnaissance faciale continue de fonctionner.</string>
     <string name="onb_start">Commencer</string>
-    <string name="onb_turn_on_title">Activer TapNap</string>
+    <string name="onb_turn_on_title">Activer Gestura</string>
     <string name="onb_turn_on_1">Appuyez sur « Ouvrir les paramètres d\'accessibilité »</string>
-    <string name="onb_turn_on_2">Recherchez TapNap. Il se trouve peut-être dans « Applications téléchargées ».</string>
-    <string name="onb_turn_on_3">Activez « Utiliser TapNap » et confirmez</string>
-    <string name="onb_turn_on_waiting">En attente de l\'activation de TapNap…</string>
-    <string name="onb_turn_on_done">TapNap est activé</string>
+    <string name="onb_turn_on_2">Recherchez Gestura. Il se trouve peut-être dans « Applications téléchargées ».</string>
+    <string name="onb_turn_on_3">Activez « Utiliser Gestura » et confirmez</string>
+    <string name="onb_turn_on_waiting">En attente de l\'activation de Gestura…</string>
+    <string name="onb_turn_on_done">Gestura est activé</string>
     <string name="onb_later">Plus tard</string>
     <string name="onb_try_title">Essayez</string>
     <string name="onb_try_body">Allez sur l\'écran d\'accueil et appuyez deux fois sur un espace vide. Vous voulez d\'abord vous entraîner ? Appuyez deux fois sur la zone ci-dessous.</string>
-    <string name="onb_try_more">Les actions, la vitesse d\'appui, le double appui sur la barre d\'état et plus encore se trouvent dans les paramètres de TapNap.</string>
+    <string name="onb_try_more">Les actions, la vitesse d\'appui, le double appui sur la barre d\'état et plus encore se trouvent dans les paramètres de Gestura.</string>
     <string name="onb_done">Terminé</string>
 
     <!-- Notifications -->
     <string name="notif_channel">État du service</string>
-    <string name="notif_off_title">TapNap est désactivé</string>
-    <string name="notif_off_text">Le double appui ne fonctionnera pas tant que TapNap ne sera pas réactivé. Appuyez pour corriger.</string>
-    <string name="notif_stopped_title">TapNap ne fonctionne plus</string>
-    <string name="notif_stopped_text">Android a arrêté le service de TapNap. Appuyez ici, puis désactivez et réactivez TapNap dans les paramètres d\'accessibilité.</string>
+    <string name="notif_off_title">Gestura est désactivé</string>
+    <string name="notif_off_text">Le double appui ne fonctionnera pas tant que Gestura ne sera pas réactivé. Appuyez pour corriger.</string>
+    <string name="notif_stopped_title">Gestura ne fonctionne plus</string>
+    <string name="notif_stopped_text">Android a arrêté le service de Gestura. Appuyez ici, puis désactivez et réactivez Gestura dans les paramètres d\'accessibilité.</string>
 
     <!-- System surfaces -->
     <string name="tile_label">Verrouiller l\'écran</string>
     <string name="accessibility_description">Permet à TapNap de verrouiller l\'écran quand vous appuyez deux fois sur l\'écran d\'accueil, d\'éteindre l\'écran quand vous appuyez deux fois sur l\'écran de verrouillage, et d\'exécuter toute autre action choisie. Si vous activez le double appui sur la barre d\'état, TapNap vérifie aussi quelle app est ouverte pour ignorer les apps exclues. TapNap vérifie seulement quel écran ou quelle app est affiché et si un contact était un appui ou un balayage. Les gestes supplémentaires que vous activez utilisent aussi les capteurs de mouvement et de proximité, peuvent surveiller les boutons de volume et affichent des poignées, un bouton flottant ou un panneau au-dessus des apps. TapNap ne lit, n\'enregistre et n\'envoie jamais rien de votre écran.</string>
-    <string name="toast_enable_service">TapNap : activez d\'abord le service dans les paramètres d\'accessibilité</string>
+    <string name="toast_enable_service">Gestura : activez d\'abord le service dans les paramètres d\'accessibilité</string>
 
     <!-- Feedback and TalkBack -->
     <string name="more_feedback">Signaler un problème</string>
     <string name="more_feedback_sub">Envoyez un e-mail au développeur ou ouvrez un rapport de bug, avec le modèle du téléphone et la version d\'Android</string>
     <string name="more_feedback_btn">Signaler</string>
     <string name="talkback_title">TalkBack est activé</string>
-    <string name="talkback_body">Quand TalkBack est activé, Android gère lui-même chaque contact : les doubles appuis n\'atteignent donc pas TapNap. Utilisez plutôt le bloc Réglages rapides pour verrouiller.</string>
+    <string name="talkback_body">Quand TalkBack est activé, Android gère lui-même chaque contact : les doubles appuis n\'atteignent donc pas Gestura. Utilisez plutôt le bloc Réglages rapides pour verrouiller.</string>
     <string name="feedback_choose">Comment souhaitez-vous signaler le problème ? L\'e-mail est envoyé uniquement au développeur. Les rapports GitHub sont publics et nécessitent un compte GitHub.</string>
     <string name="feedback_email">E-mail</string>
     <string name="feedback_github">GitHub</string>
-    <string name="feedback_email_subject">Problème avec TapNap</string>
+    <string name="feedback_email_subject">Problème avec Gestura</string>
     <string name="feedback_email_body">Que s\'est-il passé, et à quoi vous attendiez-vous ?</string>
     <string name="feedback_no_email">Aucune app de messagerie trouvée. Écrivez à %1$s</string>
 </resources>

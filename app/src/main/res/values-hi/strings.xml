@@ -5,12 +5,12 @@
     <string name="status_on_body">लॉक करने के लिए होम स्क्रीन पर किसी भी खाली जगह पर दो बार टैप करें.</string>
     <string name="status_paused_title">रोका गया</string>
     <string name="status_paused_body">नीचे होम स्क्रीन, लॉक स्क्रीन और स्टेटस बार, तीनों बंद हैं.</string>
-    <string name="status_off_title">TapNap बंद है</string>
-    <string name="status_off_body">स्क्रीन लॉक करने के लिए, Android को TapNap की सुलभता सेवा चालू करने की ज़रूरत है.</string>
-    <string name="status_stopped_title">TapNap रुक गया</string>
-    <string name="status_stopped_body">Android ने TapNap की सेवा रोक दी है. सुलभता सेटिंग में TapNap को बंद करके फिर से चालू करें.</string>
+    <string name="status_off_title">Gestura बंद है</string>
+    <string name="status_off_body">स्क्रीन लॉक करने के लिए, Android को Gestura की सुलभता सेवा चालू करने की ज़रूरत है.</string>
+    <string name="status_stopped_title">Gestura रुक गया</string>
+    <string name="status_stopped_body">Android ने Gestura की सेवा रोक दी है. सुलभता सेटिंग में Gestura को बंद करके फिर से चालू करें.</string>
     <string name="status_off_button">सुलभता सेटिंग खोलें</string>
-    <string name="status_off_steps">सुलभता → TapNap → TapNap का इस्तेमाल करें</string>
+    <string name="status_off_steps">सुलभता → Gestura → Gestura का इस्तेमाल करें</string>
 
     <!-- Conflict -->
     <string name="conflict_title">दो बार टैप करने वाला कोई दूसरा ऐप भी चालू है</string>
@@ -19,7 +19,7 @@
 
     <!-- Quick check -->
     <string name="check_title">झटपट जांच</string>
-    <string name="check_body">इनमें से हर एक को एक बार आज़माएं. TapNap अपने-आप इन पर सही का निशान लगा देगा. Android अपडेट के बाद यह फिर से पूछेगा, क्योंकि अपडेट से वे स्क्रीन बदल सकती हैं जिन पर TapNap निर्भर है.</string>
+    <string name="check_body">इनमें से हर एक को एक बार आज़माएं. Gestura अपने-आप इन पर सही का निशान लगा देगा. Android अपडेट के बाद यह फिर से पूछेगा, क्योंकि अपडेट से वे स्क्रीन बदल सकती हैं जिन पर Gestura निर्भर है.</string>
     <string name="check_home">होम स्क्रीन पर दो बार टैप करें</string>
     <string name="check_lock_screen">फ़ोन की स्क्रीन चालू करें और लॉक स्क्रीन पर दो बार टैप करें</string>
     <string name="check_drawer">ऐप ड्रॉअर खोलें और किसी खाली जगह पर दो बार टैप करें. फ़ोन लॉक नहीं होना चाहिए.</string>
@@ -88,7 +88,7 @@
 
     <!-- More -->
     <string name="section_more">ज़्यादा</string>
-    <string name="setting_remind">TapNap रुकने पर मुझे बताएं</string>
+    <string name="setting_remind">Gestura रुकने पर मुझे बताएं</string>
     <string name="setting_remind_sub">Android के सेवा बंद करने पर सूचना भेजता है</string>
     <string name="more_tile">फटाफट सेटिंग टाइल</string>
     <string name="more_tile_sub">सूचना पैनल से लॉक करें</string>
@@ -100,11 +100,11 @@
     <string name="privacy_note">TapNap सिर्फ़ यह देखता है कि कौन-सी स्क्रीन या ऐप दिख रहा है और छूना टैप था या स्वाइप, साथ ही आपके चालू किए गए जेस्चर के लिए मोशन सेंसर और वॉल्यूम बटन। यह आपकी स्क्रीन से कभी कुछ नहीं पढ़ता, सेव करता या भेजता, और इसे इंटरनेट की अनुमति नहीं है।</string>
 
     <!-- Accessibility disclosure -->
-    <string name="disclosure_title">TapNap चालू करने से पहले</string>
-    <string name="disclosure_intro">TapNap, Android के सुलभता सेवा एपीआई का इस्तेमाल करता है. Android में सिर्फ़ इसी तरीके से कोई ऐप्लिकेशन, होम स्क्रीन पर दो बार टैप करने की पहचान करके फ़ोन लॉक कर सकता है.</string>
-    <string name="disclosure_uses">इस अनुमति से TapNap देखता है कि सामने कौनसी स्क्रीन है (होम स्क्रीन, लॉक स्क्रीन या कोई दूसरा ऐप्लिकेशन). यह पहचानता है कि आपकी उंगली ने स्क्रीन को कब छुआ और वह टैप था या स्वाइप. इसके बाद, यह आपकी चुनी हुई कार्रवाई करता है, जैसे कि स्क्रीन लॉक करना.</string>
-    <string name="disclosure_apps">स्टेटस बार पर दो बार टैप करने की सुविधा चालू करने पर, TapNap यह भी देखता है कि कौनसा ऐप्लिकेशन खुला है, ताकि बाहर रखे गए ऐप्लिकेशन छोड़े जा सकें. यह स्टेटस बार पर किए गए एक टैप को ऐप्लिकेशन तक पहुंचा देता है.</string>
-    <string name="disclosure_never">TapNap आपकी स्क्रीन पर मौजूद टेक्स्ट नहीं पढ़ता. यह कोई भी निजी डेटा इकट्ठा, सेव या शेयर नहीं करता. इसके पास इंटरनेट का ऐक्सेस भी नहीं है.</string>
+    <string name="disclosure_title">Gestura चालू करने से पहले</string>
+    <string name="disclosure_intro">Gestura, Android के सुलभता सेवा एपीआई का इस्तेमाल करता है. Android में सिर्फ़ इसी तरीके से कोई ऐप्लिकेशन, होम स्क्रीन पर दो बार टैप करने की पहचान करके फ़ोन लॉक कर सकता है.</string>
+    <string name="disclosure_uses">इस अनुमति से Gestura देखता है कि सामने कौनसी स्क्रीन है (होम स्क्रीन, लॉक स्क्रीन या कोई दूसरा ऐप्लिकेशन). यह पहचानता है कि आपकी उंगली ने स्क्रीन को कब छुआ और वह टैप था या स्वाइप. इसके बाद, यह आपकी चुनी हुई कार्रवाई करता है, जैसे कि स्क्रीन लॉक करना.</string>
+    <string name="disclosure_apps">स्टेटस बार पर दो बार टैप करने की सुविधा चालू करने पर, Gestura यह भी देखता है कि कौनसा ऐप्लिकेशन खुला है, ताकि बाहर रखे गए ऐप्लिकेशन छोड़े जा सकें. यह स्टेटस बार पर किए गए एक टैप को ऐप्लिकेशन तक पहुंचा देता है.</string>
+    <string name="disclosure_never">Gestura आपकी स्क्रीन पर मौजूद टेक्स्ट नहीं पढ़ता. यह कोई भी निजी डेटा इकट्ठा, सेव या शेयर नहीं करता. इसके पास इंटरनेट का ऐक्सेस भी नहीं है.</string>
     <string name="disclosure_agree">सहमति दें और जारी रखें</string>
     <string name="disclosure_decline">अभी नहीं</string>
 
@@ -112,40 +112,40 @@
     <string name="onb_welcome_title">लॉक करने के लिए दो बार टैप करें</string>
     <string name="onb_welcome_body">होम स्क्रीन पर किसी भी खाली जगह पर दो बार टैप करके अपना फ़ोन लॉक करें. डिसप्ले फिर से बंद करने के लिए, लॉक स्क्रीन पर दो बार टैप करें. फ़िंगरप्रिंट और चेहरे से अनलॉक करने की सुविधा पहले की तरह काम करती रहेगी.</string>
     <string name="onb_start">शुरू करें</string>
-    <string name="onb_turn_on_title">TapNap चालू करें</string>
+    <string name="onb_turn_on_title">Gestura चालू करें</string>
     <string name="onb_turn_on_1">“सुलभता सेटिंग खोलें” पर टैप करें</string>
-    <string name="onb_turn_on_2">TapNap ढूंढें. यह “डाउनलोड किए गए ऐप्लिकेशन” में हो सकता है.</string>
-    <string name="onb_turn_on_3">“TapNap का इस्तेमाल करें” को चालू करें और पुष्टि करें</string>
-    <string name="onb_turn_on_waiting">TapNap के चालू होने का इंतज़ार किया जा रहा है…</string>
-    <string name="onb_turn_on_done">TapNap चालू है</string>
+    <string name="onb_turn_on_2">Gestura ढूंढें. यह “डाउनलोड किए गए ऐप्लिकेशन” में हो सकता है.</string>
+    <string name="onb_turn_on_3">“Gestura का इस्तेमाल करें” को चालू करें और पुष्टि करें</string>
+    <string name="onb_turn_on_waiting">Gestura के चालू होने का इंतज़ार किया जा रहा है…</string>
+    <string name="onb_turn_on_done">Gestura चालू है</string>
     <string name="onb_later">बाद में</string>
     <string name="onb_try_title">आज़माकर देखें</string>
     <string name="onb_try_body">होम स्क्रीन पर जाएं और किसी खाली जगह पर दो बार टैप करें. क्या आप पहले प्रैक्टिस करना चाहते हैं? नीचे दिए गए पैड पर दो बार टैप करें.</string>
-    <string name="onb_try_more">कार्रवाइयां, टैप करने की रफ़्तार, स्टेटस बार पर दो बार टैप करने की सुविधा वगैरह, TapNap की सेटिंग में मौजूद हैं.</string>
+    <string name="onb_try_more">कार्रवाइयां, टैप करने की रफ़्तार, स्टेटस बार पर दो बार टैप करने की सुविधा वगैरह, Gestura की सेटिंग में मौजूद हैं.</string>
     <string name="onb_done">हो गया</string>
 
     <!-- Notifications -->
     <string name="notif_channel">सेवा की स्थिति</string>
-    <string name="notif_off_title">TapNap बंद है</string>
-    <string name="notif_off_text">TapNap को फिर से चालू करने तक, दो बार टैप करने की सुविधा काम नहीं करेगी. ठीक करने के लिए टैप करें.</string>
-    <string name="notif_stopped_title">TapNap ने काम करना बंद कर दिया</string>
-    <string name="notif_stopped_text">Android ने TapNap की सेवा रोक दी है. टैप करें, फिर सुलभता सेटिंग में TapNap को बंद करके फिर से चालू करें.</string>
+    <string name="notif_off_title">Gestura बंद है</string>
+    <string name="notif_off_text">Gestura को फिर से चालू करने तक, दो बार टैप करने की सुविधा काम नहीं करेगी. ठीक करने के लिए टैप करें.</string>
+    <string name="notif_stopped_title">Gestura ने काम करना बंद कर दिया</string>
+    <string name="notif_stopped_text">Android ने Gestura की सेवा रोक दी है. टैप करें, फिर सुलभता सेटिंग में Gestura को बंद करके फिर से चालू करें.</string>
 
     <!-- System surfaces -->
     <string name="tile_label">स्क्रीन लॉक करें</string>
     <string name="accessibility_description">TapNap को होम स्क्रीन पर डबल-टैप करने पर स्क्रीन लॉक करने, लॉक स्क्रीन पर डबल-टैप करने पर स्क्रीन बंद करने, और आपकी चुनी हुई कोई भी दूसरी कार्रवाई चलाने देता है। अगर आप स्टेटस बार पर डबल-टैप चालू करते हैं, तो TapNap यह भी देखता है कि कौन-सा ऐप खुला है, ताकि बाहर रखे गए ऐप छोड़ सके। TapNap सिर्फ़ यह देखता है कि कौन-सी स्क्रीन या ऐप दिख रहा है और छूना टैप था या स्वाइप। आपके चालू किए गए अतिरिक्त जेस्चर मोशन और प्रॉक्सिमिटी सेंसर भी इस्तेमाल करते हैं, वॉल्यूम बटन पर नज़र रख सकते हैं, और ऐप के ऊपर हैंडल, फ़्लोटिंग बटन या पैनल दिखाते हैं। TapNap आपकी स्क्रीन से कभी कुछ नहीं पढ़ता, सेव करता या भेजता।</string>
-    <string name="toast_enable_service">TapNap: पहले सुलभता सेटिंग में सेवा चालू करें</string>
+    <string name="toast_enable_service">Gestura: पहले सुलभता सेटिंग में सेवा चालू करें</string>
 
     <!-- Feedback and TalkBack -->
     <string name="more_feedback">समस्या की शिकायत करें</string>
     <string name="more_feedback_sub">डेवलपर को ईमेल करें या गड़बड़ी की रिपोर्ट खोलें. इसमें आपके फ़ोन का मॉडल और Android वर्शन पहले से भरा होता है</string>
     <string name="more_feedback_btn">शिकायत करें</string>
     <string name="talkback_title">TalkBack चालू है</string>
-    <string name="talkback_body">TalkBack चालू होने पर, Android हर टच को खुद संभालता है. इसलिए, दो बार टैप करने की जानकारी TapNap तक नहीं पहुंचती. लॉक करने के लिए, फटाफट सेटिंग टाइल का इस्तेमाल करें.</string>
+    <string name="talkback_body">TalkBack चालू होने पर, Android हर टच को खुद संभालता है. इसलिए, दो बार टैप करने की जानकारी Gestura तक नहीं पहुंचती. लॉक करने के लिए, फटाफट सेटिंग टाइल का इस्तेमाल करें.</string>
     <string name="feedback_choose">आप समस्या की शिकायत कैसे करना चाहते हैं? ईमेल सिर्फ़ डेवलपर को जाता है. GitHub पर रिपोर्ट सार्वजनिक होती हैं और इसके लिए GitHub खाते की ज़रूरत होती है.</string>
     <string name="feedback_email">ईमेल</string>
     <string name="feedback_github">GitHub</string>
-    <string name="feedback_email_subject">TapNap में समस्या</string>
+    <string name="feedback_email_subject">Gestura में समस्या</string>
     <string name="feedback_email_body">क्या हुआ और आपको क्या उम्मीद थी?</string>
     <string name="feedback_no_email">कोई ईमेल ऐप्लिकेशन नहीं मिला. %1$s पर लिखें</string>
 </resources>

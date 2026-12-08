@@ -1,4 +1,4 @@
-# Publishing TapNap on Google Play
+# Publishing Gestura on Google Play
 
 ## 1. Back up the upload key (do this first)
 
@@ -18,7 +18,8 @@ Before each new release, raise `versionCode` (and usually `versionName`) in `app
 
 ## 3. Create the app in Play Console
 
-- **App name:** TapNap
+- **App name (store title):** Double Tap Screen Off & Lock (28 of 30 characters). This is what people search for; the installed app is still called **Gestura** (that comes from `app_name` in the APK). Keep the title free of extra keywords: Play rejects keyword-stuffed titles.
+- **Package:** `com.gestura.app`. It can't change after the first upload.
 - **Default language:** English
 - **App or game:** App. **Free or paid:** Free
 - **Category:** Tools
@@ -28,11 +29,12 @@ Before each new release, raise `versionCode` (and usually `versionName`) in `app
 ### Store listing
 
 **Short description (max 80 characters):**
-> Double-tap your home screen to lock. Fingerprint unlock keeps working.
+> Double-tap to lock or wake. Plus chop, twist, edge swipes and more gestures.
 
 **Full description:**
-> Pixel phones can't lock with a double-tap. TapNap adds it.
+> Pixel phones can't lock with a double-tap. Gestura adds it, plus a set of optional gestures.
 >
+> **Double tap**
 > • Double-tap any empty spot on your home screen to lock. No widget needed.
 > • Double-tap the lock screen to turn the display back off.
 > • Fingerprint and face unlock keep working, just like pressing the power button.
@@ -44,12 +46,19 @@ Before each new release, raise `versionCode` (and usually `versionName`) in `app
 > • Quick Settings tile, haptic feedback, adjustable tap speed and a practice pad.
 > • Tells you if Android ever switches it off.
 >
-> Private by design: no internet access, no ads, no data collection. TapNap uses Android's Accessibility Service only to detect taps on the home and lock screens and to lock your phone. It never reads what's on your screen.
+> **More gestures (each off until you turn it on)**
+> • Chop twice for the flashlight, twist for the camera, tap the back of the phone, shake, or flip it face down for Do Not Disturb.
+> • Put the phone away to lock it, with pocket protection so nothing fires by accident.
+> • Edge handles: swipe in, up, down or hold. Place them anywhere on either edge and set their length.
+> • A floating button, a shortcuts panel, a hand wave over the screen, and a swipe on the status bar for brightness.
+> • Hold a volume key for an action of your choice.
+>
+> Private by design: no internet access, no ads, no data collection. Gestura uses Android's Accessibility Service only to detect your taps and gestures, show the handles and button you turn on, and run the actions you pick. It never reads what's on your screen.
 
 **Graphics (ready in `store/`):**
 - `store/icon-512.png`: 512×512 app icon
 - `store/feature-graphic-1024x500.png`: feature graphic
-- `store/screenshots/`: 5 phone screenshots (welcome, privacy, try it, ready, actions)
+- `store/screenshots/`: 5 phone screenshots (welcome, privacy, try it, ready, actions). **Retake these before uploading:** they still show the old TapNap name and the old home screen.
 
 **Translations:** the app ships in English, Spanish, German, French, Portuguese (Brazil), Hindi and Japanese. Add translated store listings in Play Console for the same languages.
 
@@ -57,12 +66,12 @@ Before each new release, raise `versionCode` (and usually `versionName`) in `app
 
 ### Accessibility API declaration
 
-Google restricts the Accessibility API for apps that aren't accessibility tools, so expect extra review. TapNap is declared with `isAccessibilityTool="false"` and shows a prominent disclosure before sending users to accessibility settings. That screen is `DisclosureDialog` in `TapNapScreen.kt`.
+Google restricts the Accessibility API for apps that aren't accessibility tools, so expect extra review. Gestura is declared with `isAccessibilityTool="false"` and shows a prominent disclosure before sending users to accessibility settings. That screen is `DisclosureDialog` in `HomeScreen.kt`.
 
 Suggested answers:
 
 - **Core functionality that requires the API:**
-  > TapNap's only purpose is to let users lock their phone, or run another action they choose, by double-tapping the home screen or lock screen. Android provides no other API for detecting taps on the launcher or locking the screen without Device Admin (which disables biometric unlock). The service uses a 1×1 pixel accessibility overlay with FLAG_WATCH_OUTSIDE_TOUCH to receive touch-down events, window state events to know whether the home or lock screen is in front, and performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN) to lock.
+  > Gestura's only purpose is to let users lock their phone, or run another action they choose, by double-tapping the home screen or lock screen. Android provides no other API for detecting taps on the launcher or locking the screen without Device Admin (which disables biometric unlock). The service uses a 1×1 pixel accessibility overlay with FLAG_WATCH_OUTSIDE_TOUCH to receive touch-down events, window state events to know whether the home or lock screen is in front, and performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN) to lock.
 - **Data accessed:**
   > Window type and package name of the foreground window (package name is used only to recognise the launcher, and, if the user turns on the optional status-bar double-tap, to skip games and user-excluded apps), view IDs of specific system views (to avoid acting in the app drawer, recents, notification shade or PIN entry), and click/scroll event types. No on-screen text is read. Nothing is stored or transmitted; the app has no INTERNET permission.
 - **Gestures:** the service declares `canPerformGestures` only to re-dispatch a single tap on the optional status-bar strip to the app underneath, so the strip never blocks status-bar controls.
@@ -88,7 +97,7 @@ They add to the declaration above. Suggested extra text:
 ### Other forms
 
 - **Ads:** No ads.
-- **Content rating:** complete the questionnaire. TapNap is a utility with no user-generated content, so it should be rated "Everyone".
+- **Content rating:** complete the questionnaire. Gestura is a utility with no user-generated content, so it should be rated "Everyone".
 - **Target audience:** 18+ (simplest; not designed for children).
 - **Government / financial / health features:** None.
 
@@ -102,6 +111,6 @@ Accessibility apps that aren't accessibility tools get close review, and each ex
 ## 6. Release
 
 1. **Internal testing:** upload the `.aab` to an Internal testing track first and install it from Play on your own phone.
-   - **Uninstall the debug TapNap first.** It has the same app ID (`com.tapnap.app`) but a different signing key, so Play can't install over it ("App not installed").
-   - After installing from Play, turn TapNap's accessibility service back on. Settings return through Android backup if it's enabled.
+   - **Uninstall the debug Gestura first.** It has the same app ID (`com.gestura.app`) but a different signing key, so Play can't install over it ("App not installed").
+   - After installing from Play, turn Gestura's accessibility service back on. Settings return through Android backup if it's enabled.
 2. **Production:** promote it once you've confirmed it works. New developer accounts may need a closed test with testers for a set period before production. Check Play Console's current requirements.

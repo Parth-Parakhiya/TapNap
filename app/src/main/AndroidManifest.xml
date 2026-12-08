@@ -4,7 +4,7 @@
 
     <!-- A short haptic tick when an action runs. -->
     <uses-permission android:name="android.permission.VIBRATE" />
-    <!-- "TapNap stopped" reminder: notification + periodic job that survives reboots. -->
+    <!-- "Gestura stopped" reminder: notification + periodic job that survives reboots. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- Optional gestures: flip to silence / Do Not Disturb action; brightness slide and
@@ -49,7 +49,7 @@
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
-        android:theme="@style/Theme.TapNap">
+        android:theme="@style/Theme.Gestura">
 
         <activity
             android:name=".MainActivity"
@@ -68,12 +68,12 @@
             android:exported="false"
             android:noHistory="true"
             android:taskAffinity=""
-            android:theme="@style/Theme.TapNap.Invisible"
+            android:theme="@style/Theme.Gestura.Invisible"
             tools:ignore="CustomSplashScreen" />
 
         <!-- Detects home/lock-screen taps and runs actions (fingerprint unlock still works). -->
         <service
-            android:name=".TapNapService"
+            android:name=".GesturaService"
             android:exported="true"
             android:label="@string/app_name"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
@@ -87,7 +87,7 @@
 
         <!-- Optional Quick Settings tile. -->
         <service
-            android:name=".TapNapTile"
+            android:name=".GesturaTile"
             android:exported="true"
             android:icon="@drawable/ic_tile_lock"
             android:label="@string/tile_label"

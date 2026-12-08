@@ -5,12 +5,12 @@
     <string name="status_on_body">Tippe zweimal auf eine freie Stelle auf dem Startbildschirm, um das Smartphone zu sperren.</string>
     <string name="status_paused_title">Pausiert</string>
     <string name="status_paused_body">Startbildschirm, Sperrbildschirm und Statusleiste sind unten alle deaktiviert.</string>
-    <string name="status_off_title">TapNap ist aus</string>
-    <string name="status_off_body">Damit TapNap den Bildschirm sperren kann, musst du den Bedienungshilfen-Dienst von TapNap aktivieren.</string>
-    <string name="status_stopped_title">TapNap wurde beendet</string>
-    <string name="status_stopped_body">Android hat den Dienst von TapNap beendet. Deaktiviere TapNap in den Einstellungen für Bedienungshilfen und aktiviere es wieder.</string>
+    <string name="status_off_title">Gestura ist aus</string>
+    <string name="status_off_body">Damit Gestura den Bildschirm sperren kann, musst du den Bedienungshilfen-Dienst von Gestura aktivieren.</string>
+    <string name="status_stopped_title">Gestura wurde beendet</string>
+    <string name="status_stopped_body">Android hat den Dienst von Gestura beendet. Deaktiviere Gestura in den Einstellungen für Bedienungshilfen und aktiviere es wieder.</string>
     <string name="status_off_button">Bedienungshilfen öffnen</string>
-    <string name="status_off_steps">Bedienungshilfen → TapNap → TapNap verwenden</string>
+    <string name="status_off_steps">Bedienungshilfen → Gestura → Gestura verwenden</string>
 
     <!-- Conflict -->
     <string name="conflict_title">Eine andere Doppeltipp-App ist aktiv</string>
@@ -19,7 +19,7 @@
 
     <!-- Quick check -->
     <string name="check_title">Kurzer Check</string>
-    <string name="check_body">Probiere jeden Punkt einmal aus. TapNap hakt ihn selbst ab. Nach Android-Updates fragt TapNap erneut, weil Updates die Bildschirme ändern können, auf die TapNap angewiesen ist.</string>
+    <string name="check_body">Probiere jeden Punkt einmal aus. Gestura hakt ihn selbst ab. Nach Android-Updates fragt Gestura erneut, weil Updates die Bildschirme ändern können, auf die Gestura angewiesen ist.</string>
     <string name="check_home">Tippe zweimal auf den Startbildschirm</string>
     <string name="check_lock_screen">Aktiviere das Display und tippe zweimal auf den Sperrbildschirm</string>
     <string name="check_drawer">Öffne die App-Übersicht und tippe zweimal auf eine freie Stelle. Das Smartphone sollte nicht gesperrt werden.</string>
@@ -88,7 +88,7 @@
 
     <!-- More -->
     <string name="section_more">Mehr</string>
-    <string name="setting_remind">Benachrichtigen, wenn TapNap beendet wird</string>
+    <string name="setting_remind">Benachrichtigen, wenn Gestura beendet wird</string>
     <string name="setting_remind_sub">Sendet eine Benachrichtigung, wenn Android den Dienst deaktiviert</string>
     <string name="more_tile">Kachel für Schnelleinstellungen</string>
     <string name="more_tile_sub">Über die Benachrichtigungsleiste sperren</string>
@@ -100,11 +100,11 @@
     <string name="privacy_note">TapNap prüft nur, welcher Bildschirm oder welche App angezeigt wird und ob eine Berührung ein Tippen oder Wischen war, sowie die Bewegungssensoren und Lautstärketasten für Gesten, die du einschaltest. Es liest, speichert oder sendet nie etwas von deinem Bildschirm und hat keinen Internetzugriff.</string>
 
     <!-- Accessibility disclosure -->
-    <string name="disclosure_title">Bevor du TapNap aktivierst</string>
-    <string name="disclosure_intro">TapNap nutzt die Bedienungshilfen-API von Android. Nur so kann eine App Doppeltipps auf dem Startbildschirm erkennen und das Smartphone sperren.</string>
-    <string name="disclosure_uses">Mit dieser Berechtigung prüft TapNap, welcher Bildschirm im Vordergrund ist (Startbildschirm, Sperrbildschirm oder eine andere App), erkennt, wenn dein Finger das Display berührt, und ob es ein Tippen oder Wischen war. Danach führt es die von dir gewählte Aktion aus, zum Beispiel das Sperren des Bildschirms.</string>
-    <string name="disclosure_apps">Wenn du Doppeltippen auf die Statusleiste aktivierst, prüft TapNap außerdem, welche App geöffnet ist, um ausgenommene Apps zu überspringen, und leitet einzelne Tipps auf die Statusleiste an die App weiter.</string>
-    <string name="disclosure_never">TapNap liest keinen Text auf deinem Bildschirm. Es erhebt, speichert und teilt keine personenbezogenen Daten und hat keinen Internetzugriff.</string>
+    <string name="disclosure_title">Bevor du Gestura aktivierst</string>
+    <string name="disclosure_intro">Gestura nutzt die Bedienungshilfen-API von Android. Nur so kann eine App Doppeltipps auf dem Startbildschirm erkennen und das Smartphone sperren.</string>
+    <string name="disclosure_uses">Mit dieser Berechtigung prüft Gestura, welcher Bildschirm im Vordergrund ist (Startbildschirm, Sperrbildschirm oder eine andere App), erkennt, wenn dein Finger das Display berührt, und ob es ein Tippen oder Wischen war. Danach führt es die von dir gewählte Aktion aus, zum Beispiel das Sperren des Bildschirms.</string>
+    <string name="disclosure_apps">Wenn du Doppeltippen auf die Statusleiste aktivierst, prüft Gestura außerdem, welche App geöffnet ist, um ausgenommene Apps zu überspringen, und leitet einzelne Tipps auf die Statusleiste an die App weiter.</string>
+    <string name="disclosure_never">Gestura liest keinen Text auf deinem Bildschirm. Es erhebt, speichert und teilt keine personenbezogenen Daten und hat keinen Internetzugriff.</string>
     <string name="disclosure_agree">Zustimmen und weiter</string>
     <string name="disclosure_decline">Nicht jetzt</string>
 
@@ -112,40 +112,40 @@
     <string name="onb_welcome_title">Doppeltippen zum Sperren</string>
     <string name="onb_welcome_body">Sperre dein Smartphone, indem du zweimal auf eine freie Stelle auf dem Startbildschirm tippst. Tippe zweimal auf den Sperrbildschirm, um das Display wieder auszuschalten. Entsperren per Fingerabdruck und Gesichtserkennung funktioniert weiterhin.</string>
     <string name="onb_start">Los geht\'s</string>
-    <string name="onb_turn_on_title">TapNap aktivieren</string>
+    <string name="onb_turn_on_title">Gestura aktivieren</string>
     <string name="onb_turn_on_1">Tippe auf „Bedienungshilfen öffnen“</string>
-    <string name="onb_turn_on_2">Suche TapNap. Es steht eventuell unter „Heruntergeladene Apps“.</string>
-    <string name="onb_turn_on_3">Aktiviere „TapNap verwenden“ und bestätige</string>
-    <string name="onb_turn_on_waiting">Warten, bis TapNap aktiviert ist…</string>
-    <string name="onb_turn_on_done">TapNap ist aktiv</string>
+    <string name="onb_turn_on_2">Suche Gestura. Es steht eventuell unter „Heruntergeladene Apps“.</string>
+    <string name="onb_turn_on_3">Aktiviere „Gestura verwenden“ und bestätige</string>
+    <string name="onb_turn_on_waiting">Warten, bis Gestura aktiviert ist…</string>
+    <string name="onb_turn_on_done">Gestura ist aktiv</string>
     <string name="onb_later">Später</string>
     <string name="onb_try_title">Ausprobieren</string>
     <string name="onb_try_body">Gehe zum Startbildschirm und tippe zweimal auf eine freie Stelle. Möchtest du erst üben? Tippe zweimal auf das Feld unten.</string>
-    <string name="onb_try_more">Aktionen, Tippgeschwindigkeit, Doppeltippen auf die Statusleiste und mehr findest du in den Einstellungen von TapNap.</string>
+    <string name="onb_try_more">Aktionen, Tippgeschwindigkeit, Doppeltippen auf die Statusleiste und mehr findest du in den Einstellungen von Gestura.</string>
     <string name="onb_done">Fertig</string>
 
     <!-- Notifications -->
     <string name="notif_channel">Dienststatus</string>
-    <string name="notif_off_title">TapNap ist deaktiviert</string>
-    <string name="notif_off_text">Doppeltippen funktioniert erst wieder, wenn du TapNap aktivierst. Zum Beheben tippen.</string>
-    <string name="notif_stopped_title">TapNap funktioniert nicht mehr</string>
-    <string name="notif_stopped_text">Android hat den Dienst von TapNap beendet. Tippe hier und deaktiviere TapNap in den Bedienungshilfen und aktiviere es wieder.</string>
+    <string name="notif_off_title">Gestura ist deaktiviert</string>
+    <string name="notif_off_text">Doppeltippen funktioniert erst wieder, wenn du Gestura aktivierst. Zum Beheben tippen.</string>
+    <string name="notif_stopped_title">Gestura funktioniert nicht mehr</string>
+    <string name="notif_stopped_text">Android hat den Dienst von Gestura beendet. Tippe hier und deaktiviere Gestura in den Bedienungshilfen und aktiviere es wieder.</string>
 
     <!-- System surfaces -->
     <string name="tile_label">Bildschirm sperren</string>
     <string name="accessibility_description">Damit kann TapNap den Bildschirm sperren, wenn du zweimal auf den Startbildschirm tippst, das Display ausschalten, wenn du zweimal auf den Sperrbildschirm tippst, und jede andere gewählte Aktion ausführen. Wenn du das Doppeltippen auf die Statusleiste einschaltest, prüft TapNap auch, welche App offen ist, um ausgeschlossene Apps zu überspringen. TapNap prüft nur, welcher Bildschirm oder welche App angezeigt wird und ob eine Berührung ein Tippen oder Wischen war. Weitere Gesten, die du einschaltest, nutzen auch die Bewegungs- und Näherungssensoren, können die Lautstärketasten beobachten und zeigen Griffe, eine schwebende Taste oder eine Leiste über Apps. TapNap liest, speichert oder sendet nie etwas von deinem Bildschirm.</string>
-    <string name="toast_enable_service">TapNap: Aktiviere zuerst den Dienst in den Bedienungshilfen</string>
+    <string name="toast_enable_service">Gestura: Aktiviere zuerst den Dienst in den Bedienungshilfen</string>
 
     <!-- Feedback and TalkBack -->
     <string name="more_feedback">Problem melden</string>
     <string name="more_feedback_sub">Schreibe dem Entwickler eine E-Mail oder erstelle einen Fehlerbericht, mit Smartphone-Modell und Android-Version</string>
     <string name="more_feedback_btn">Melden</string>
     <string name="talkback_title">TalkBack ist aktiviert</string>
-    <string name="talkback_body">Wenn TalkBack aktiviert ist, verarbeitet Android jede Berührung selbst, sodass Doppeltipps TapNap nicht erreichen. Sperre stattdessen über die Kachel in den Schnelleinstellungen.</string>
+    <string name="talkback_body">Wenn TalkBack aktiviert ist, verarbeitet Android jede Berührung selbst, sodass Doppeltipps Gestura nicht erreichen. Sperre stattdessen über die Kachel in den Schnelleinstellungen.</string>
     <string name="feedback_choose">Wie möchtest du das Problem melden? E-Mails gehen nur an den Entwickler. Berichte auf GitHub sind öffentlich und erfordern ein GitHub-Konto.</string>
     <string name="feedback_email">E-Mail</string>
     <string name="feedback_github">GitHub</string>
-    <string name="feedback_email_subject">Problem mit TapNap</string>
+    <string name="feedback_email_subject">Problem mit Gestura</string>
     <string name="feedback_email_body">Was ist passiert und was hast du erwartet?</string>
     <string name="feedback_no_email">Keine E-Mail-App gefunden. Schreibe an %1$s</string>
 </resources>

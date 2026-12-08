@@ -51,18 +51,14 @@
     <string name="hud_needs_access">Öffne zuerst TapNap, um den Zugriff zu erlauben</string>
     <string name="hud_app_missing">Diese App ist nicht mehr installiert</string>
     <string name="hud_flashlight_off_soon">Taschenlampe geht in %1$d Min. aus</string>
-    <string name="gestures_title">Gesten</string>
-    <string name="gestures_entry">Weitere Gesten</string>
-    <string name="gestures_entry_off">Hackbewegung, Rückseite tippen, Wischen vom Rand, schwebende Taste und mehr</string>
-    <plurals name="gestures_entry_on">
-        <item quantity="one">%1$d Geste an</item>
-        <item quantity="other">%1$d Gesten an</item>
-    </plurals>
+    <string name="gestures_section_taps">Tippen</string>
+    <string name="double_tap_title">Doppeltippen</string>
+    <string name="double_tap_desc">Mit zweimal Tippen sperren</string>
+    <string name="double_tap_how">Tippe zweimal auf eine freie Stelle des Startbildschirms, um zu sperren, oder tippe zweimal auf den Sperrbildschirm, um das Display wieder auszuschalten. In Apps kannst du auch zweimal auf die Statusleiste tippen.</string>
     <string name="gestures_section_motion">Bewegung</string>
     <string name="gestures_section_touch">Auf dem Display</string>
     <string name="gestures_section_buttons">Tasten und Sensoren</string>
     <string name="gestures_section_settings">Für alle Gesten</string>
-    <string name="gestures_intro">Hol dir die besten Gesten anderer Smartphones. Jede ist aus, bis du sie einschaltest.</string>
     <string name="chop_title">Doppelte Hackbewegung</string>
     <string name="chop_desc">Zwei schnelle Hackbewegungen</string>
     <string name="chop_how">Halte dein Smartphone fest und bewege es zweimal kräftig nach unten, wie ein Karateschlag. Wiederhole es zum Rückgängigmachen, zum Beispiel um die Taschenlampe auszuschalten.</string>
@@ -174,6 +170,12 @@
     <string name="edge_slide_up">Am Rand nach oben wischen</string>
     <string name="edge_slide_down">Am Rand nach unten wischen</string>
     <string name="edge_double_tap">Doppelt auf den Griff tippen</string>
+    <string name="edge_adjust_button">Auf dem Bildschirm anpassen</string>
+    <string name="edge_adjust_button_sub">Griffe an eine beliebige Stelle ihres Rands verschieben und ihre Länge ändern</string>
+    <string name="edge_adjust_go">Anpassen</string>
+    <string name="edge_adjust_title">Randgriffe anpassen</string>
+    <string name="edge_adjust_body">Ziehe einen Griff, um ihn zu verschieben. Ziehe an seinen runden Enden, um ihn länger oder kürzer zu machen.</string>
+    <string name="edge_adjust_done">Fertig</string>
     <string name="edge_look">Aussehen und Größe</string>
     <string name="edge_position">Position</string>
     <string name="edge_position_top">Oben</string>
@@ -186,7 +188,7 @@
     <string name="edge_style_visible">Sichtbar</string>
     <string name="edge_hide_fullscreen">In Vollbild-Apps und Spielen ausblenden</string>
     <string name="edge_hide_keyboard">Beim Tippen ausblenden</string>
-    <string name="edge_back_note">Mit Gestensteuerung funktioniert die Zurück-Geste von Android am restlichen Rand weiter. Android erlaubt einer App höchstens %1$d dp eines Rands, längere Griffe werden gekürzt.</string>
+    <string name="edge_back_note">Ein einfaches Wischen nach innen auf einem Griff geht zurück, außer du gibst ihm eine andere Aktion. Die Zurück-Geste von Android funktioniert weiterhin am restlichen Rand. Android erlaubt einer App höchstens %1$d dp pro Rand, daher sind Griffe nie länger.</string>
     <string name="bubble_tap">Tippen</string>
     <string name="bubble_double">Doppeltippen</string>
     <string name="bubble_long">Gedrückt halten</string>

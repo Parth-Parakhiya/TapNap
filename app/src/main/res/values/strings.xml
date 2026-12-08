@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">TapNap</string>
+    <string name="app_name" translatable="false">Gestura</string>
 
     <!-- Status card -->
     <string name="status_on_title">Ready</string>
     <string name="status_on_body">Double-tap any empty spot on your home screen to lock.</string>
     <string name="status_paused_title">Paused</string>
     <string name="status_paused_body">Home screen, lock screen and status bar are all turned off below.</string>
-    <string name="status_off_title">TapNap is off</string>
-    <string name="status_off_body">Android needs you to turn on TapNap\'s accessibility service before it can lock your screen.</string>
-    <string name="status_stopped_title">TapNap stopped</string>
-    <string name="status_stopped_body">Android stopped TapNap\'s service. Turn TapNap off and on again in accessibility settings.</string>
+    <string name="status_off_title">Gestura is off</string>
+    <string name="status_off_body">Android needs you to turn on Gestura\'s accessibility service before it can lock your screen.</string>
+    <string name="status_stopped_title">Gestura stopped</string>
+    <string name="status_stopped_body">Android stopped Gestura\'s service. Turn Gestura off and on again in accessibility settings.</string>
     <string name="status_off_button">Open accessibility settings</string>
-    <string name="status_off_steps">Accessibility → TapNap → Use TapNap</string>
+    <string name="status_off_steps">Accessibility → Gestura → Use Gestura</string>
 
     <!-- Conflict -->
     <string name="conflict_title">Another double-tap app is on</string>
@@ -21,7 +21,7 @@
 
     <!-- Quick check -->
     <string name="check_title">Quick check</string>
-    <string name="check_body">Try each of these once. TapNap ticks them off by itself. It asks again after Android updates, because updates can change the screens TapNap relies on.</string>
+    <string name="check_body">Try each of these once. Gestura ticks them off by itself. It asks again after Android updates, because updates can change the screens Gestura relies on.</string>
     <string name="check_home">Double-tap your home screen</string>
     <string name="check_lock_screen">Wake your phone and double-tap the lock screen</string>
     <string name="check_drawer">Open the app drawer and double-tap empty space. It should not lock.</string>
@@ -90,7 +90,7 @@
 
     <!-- More -->
     <string name="section_more">More</string>
-    <string name="setting_remind">Tell me if TapNap stops</string>
+    <string name="setting_remind">Tell me if Gestura stops</string>
     <string name="setting_remind_sub">Sends a notification if Android turns the service off</string>
     <string name="more_tile">Quick Settings tile</string>
     <string name="more_tile_sub">Lock from the notification shade</string>
@@ -99,14 +99,14 @@
     <string name="more_lock_sub">Locks your phone right now</string>
     <string name="more_lock_btn">Lock</string>
 
-    <string name="privacy_note">TapNap only checks which screen or app is showing and whether a touch was a tap or a swipe, plus the motion sensors and volume keys for gestures you turn on. It never reads, saves or sends anything on your screen, and has no internet access.</string>
+    <string name="privacy_note">Gestura only checks which screen or app is showing and whether a touch was a tap or a swipe, plus the motion sensors and volume keys for gestures you turn on. It never reads, saves or sends anything on your screen, and has no internet access.</string>
 
     <!-- Accessibility disclosure (shown before opening accessibility settings) -->
-    <string name="disclosure_title">Before you turn on TapNap</string>
-    <string name="disclosure_intro">TapNap uses Android\'s Accessibility Service API. This is the only way Android lets an app notice double-taps on your home screen and lock your phone.</string>
-    <string name="disclosure_uses">With this permission, TapNap checks which screen is in front (home screen, lock screen or another app), notices when your finger touches the screen, and sees whether a touch was a tap or a swipe. It then runs the action you chose, such as locking the screen.</string>
-    <string name="disclosure_apps">If you turn on the status-bar double-tap, TapNap also checks which app is open, so it can skip apps you exclude, and passes single status-bar taps through to the app.</string>
-    <string name="disclosure_never">TapNap does not read text on your screen. It does not collect, store or share any personal data, and it has no internet access.</string>
+    <string name="disclosure_title">Before you turn on Gestura</string>
+    <string name="disclosure_intro">Gestura uses Android\'s Accessibility Service API. This is the only way Android lets an app notice double-taps on your home screen and lock your phone.</string>
+    <string name="disclosure_uses">With this permission, Gestura checks which screen is in front (home screen, lock screen or another app), notices when your finger touches the screen, and sees whether a touch was a tap or a swipe. It then runs the action you chose, such as locking the screen.</string>
+    <string name="disclosure_apps">If you turn on the status-bar double-tap, Gestura also checks which app is open, so it can skip apps you exclude, and passes single status-bar taps through to the app.</string>
+    <string name="disclosure_never">Gestura does not read text on your screen. It does not collect, store or share any personal data, and it has no internet access.</string>
     <string name="disclosure_agree">Agree and continue</string>
     <string name="disclosure_decline">Not now</string>
 
@@ -114,40 +114,40 @@
     <string name="onb_welcome_title">Double-tap to lock</string>
     <string name="onb_welcome_body">Lock your phone by double-tapping any empty spot on your home screen. Double-tap the lock screen to turn the display back off. Fingerprint and face unlock keep working.</string>
     <string name="onb_start">Get started</string>
-    <string name="onb_turn_on_title">Turn on TapNap</string>
+    <string name="onb_turn_on_title">Turn on Gestura</string>
     <string name="onb_turn_on_1">Tap “Open accessibility settings”</string>
-    <string name="onb_turn_on_2">Find TapNap. It may be under Downloaded apps.</string>
-    <string name="onb_turn_on_3">Turn on “Use TapNap” and confirm</string>
-    <string name="onb_turn_on_waiting">Waiting for TapNap to be turned on…</string>
-    <string name="onb_turn_on_done">TapNap is on</string>
+    <string name="onb_turn_on_2">Find Gestura. It may be under Downloaded apps.</string>
+    <string name="onb_turn_on_3">Turn on “Use Gestura” and confirm</string>
+    <string name="onb_turn_on_waiting">Waiting for Gestura to be turned on…</string>
+    <string name="onb_turn_on_done">Gestura is on</string>
     <string name="onb_later">Later</string>
     <string name="onb_try_title">Try it</string>
     <string name="onb_try_body">Go to your home screen and double-tap an empty spot. Want to practise first? Double-tap the pad below.</string>
-    <string name="onb_try_more">Actions, tap speed, the status-bar double-tap and more are in TapNap\'s settings.</string>
+    <string name="onb_try_more">Actions, tap speed, the status-bar double-tap and more are in Gestura\'s settings.</string>
     <string name="onb_done">Done</string>
 
     <!-- Notifications -->
     <string name="notif_channel">Service status</string>
-    <string name="notif_off_title">TapNap is turned off</string>
-    <string name="notif_off_text">Double-tap won\'t work until you turn TapNap back on. Tap to fix.</string>
-    <string name="notif_stopped_title">TapNap stopped working</string>
-    <string name="notif_stopped_text">Android stopped TapNap\'s service. Tap, then turn TapNap off and on again in accessibility settings.</string>
+    <string name="notif_off_title">Gestura is turned off</string>
+    <string name="notif_off_text">Double-tap won\'t work until you turn Gestura back on. Tap to fix.</string>
+    <string name="notif_stopped_title">Gestura stopped working</string>
+    <string name="notif_stopped_text">Android stopped Gestura\'s service. Tap, then turn Gestura off and on again in accessibility settings.</string>
 
     <!-- System surfaces -->
     <string name="tile_label">Lock screen</string>
-    <string name="accessibility_description">Lets TapNap lock your screen when you double-tap your home screen, turn the display off when you double-tap the lock screen, and run any other tap action you choose. If you turn on the status-bar double-tap, TapNap also checks which app is open so it can skip excluded apps. TapNap only checks which screen or app is showing and whether a touch was a tap or a swipe. Extra gestures you turn on also use the motion and proximity sensors, can watch the volume keys, and show handles, a floating button or a panel over apps. TapNap never reads, saves or sends anything on your screen.</string>
-    <string name="toast_enable_service">TapNap: turn on the service in Accessibility settings first</string>
+    <string name="accessibility_description">Lets Gestura lock your screen when you double-tap your home screen, turn the display off when you double-tap the lock screen, and run any other tap action you choose. If you turn on the status-bar double-tap, Gestura also checks which app is open so it can skip excluded apps. Gestura only checks which screen or app is showing and whether a touch was a tap or a swipe. Extra gestures you turn on also use the motion and proximity sensors, can watch the volume keys, and show handles, a floating button or a panel over apps. Gestura never reads, saves or sends anything on your screen.</string>
+    <string name="toast_enable_service">Gestura: turn on the service in Accessibility settings first</string>
 
     <!-- Feedback and TalkBack -->
     <string name="more_feedback">Report a problem</string>
     <string name="more_feedback_sub">Email the developer or open a bug report, with your phone model and Android version filled in</string>
     <string name="more_feedback_btn">Report</string>
     <string name="talkback_title">TalkBack is on</string>
-    <string name="talkback_body">While TalkBack is on, Android handles every touch itself, so double-tap gestures can\'t reach TapNap. Use the Quick Settings tile to lock instead.</string>
+    <string name="talkback_body">While TalkBack is on, Android handles every touch itself, so double-tap gestures can\'t reach Gestura. Use the Quick Settings tile to lock instead.</string>
     <string name="feedback_choose">How would you like to report it? Email goes privately to the developer. GitHub reports are public and need a GitHub account.</string>
     <string name="feedback_email">Email</string>
     <string name="feedback_github">GitHub</string>
-    <string name="feedback_email_subject">TapNap problem report</string>
+    <string name="feedback_email_subject">Gestura problem report</string>
     <string name="feedback_email_body">What happened, and what did you expect?</string>
     <string name="feedback_no_email">No email app found. Write to %1$s</string>
 </resources>

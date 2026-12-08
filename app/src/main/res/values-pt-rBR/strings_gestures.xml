@@ -51,19 +51,14 @@
     <string name="hud_needs_access">Abra o TapNap para permitir o acesso primeiro</string>
     <string name="hud_app_missing">Esse app não está mais instalado</string>
     <string name="hud_flashlight_off_soon">A lanterna desliga em %1$d min</string>
-    <string name="gestures_title">Gestos</string>
-    <string name="gestures_entry">Mais gestos</string>
-    <string name="gestures_entry_off">Golpe duplo, toque na traseira, deslizar da borda, botão flutuante e mais</string>
-    <plurals name="gestures_entry_on">
-        <item quantity="one">%1$d gesto ativado</item>
-        <item quantity="many">%1$d gestos ativados</item>
-        <item quantity="other">%1$d gestos ativados</item>
-    </plurals>
+    <string name="gestures_section_taps">Toques</string>
+    <string name="double_tap_title">Toque duplo</string>
+    <string name="double_tap_desc">Bloqueie com um toque duplo</string>
+    <string name="double_tap_how">Toque duas vezes em um espaço vazio da tela inicial para bloquear, ou toque duas vezes na tela de bloqueio para desligar a tela de novo. Você também pode tocar duas vezes na barra de status dentro dos apps.</string>
     <string name="gestures_section_motion">Movimento</string>
     <string name="gestures_section_touch">Na tela</string>
     <string name="gestures_section_buttons">Botões e sensores</string>
     <string name="gestures_section_settings">Para todos os gestos</string>
-    <string name="gestures_intro">Traga os melhores gestos de outros smartphones para o seu. Cada um fica desativado até você ativar.</string>
     <string name="chop_title">Golpe duplo</string>
     <string name="chop_desc">Dois movimentos rápidos de golpe</string>
     <string name="chop_how">Segure o smartphone com firmeza e mova-o para baixo com força duas vezes, como um golpe de caratê. Repita para desfazer, por exemplo para desligar a lanterna.</string>
@@ -176,6 +171,12 @@
     <string name="edge_slide_up">Deslizar para cima na borda</string>
     <string name="edge_slide_down">Deslizar para baixo na borda</string>
     <string name="edge_double_tap">Tocar duas vezes na alça</string>
+    <string name="edge_adjust_button">Ajustar na tela</string>
+    <string name="edge_adjust_button_sub">Mova as alças para qualquer ponto da borda e mude o comprimento</string>
+    <string name="edge_adjust_go">Ajustar</string>
+    <string name="edge_adjust_title">Ajustar alças da borda</string>
+    <string name="edge_adjust_body">Arraste uma alça para movê-la. Arraste as pontas redondas para deixá-la mais longa ou mais curta.</string>
+    <string name="edge_adjust_done">Concluir</string>
     <string name="edge_look">Aparência e tamanho</string>
     <string name="edge_position">Posição</string>
     <string name="edge_position_top">Em cima</string>
@@ -188,7 +189,7 @@
     <string name="edge_style_visible">Visível</string>
     <string name="edge_hide_fullscreen">Ocultar em apps e jogos em tela cheia</string>
     <string name="edge_hide_keyboard">Ocultar durante a digitação</string>
-    <string name="edge_back_note">Com a navegação por gestos, o gesto de voltar do Android continua funcionando no resto de cada borda. O Android deixa um app usar no máximo %1$d dp de uma borda, então alças maiores são cortadas.</string>
+    <string name="edge_back_note">Deslizar para dentro sobre uma alça volta, a menos que você dê outra ação a ela. O gesto de voltar do Android continua funcionando no resto de cada borda. O Android permite que um app use no máximo %1$d dp de uma borda, então as alças nunca são mais longas que isso.</string>
     <string name="bubble_tap">Tocar</string>
     <string name="bubble_double">Tocar duas vezes</string>
     <string name="bubble_long">Manter pressionado</string>

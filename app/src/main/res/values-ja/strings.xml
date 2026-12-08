@@ -5,12 +5,12 @@
     <string name="status_on_body">ホーム画面の空いている場所をダブルタップするとロックできます。</string>
     <string name="status_paused_title">一時停止中</string>
     <string name="status_paused_body">下の設定でホーム画面、ロック画面、ステータスバーがすべてオフになっています。</string>
-    <string name="status_off_title">TapNap はオフです</string>
-    <string name="status_off_body">画面をロックするには、TapNap のユーザー補助サービスをオンにする必要があります。</string>
-    <string name="status_stopped_title">TapNap が停止しました</string>
-    <string name="status_stopped_body">Android によって TapNap のサービスが停止されました。ユーザー補助の設定で TapNap をオフにしてから、もう一度オンにしてください。</string>
+    <string name="status_off_title">Gestura はオフです</string>
+    <string name="status_off_body">画面をロックするには、Gestura のユーザー補助サービスをオンにする必要があります。</string>
+    <string name="status_stopped_title">Gestura が停止しました</string>
+    <string name="status_stopped_body">Android によって Gestura のサービスが停止されました。ユーザー補助の設定で Gestura をオフにしてから、もう一度オンにしてください。</string>
     <string name="status_off_button">ユーザー補助の設定を開く</string>
-    <string name="status_off_steps">ユーザー補助 → TapNap → TapNapを使用</string>
+    <string name="status_off_steps">ユーザー補助 → Gestura → Gesturaを使用</string>
 
     <!-- Conflict -->
     <string name="conflict_title">別のダブルタップ アプリがオンになっています</string>
@@ -19,7 +19,7 @@
 
     <!-- Quick check -->
     <string name="check_title">簡易チェック</string>
-    <string name="check_body">それぞれ 1 回ずつ試してください。TapNap が自動でチェックを付けます。Android のアップデートで TapNap が利用する画面が変わることがあるため、アップデート後にも再度確認します。</string>
+    <string name="check_body">それぞれ 1 回ずつ試してください。Gestura が自動でチェックを付けます。Android のアップデートで Gestura が利用する画面が変わることがあるため、アップデート後にも再度確認します。</string>
     <string name="check_home">ホーム画面をダブルタップする</string>
     <string name="check_lock_screen">画面をオンにしてロック画面をダブルタップする</string>
     <string name="check_drawer">アプリドロワーを開き、空いている場所をダブルタップする（ロックされなければ OK）</string>
@@ -86,7 +86,7 @@
 
     <!-- More -->
     <string name="section_more">その他</string>
-    <string name="setting_remind">TapNap が停止したら通知する</string>
+    <string name="setting_remind">Gestura が停止したら通知する</string>
     <string name="setting_remind_sub">Android によってサービスがオフにされたときに通知します</string>
     <string name="more_tile">クイック設定タイル</string>
     <string name="more_tile_sub">通知シェードからロック</string>
@@ -98,11 +98,11 @@
     <string name="privacy_note">TapNap が確認するのは、表示中の画面やアプリ、操作がタップかスワイプか、そしてオンにしたジェスチャーのためのモーション センサーと音量ボタンだけです。画面の内容を読み取ったり、保存したり、送信したりすることはなく、インターネットにもアクセスしません。</string>
 
     <!-- Accessibility disclosure -->
-    <string name="disclosure_title">TapNap をオンにする前に</string>
-    <string name="disclosure_intro">TapNap は Android のユーザー補助サービス API を使用します。アプリがホーム画面のダブルタップを検出してスマートフォンをロックするには、この方法しかありません。</string>
-    <string name="disclosure_uses">この権限により、TapNap は前面に表示されている画面（ホーム画面、ロック画面、他のアプリ）を確認し、指が画面に触れたことと、それがタップかスワイプかを検出します。そのうえで、画面のロックなど、選択した操作を実行します。</string>
+    <string name="disclosure_title">Gestura をオンにする前に</string>
+    <string name="disclosure_intro">Gestura は Android のユーザー補助サービス API を使用します。アプリがホーム画面のダブルタップを検出してスマートフォンをロックするには、この方法しかありません。</string>
+    <string name="disclosure_uses">この権限により、Gestura は前面に表示されている画面（ホーム画面、ロック画面、他のアプリ）を確認し、指が画面に触れたことと、それがタップかスワイプかを検出します。そのうえで、画面のロックなど、選択した操作を実行します。</string>
     <string name="disclosure_apps">ステータスバーのダブルタップをオンにすると、除外したアプリをスキップするために、開いているアプリも確認します。また、ステータスバーへの 1 回のタップはそのままアプリに渡します。</string>
-    <string name="disclosure_never">TapNap は画面上のテキストを読み取りません。個人データの収集、保存、共有は行わず、インターネットにもアクセスしません。</string>
+    <string name="disclosure_never">Gestura は画面上のテキストを読み取りません。個人データの収集、保存、共有は行わず、インターネットにもアクセスしません。</string>
     <string name="disclosure_agree">同意して続ける</string>
     <string name="disclosure_decline">後で</string>
 
@@ -110,40 +110,40 @@
     <string name="onb_welcome_title">ダブルタップでロック</string>
     <string name="onb_welcome_body">ホーム画面の空いている場所をダブルタップすると、スマートフォンをロックできます。ロック画面をダブルタップすると、画面がもう一度オフになります。指紋認証と顔認証によるロック解除はこれまでどおり使えます。</string>
     <string name="onb_start">始める</string>
-    <string name="onb_turn_on_title">TapNap をオンにする</string>
+    <string name="onb_turn_on_title">Gestura をオンにする</string>
     <string name="onb_turn_on_1">[ユーザー補助の設定を開く] をタップ</string>
-    <string name="onb_turn_on_2">TapNap を探します（[ダウンロードしたアプリ] にある場合があります）</string>
-    <string name="onb_turn_on_3">[TapNapを使用] をオンにして確定</string>
-    <string name="onb_turn_on_waiting">TapNap がオンになるのを待っています…</string>
-    <string name="onb_turn_on_done">TapNap はオンです</string>
+    <string name="onb_turn_on_2">Gestura を探します（[ダウンロードしたアプリ] にある場合があります）</string>
+    <string name="onb_turn_on_3">[Gesturaを使用] をオンにして確定</string>
+    <string name="onb_turn_on_waiting">Gestura がオンになるのを待っています…</string>
+    <string name="onb_turn_on_done">Gestura はオンです</string>
     <string name="onb_later">後で</string>
     <string name="onb_try_title">試してみる</string>
     <string name="onb_try_body">ホーム画面に移動して、空いている場所をダブルタップしてください。先に練習したい場合は、下のパッドをダブルタップしてください。</string>
-    <string name="onb_try_more">操作、タップの速さ、ステータスバーのダブルタップなどは TapNap の設定で変更できます。</string>
+    <string name="onb_try_more">操作、タップの速さ、ステータスバーのダブルタップなどは Gestura の設定で変更できます。</string>
     <string name="onb_done">完了</string>
 
     <!-- Notifications -->
     <string name="notif_channel">サービスの状態</string>
-    <string name="notif_off_title">TapNap がオフになっています</string>
-    <string name="notif_off_text">TapNap をもう一度オンにするまで、ダブルタップは使えません。タップして修正してください。</string>
-    <string name="notif_stopped_title">TapNap が動作していません</string>
-    <string name="notif_stopped_text">Android によって TapNap のサービスが停止されました。タップしてから、ユーザー補助の設定で TapNap をオフにし、もう一度オンにしてください。</string>
+    <string name="notif_off_title">Gestura がオフになっています</string>
+    <string name="notif_off_text">Gestura をもう一度オンにするまで、ダブルタップは使えません。タップして修正してください。</string>
+    <string name="notif_stopped_title">Gestura が動作していません</string>
+    <string name="notif_stopped_text">Android によって Gestura のサービスが停止されました。タップしてから、ユーザー補助の設定で Gestura をオフにし、もう一度オンにしてください。</string>
 
     <!-- System surfaces -->
     <string name="tile_label">画面をロック</string>
     <string name="accessibility_description">ホーム画面をダブルタップすると画面をロックし、ロック画面をダブルタップすると画面をオフにし、選択したその他の操作を実行できるようにします。ステータスバーのダブルタップをオンにすると、除外したアプリをスキップするために、どのアプリが開いているかも確認します。TapNap が確認するのは、表示中の画面やアプリと、操作がタップかスワイプかだけです。オンにした追加のジェスチャーは、モーション センサーと近接センサーも使用し、音量ボタンを監視することがあり、アプリの上にハンドル、フローティング ボタン、パネルを表示します。TapNap が画面の内容を読み取ったり、保存したり、送信したりすることはありません。</string>
-    <string name="toast_enable_service">TapNap: 先にユーザー補助の設定でサービスをオンにしてください</string>
+    <string name="toast_enable_service">Gestura: 先にユーザー補助の設定でサービスをオンにしてください</string>
 
     <!-- Feedback and TalkBack -->
     <string name="more_feedback">問題を報告</string>
     <string name="more_feedback_sub">スマートフォンのモデルと Android のバージョンを入力済みの状態で、デベロッパーにメールするか不具合レポートを作成します</string>
     <string name="more_feedback_btn">報告</string>
     <string name="talkback_title">TalkBack がオンです</string>
-    <string name="talkback_body">TalkBack がオンの間は Android がすべてのタップを処理するため、ダブルタップは TapNap に届きません。代わりにクイック設定タイルを使ってロックしてください。</string>
+    <string name="talkback_body">TalkBack がオンの間は Android がすべてのタップを処理するため、ダブルタップは Gestura に届きません。代わりにクイック設定タイルを使ってロックしてください。</string>
     <string name="feedback_choose">報告方法を選んでください。メールはデベロッパーにのみ届きます。GitHub のレポートは公開され、GitHub アカウントが必要です。</string>
     <string name="feedback_email">メール</string>
     <string name="feedback_github">GitHub</string>
-    <string name="feedback_email_subject">TapNap の不具合報告</string>
+    <string name="feedback_email_subject">Gestura の不具合報告</string>
     <string name="feedback_email_body">何が起こりましたか？本来どうなるはずでしたか？</string>
     <string name="feedback_no_email">メールアプリが見つかりません。%1$s までご連絡ください</string>
 </resources>

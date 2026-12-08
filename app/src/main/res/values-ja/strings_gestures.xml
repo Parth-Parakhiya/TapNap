@@ -51,17 +51,14 @@
     <string name="hud_needs_access">先に TapNap を開いてアクセスを許可してください</string>
     <string name="hud_app_missing">そのアプリはインストールされていません</string>
     <string name="hud_flashlight_off_soon">ライトは %1$d 分後にオフになります</string>
-    <string name="gestures_title">ジェスチャー</string>
-    <string name="gestures_entry">その他のジェスチャー</string>
-    <string name="gestures_entry_off">ダブルチョップ、背面タップ、端からのスワイプ、フローティング ボタンなど</string>
-    <plurals name="gestures_entry_on">
-        <item quantity="other">%1$d 個のジェスチャーがオン</item>
-    </plurals>
+    <string name="gestures_section_taps">タップ</string>
+    <string name="double_tap_title">ダブルタップ</string>
+    <string name="double_tap_desc">ダブルタップでロック</string>
+    <string name="double_tap_how">ホーム画面の何もない場所をダブルタップするとロックし、ロック画面をダブルタップすると画面がオフに戻ります。アプリ内でステータスバーをダブルタップすることもできます。</string>
     <string name="gestures_section_motion">モーション</string>
     <string name="gestures_section_touch">画面上</string>
     <string name="gestures_section_buttons">ボタンとセンサー</string>
     <string name="gestures_section_settings">すべてのジェスチャー</string>
-    <string name="gestures_intro">他のスマートフォンの便利なジェスチャーを使えます。各ジェスチャーはオンにするまでオフのままです。</string>
     <string name="chop_title">ダブルチョップ</string>
     <string name="chop_desc">素早く 2 回振り下ろす</string>
     <string name="chop_how">スマートフォンをしっかり持ち、空手チョップのように素早く 2 回振り下ろします。もう一度行うと元に戻ります（ライトを消すときなど）。</string>
@@ -172,6 +169,12 @@
     <string name="edge_slide_up">端に沿って上にスライド</string>
     <string name="edge_slide_down">端に沿って下にスライド</string>
     <string name="edge_double_tap">ハンドルをダブルタップ</string>
+    <string name="edge_adjust_button">画面上で調整</string>
+    <string name="edge_adjust_button_sub">ハンドルを端の好きな位置に動かし、長さを変えます</string>
+    <string name="edge_adjust_go">調整</string>
+    <string name="edge_adjust_title">端のハンドルを調整</string>
+    <string name="edge_adjust_body">ハンドルをドラッグして移動します。丸い端をドラッグすると長さを変えられます。</string>
+    <string name="edge_adjust_done">完了</string>
     <string name="edge_look">外観とサイズ</string>
     <string name="edge_position">位置</string>
     <string name="edge_position_top">上</string>
@@ -184,7 +187,7 @@
     <string name="edge_style_visible">表示</string>
     <string name="edge_hide_fullscreen">全画面のアプリやゲームでは非表示</string>
     <string name="edge_hide_keyboard">入力中は非表示</string>
-    <string name="edge_back_note">ジェスチャー ナビゲーションでは、各端の残りの部分で Android の「戻る」ジェスチャーが使えます。Android ではアプリが端を使えるのは最大 %1$d dp までのため、それより長いハンドルは短くなります。</string>
+    <string name="edge_back_note">ハンドル上で内側にスワイプすると、別の操作を割り当てない限り「戻る」になります。各端の残りの部分では Android の戻るジェスチャーも引き続き使えます。Android ではアプリが使える端の長さは最大 %1$d dp なので、ハンドルはそれより長くなりません。</string>
     <string name="bubble_tap">タップ</string>
     <string name="bubble_double">ダブルタップ</string>
     <string name="bubble_long">長押し</string>

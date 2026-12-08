@@ -52,23 +52,19 @@
     <string name="hud_brightness">Brightness %1$d%%</string>
     <string name="hud_adaptive_off">Adaptive brightness turned off</string>
     <string name="hud_adaptive_on">Adaptive brightness is on</string>
-    <string name="hud_needs_access">Open TapNap to allow access first</string>
+    <string name="hud_needs_access">Open Gestura to allow access first</string>
     <string name="hud_app_missing">That app isn\'t installed any more</string>
     <string name="hud_flashlight_off_soon">Flashlight turns off in %1$d min</string>
 
     <!-- Gestures hub -->
-    <string name="gestures_title">Gestures</string>
-    <string name="gestures_entry">More gestures</string>
-    <string name="gestures_entry_off">Chop chop, back tap, edge swipes, floating button and more</string>
-    <plurals name="gestures_entry_on">
-        <item quantity="one">%1$d gesture on</item>
-        <item quantity="other">%1$d gestures on</item>
-    </plurals>
+    <string name="gestures_section_taps">Taps</string>
+    <string name="double_tap_title">Double-tap</string>
+    <string name="double_tap_desc">Lock with a double-tap</string>
+    <string name="double_tap_how">Double-tap an empty spot on your home screen to lock, or double-tap the lock screen to turn the display back off. You can also double-tap the status bar inside apps.</string>
     <string name="gestures_section_motion">Motion</string>
     <string name="gestures_section_touch">On screen</string>
     <string name="gestures_section_buttons">Buttons and sensors</string>
     <string name="gestures_section_settings">For all gestures</string>
-    <string name="gestures_intro">Bring other phones\' best gestures to yours. Each one is off until you turn it on.</string>
 
     <string name="chop_title">Chop chop</string>
     <string name="chop_desc">Two quick chopping motions</string>
@@ -124,11 +120,11 @@
     <string name="g_lock_screen">On the lock screen</string>
     <string name="g_lock_screen_sub">Also works while your phone is locked</string>
     <string name="g_try">Try it</string>
-    <string name="g_try_sub">While this page is open, TapNap only shows that it noticed the gesture. Nothing else runs.</string>
+    <string name="g_try_sub">While this page is open, Gestura only shows that it noticed the gesture. Nothing else runs.</string>
     <string name="g_try_idle">Do the gesture now</string>
     <string name="g_try_hit">Got it!</string>
     <string name="g_try_strength">Last movement: %1$d%% of what\'s needed</string>
-    <string name="g_try_off">Turn on TapNap to try gestures</string>
+    <string name="g_try_off">Turn on Gestura to try gestures</string>
     <string name="g_seconds">%1$s s</string>
     <string name="g_percent" translatable="false">%1$d%%</string>
     <string name="g_dp" translatable="false">%1$d dp</string>
@@ -137,9 +133,9 @@
     <string name="g_builtin_quick_tap">Your Pixel has Quick Tap built in (Settings → System → Gestures). If it\'s on, turn one of them off so a tap doesn\'t run two actions.</string>
     <string name="g_builtin_flip">Your Pixel has Flip to Shhh built in. If it\'s on, use one or the other.</string>
     <string name="g_permission_dnd_title">Allow Do Not Disturb access</string>
-    <string name="g_permission_dnd_body">TapNap needs this to turn Do Not Disturb on and off.</string>
+    <string name="g_permission_dnd_body">Gestura needs this to turn Do Not Disturb on and off.</string>
     <string name="g_permission_write_title">Allow changing system settings</string>
-    <string name="g_permission_write_body">TapNap needs this to change brightness and auto-rotate.</string>
+    <string name="g_permission_write_body">Gestura needs this to change brightness and auto-rotate.</string>
     <string name="g_permission_button">Allow</string>
 
     <!-- Flashlight -->
@@ -199,6 +195,12 @@
     <string name="edge_slide_up">Slide up the edge</string>
     <string name="edge_slide_down">Slide down the edge</string>
     <string name="edge_double_tap">Double-tap the handle</string>
+    <string name="edge_adjust_button">Adjust on screen</string>
+    <string name="edge_adjust_button_sub">Move the handles anywhere on their edge and change their length</string>
+    <string name="edge_adjust_go">Adjust</string>
+    <string name="edge_adjust_title">Adjust edge handles</string>
+    <string name="edge_adjust_body">Drag a handle to move it. Drag its round ends to make it longer or shorter.</string>
+    <string name="edge_adjust_done">Done</string>
     <string name="edge_look">Look and size</string>
     <string name="edge_position">Position</string>
     <string name="edge_position_top">Top</string>
@@ -211,7 +213,7 @@
     <string name="edge_style_visible">Visible</string>
     <string name="edge_hide_fullscreen">Hide in full-screen apps and games</string>
     <string name="edge_hide_keyboard">Hide while typing</string>
-    <string name="edge_back_note">With gesture navigation, Android\'s back swipe still works on the rest of each edge. Android lets an app use at most %1$d dp of an edge, so longer handles are cut to that.</string>
+    <string name="edge_back_note">A plain swipe in on a handle goes back, unless you give it another action. Android\'s back gesture also still works on the rest of each edge. Android lets an app use at most %1$d dp of an edge, so handles are never longer than that.</string>
 
     <!-- Floating button -->
     <string name="bubble_tap">Tap</string>
@@ -220,7 +222,7 @@
     <string name="bubble_size">Size</string>
     <string name="bubble_idle">Opacity when not in use</string>
     <string name="bubble_lock_screen">Show on the lock screen</string>
-    <string name="bubble_label">TapNap floating button</string>
+    <string name="bubble_label">Gestura floating button</string>
 
     <!-- Shortcuts panel -->
     <string name="panel_items">Shortcuts</string>
@@ -244,5 +246,5 @@
     <string name="brightness_speed_fast">Faster</string>
 
     <!-- Disclosure addition -->
-    <string name="disclosure_gestures">If you turn on extra gestures, TapNap also reads the motion and proximity sensors to recognise them, watches the volume keys while “Hold a volume key” is on, and shows its handles, floating button and panel over other apps. Sensor readings are used on the spot and never saved or sent.</string>
+    <string name="disclosure_gestures">If you turn on extra gestures, Gestura also reads the motion and proximity sensors to recognise them, watches the volume keys while “Hold a volume key” is on, and shows its handles, floating button and panel over other apps. Sensor readings are used on the spot and never saved or sent.</string>
 </resources>

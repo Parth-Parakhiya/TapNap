@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "TapNap"
+rootProject.name = "Gestura"
 include(":app")

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Status-bar icon: the "G" stroke and tap dot from the app icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2.4"
+        android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M17.3,6.7 A7.5,7.5 0 1,0 19.5,12 L16.5,12" />
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M12,9.8 a2.2,2.2 0 1,0 0.01,0 Z" />
+</vector>

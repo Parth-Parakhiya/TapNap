@@ -51,18 +51,14 @@
     <string name="hud_needs_access">पहले TapNap खोलकर अनुमति दें</string>
     <string name="hud_app_missing">वह ऐप अब इंस्टॉल नहीं है</string>
     <string name="hud_flashlight_off_soon">फ़्लैशलाइट %1$d मिनट में बंद हो जाएगी</string>
-    <string name="gestures_title">जेस्चर</string>
-    <string name="gestures_entry">और जेस्चर</string>
-    <string name="gestures_entry_off">डबल चॉप, पीछे टैप, किनारे से स्वाइप, फ़्लोटिंग बटन और भी बहुत कुछ</string>
-    <plurals name="gestures_entry_on">
-        <item quantity="one">%1$d जेस्चर चालू है</item>
-        <item quantity="other">%1$d जेस्चर चालू हैं</item>
-    </plurals>
+    <string name="gestures_section_taps">टैप</string>
+    <string name="double_tap_title">डबल-टैप</string>
+    <string name="double_tap_desc">डबल-टैप करके लॉक करें</string>
+    <string name="double_tap_how">लॉक करने के लिए होम स्क्रीन की किसी खाली जगह पर डबल-टैप करें, या स्क्रीन फिर से बंद करने के लिए लॉक स्क्रीन पर डबल-टैप करें। आप ऐप के अंदर स्टेटस बार पर भी डबल-टैप कर सकते हैं।</string>
     <string name="gestures_section_motion">हलचल</string>
     <string name="gestures_section_touch">स्क्रीन पर</string>
     <string name="gestures_section_buttons">बटन और सेंसर</string>
     <string name="gestures_section_settings">सभी जेस्चर के लिए</string>
-    <string name="gestures_intro">दूसरे फ़ोन के सबसे अच्छे जेस्चर अपने फ़ोन पर पाएं। हर जेस्चर तब तक बंद रहता है जब तक आप उसे चालू नहीं करते।</string>
     <string name="chop_title">डबल चॉप</string>
     <string name="chop_desc">दो बार तेज़ी से चॉप करें</string>
     <string name="chop_how">फ़ोन को मज़बूती से पकड़ें और कराटे चॉप की तरह दो बार तेज़ी से नीचे की ओर झटकें। वापस करने के लिए फिर से करें, जैसे फ़्लैशलाइट बंद करने के लिए।</string>
@@ -174,6 +170,12 @@
     <string name="edge_slide_up">किनारे पर ऊपर स्लाइड करें</string>
     <string name="edge_slide_down">किनारे पर नीचे स्लाइड करें</string>
     <string name="edge_double_tap">हैंडल पर डबल टैप करें</string>
+    <string name="edge_adjust_button">स्क्रीन पर एडजस्ट करें</string>
+    <string name="edge_adjust_button_sub">हैंडल को उनके किनारे पर कहीं भी ले जाएँ और उनकी लंबाई बदलें</string>
+    <string name="edge_adjust_go">एडजस्ट करें</string>
+    <string name="edge_adjust_title">किनारे के हैंडल एडजस्ट करें</string>
+    <string name="edge_adjust_body">हैंडल को खिसकाने के लिए उसे खींचें। उसे लंबा या छोटा करने के लिए उसके गोल सिरों को खींचें।</string>
+    <string name="edge_adjust_done">हो गया</string>
     <string name="edge_look">रूप और आकार</string>
     <string name="edge_position">जगह</string>
     <string name="edge_position_top">ऊपर</string>
@@ -186,7 +188,7 @@
     <string name="edge_style_visible">दिखाई देने वाला</string>
     <string name="edge_hide_fullscreen">फ़ुल-स्क्रीन ऐप और गेम में छिपाएं</string>
     <string name="edge_hide_keyboard">टाइप करते समय छिपाएं</string>
-    <string name="edge_back_note">जेस्चर नेविगेशन में, हर किनारे के बाकी हिस्से पर Android का \'वापस जाएं\' जेस्चर काम करता रहता है। Android किसी ऐप को किनारे का ज़्यादा से ज़्यादा %1$d dp इस्तेमाल करने देता है, इसलिए लंबे हैंडल छोटे कर दिए जाते हैं।</string>
+    <string name="edge_back_note">हैंडल पर सीधे अंदर की ओर स्वाइप करने से आप पीछे जाते हैं, जब तक आप उसे कोई दूसरी कार्रवाई न दें। हर किनारे के बाकी हिस्से पर Android का पीछे जाने वाला जेस्चर भी काम करता रहता है। Android किसी ऐप को किनारे का ज़्यादा से ज़्यादा %1$d dp इस्तेमाल करने देता है, इसलिए हैंडल इससे लंबे नहीं होते।</string>
     <string name="bubble_tap">टैप</string>
     <string name="bubble_double">डबल टैप</string>
     <string name="bubble_long">देर तक दबाएं</string>

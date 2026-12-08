@@ -5,12 +5,12 @@
     <string name="status_on_body">Toque duas vezes em qualquer espaço vazio da tela inicial para bloquear.</string>
     <string name="status_paused_title">Pausado</string>
     <string name="status_paused_body">A tela inicial, a tela de bloqueio e a barra de status estão desativadas abaixo.</string>
-    <string name="status_off_title">O TapNap está desativado</string>
-    <string name="status_off_body">O Android precisa que você ative o serviço de acessibilidade do TapNap para que ele possa bloquear a tela.</string>
-    <string name="status_stopped_title">O TapNap parou</string>
-    <string name="status_stopped_body">O Android interrompeu o serviço do TapNap. Desative e ative novamente o TapNap nas configurações de acessibilidade.</string>
+    <string name="status_off_title">O Gestura está desativado</string>
+    <string name="status_off_body">O Android precisa que você ative o serviço de acessibilidade do Gestura para que ele possa bloquear a tela.</string>
+    <string name="status_stopped_title">O Gestura parou</string>
+    <string name="status_stopped_body">O Android interrompeu o serviço do Gestura. Desative e ative novamente o Gestura nas configurações de acessibilidade.</string>
     <string name="status_off_button">Abrir configurações de acessibilidade</string>
-    <string name="status_off_steps">Acessibilidade → TapNap → Usar TapNap</string>
+    <string name="status_off_steps">Acessibilidade → Gestura → Usar Gestura</string>
 
     <!-- Conflict -->
     <string name="conflict_title">Outro app de toque duplo está ativo</string>
@@ -19,7 +19,7 @@
 
     <!-- Quick check -->
     <string name="check_title">Verificação rápida</string>
-    <string name="check_body">Teste cada item uma vez. O TapNap marca cada um sozinho. Ele pergunta de novo após atualizações do Android, porque elas podem mudar as telas das quais o TapNap depende.</string>
+    <string name="check_body">Teste cada item uma vez. O Gestura marca cada um sozinho. Ele pergunta de novo após atualizações do Android, porque elas podem mudar as telas das quais o Gestura depende.</string>
     <string name="check_home">Toque duas vezes na tela inicial</string>
     <string name="check_lock_screen">Ative a tela e toque duas vezes na tela de bloqueio</string>
     <string name="check_drawer">Abra a gaveta de apps e toque duas vezes em um espaço vazio. O smartphone não deve ser bloqueado.</string>
@@ -90,7 +90,7 @@
 
     <!-- More -->
     <string name="section_more">Mais</string>
-    <string name="setting_remind">Avisar se o TapNap parar</string>
+    <string name="setting_remind">Avisar se o Gestura parar</string>
     <string name="setting_remind_sub">Envia uma notificação se o Android desativar o serviço</string>
     <string name="more_tile">Bloco de Configurações rápidas</string>
     <string name="more_tile_sub">Bloqueie pela aba de notificações</string>
@@ -102,11 +102,11 @@
     <string name="privacy_note">O TapNap só verifica qual tela ou app está aparecendo e se um toque foi um toque ou um deslize, além dos sensores de movimento e dos botões de volume para os gestos que você ativar. Ele nunca lê, salva nem envia nada da sua tela e não tem acesso à internet.</string>
 
     <!-- Accessibility disclosure -->
-    <string name="disclosure_title">Antes de ativar o TapNap</string>
-    <string name="disclosure_intro">O TapNap usa a API do serviço de acessibilidade do Android. Essa é a única forma que o Android oferece para um app detectar toques duplos na tela inicial e bloquear o smartphone.</string>
-    <string name="disclosure_uses">Com essa permissão, o TapNap verifica qual tela está em primeiro plano (tela inicial, tela de bloqueio ou outro app), percebe quando seu dedo toca a tela e se foi um toque ou um deslize. Depois, executa a ação que você escolheu, como bloquear a tela.</string>
-    <string name="disclosure_apps">Se você ativar o toque duplo na barra de status, o TapNap também verifica qual app está aberto, para ignorar os apps excluídos, e repassa toques simples na barra de status para o app.</string>
-    <string name="disclosure_never">O TapNap não lê textos da sua tela. Ele não coleta, armazena nem compartilha dados pessoais e não tem acesso à internet.</string>
+    <string name="disclosure_title">Antes de ativar o Gestura</string>
+    <string name="disclosure_intro">O Gestura usa a API do serviço de acessibilidade do Android. Essa é a única forma que o Android oferece para um app detectar toques duplos na tela inicial e bloquear o smartphone.</string>
+    <string name="disclosure_uses">Com essa permissão, o Gestura verifica qual tela está em primeiro plano (tela inicial, tela de bloqueio ou outro app), percebe quando seu dedo toca a tela e se foi um toque ou um deslize. Depois, executa a ação que você escolheu, como bloquear a tela.</string>
+    <string name="disclosure_apps">Se você ativar o toque duplo na barra de status, o Gestura também verifica qual app está aberto, para ignorar os apps excluídos, e repassa toques simples na barra de status para o app.</string>
+    <string name="disclosure_never">O Gestura não lê textos da sua tela. Ele não coleta, armazena nem compartilha dados pessoais e não tem acesso à internet.</string>
     <string name="disclosure_agree">Concordar e continuar</string>
     <string name="disclosure_decline">Agora não</string>
 
@@ -114,40 +114,40 @@
     <string name="onb_welcome_title">Toque duplo para bloquear</string>
     <string name="onb_welcome_body">Bloqueie o smartphone tocando duas vezes em qualquer espaço vazio da tela inicial. Toque duas vezes na tela de bloqueio para desligar a tela de novo. O desbloqueio por impressão digital e por rosto continua funcionando.</string>
     <string name="onb_start">Começar</string>
-    <string name="onb_turn_on_title">Ative o TapNap</string>
+    <string name="onb_turn_on_title">Ative o Gestura</string>
     <string name="onb_turn_on_1">Toque em “Abrir configurações de acessibilidade”</string>
-    <string name="onb_turn_on_2">Encontre o TapNap. Ele pode estar em “Apps baixados”.</string>
-    <string name="onb_turn_on_3">Ative “Usar TapNap” e confirme</string>
-    <string name="onb_turn_on_waiting">Aguardando a ativação do TapNap…</string>
-    <string name="onb_turn_on_done">O TapNap está ativado</string>
+    <string name="onb_turn_on_2">Encontre o Gestura. Ele pode estar em “Apps baixados”.</string>
+    <string name="onb_turn_on_3">Ative “Usar Gestura” e confirme</string>
+    <string name="onb_turn_on_waiting">Aguardando a ativação do Gestura…</string>
+    <string name="onb_turn_on_done">O Gestura está ativado</string>
     <string name="onb_later">Mais tarde</string>
     <string name="onb_try_title">Teste</string>
     <string name="onb_try_body">Vá para a tela inicial e toque duas vezes em um espaço vazio. Quer praticar antes? Toque duas vezes no painel abaixo.</string>
-    <string name="onb_try_more">Ações, velocidade do toque, toque duplo na barra de status e mais estão nas configurações do TapNap.</string>
+    <string name="onb_try_more">Ações, velocidade do toque, toque duplo na barra de status e mais estão nas configurações do Gestura.</string>
     <string name="onb_done">Concluído</string>
 
     <!-- Notifications -->
     <string name="notif_channel">Status do serviço</string>
-    <string name="notif_off_title">O TapNap está desativado</string>
-    <string name="notif_off_text">O toque duplo não vai funcionar até você ativar o TapNap de novo. Toque para corrigir.</string>
-    <string name="notif_stopped_title">O TapNap parou de funcionar</string>
-    <string name="notif_stopped_text">O Android interrompeu o serviço do TapNap. Toque aqui e depois desative e ative o TapNap nas configurações de acessibilidade.</string>
+    <string name="notif_off_title">O Gestura está desativado</string>
+    <string name="notif_off_text">O toque duplo não vai funcionar até você ativar o Gestura de novo. Toque para corrigir.</string>
+    <string name="notif_stopped_title">O Gestura parou de funcionar</string>
+    <string name="notif_stopped_text">O Android interrompeu o serviço do Gestura. Toque aqui e depois desative e ative o Gestura nas configurações de acessibilidade.</string>
 
     <!-- System surfaces -->
     <string name="tile_label">Bloquear tela</string>
     <string name="accessibility_description">Permite que o TapNap bloqueie a tela quando você toca duas vezes na tela inicial, desligue a tela quando você toca duas vezes na tela de bloqueio e execute qualquer outra ação que você escolher. Se você ativar o toque duplo na barra de status, o TapNap também verifica qual app está aberto para pular os apps excluídos. O TapNap só verifica qual tela ou app está aparecendo e se um toque foi um toque ou um deslize. Os gestos extras que você ativar também usam os sensores de movimento e de proximidade, podem observar os botões de volume e mostram alças, um botão flutuante ou um painel sobre os apps. O TapNap nunca lê, salva nem envia nada da sua tela.</string>
-    <string name="toast_enable_service">TapNap: primeiro ative o serviço nas configurações de acessibilidade</string>
+    <string name="toast_enable_service">Gestura: primeiro ative o serviço nas configurações de acessibilidade</string>
 
     <!-- Feedback and TalkBack -->
     <string name="more_feedback">Informar um problema</string>
     <string name="more_feedback_sub">Envie um e-mail ao desenvolvedor ou abra um relatório de bug, com o modelo do smartphone e a versão do Android</string>
     <string name="more_feedback_btn">Informar</string>
     <string name="talkback_title">O TalkBack está ativado</string>
-    <string name="talkback_body">Com o TalkBack ativado, o Android processa cada toque, então os toques duplos não chegam ao TapNap. Use o bloco de Configurações rápidas para bloquear.</string>
+    <string name="talkback_body">Com o TalkBack ativado, o Android processa cada toque, então os toques duplos não chegam ao Gestura. Use o bloco de Configurações rápidas para bloquear.</string>
     <string name="feedback_choose">Como você quer informar o problema? O e-mail vai só para o desenvolvedor. Relatórios no GitHub são públicos e exigem uma conta do GitHub.</string>
     <string name="feedback_email">E-mail</string>
     <string name="feedback_github">GitHub</string>
-    <string name="feedback_email_subject">Problema no TapNap</string>
+    <string name="feedback_email_subject">Problema no Gestura</string>
     <string name="feedback_email_body">O que aconteceu e o que você esperava?</string>
     <string name="feedback_no_email">Nenhum app de e-mail encontrado. Escreva para %1$s</string>
 </resources>

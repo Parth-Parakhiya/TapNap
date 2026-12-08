@@ -51,19 +51,14 @@
     <string name="hud_needs_access">Ouvrez TapNap pour autoriser l\'accès d\'abord</string>
     <string name="hud_app_missing">Cette app n\'est plus installée</string>
     <string name="hud_flashlight_off_soon">La lampe s\'éteindra dans %1$d min</string>
-    <string name="gestures_title">Gestes</string>
-    <string name="gestures_entry">Plus de gestes</string>
-    <string name="gestures_entry_off">Double hachage, appui au dos, balayage depuis le bord, bouton flottant et plus</string>
-    <plurals name="gestures_entry_on">
-        <item quantity="one">%1$d geste activé</item>
-        <item quantity="many">%1$d gestes activés</item>
-        <item quantity="other">%1$d gestes activés</item>
-    </plurals>
+    <string name="gestures_section_taps">Appuis</string>
+    <string name="double_tap_title">Double appui</string>
+    <string name="double_tap_desc">Verrouiller d\'un double appui</string>
+    <string name="double_tap_how">Appuyez deux fois sur un espace vide de l\'écran d\'accueil pour verrouiller, ou deux fois sur l\'écran de verrouillage pour éteindre à nouveau l\'écran. Vous pouvez aussi appuyer deux fois sur la barre d\'état dans les apps.</string>
     <string name="gestures_section_motion">Mouvement</string>
     <string name="gestures_section_touch">À l\'écran</string>
     <string name="gestures_section_buttons">Boutons et capteurs</string>
     <string name="gestures_section_settings">Pour tous les gestes</string>
-    <string name="gestures_intro">Profitez des meilleurs gestes d\'autres téléphones. Chacun reste désactivé jusqu\'à ce que vous l\'activiez.</string>
     <string name="chop_title">Double hachage</string>
     <string name="chop_desc">Deux mouvements de hachage rapides</string>
     <string name="chop_how">Tenez fermement le téléphone et abaissez-le d\'un coup sec deux fois, comme un coup de karaté. Recommencez pour annuler, par exemple pour éteindre la lampe.</string>
@@ -176,6 +171,12 @@
     <string name="edge_slide_up">Glisser vers le haut le long du bord</string>
     <string name="edge_slide_down">Glisser vers le bas le long du bord</string>
     <string name="edge_double_tap">Appuyer deux fois sur la poignée</string>
+    <string name="edge_adjust_button">Ajuster à l\'écran</string>
+    <string name="edge_adjust_button_sub">Placez les poignées n\'importe où sur leur bord et changez leur longueur</string>
+    <string name="edge_adjust_go">Ajuster</string>
+    <string name="edge_adjust_title">Ajuster les poignées de bord</string>
+    <string name="edge_adjust_body">Faites glisser une poignée pour la déplacer. Faites glisser ses extrémités rondes pour l\'allonger ou la raccourcir.</string>
+    <string name="edge_adjust_done">OK</string>
     <string name="edge_look">Apparence et taille</string>
     <string name="edge_position">Position</string>
     <string name="edge_position_top">Haut</string>
@@ -188,7 +189,7 @@
     <string name="edge_style_visible">Visible</string>
     <string name="edge_hide_fullscreen">Masquer dans les apps et jeux en plein écran</string>
     <string name="edge_hide_keyboard">Masquer pendant la saisie</string>
-    <string name="edge_back_note">Avec la navigation par gestes, le geste Retour d\'Android fonctionne toujours sur le reste de chaque bord. Android autorise une app à utiliser au plus %1$d dp d\'un bord : les poignées plus longues sont raccourcies.</string>
+    <string name="edge_back_note">Un simple balayage vers l\'intérieur sur une poignée revient en arrière, sauf si vous lui donnez une autre action. Le geste Retour d\'Android fonctionne toujours sur le reste de chaque bord. Android permet à une app d\'utiliser au plus %1$d dp d\'un bord, les poignées ne sont donc jamais plus longues.</string>
     <string name="bubble_tap">Appui</string>
     <string name="bubble_double">Double appui</string>
     <string name="bubble_long">Appui long</string>

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Boots a headless emulator, installs the debug build of TapNap and runs the
+# Boots a headless emulator, installs the debug build of Gestura and runs the
 # core on-device checks. Run it after Android updates or detection changes.
 #
 #   export ANDROID_HOME=/path/to/Android/Sdk
@@ -22,7 +22,7 @@ SERIAL=emulator-$PORT
 FAILED=0
 EMU=""
 A() { "$ADB" -s $SERIAL "$@"; }
-pref() { A shell am broadcast -n com.tapnap.app/.DebugPrefsReceiver --es key "$1" "${@:2}" >/dev/null; }
+pref() { A shell am broadcast -n com.gestura.app/.DebugPrefsReceiver --es key "$1" "${@:2}" >/dev/null; }
 
 # Always shut the emulator down, even when the run fails or is interrupted.
 cleanup() { A emu kill >/dev/null 2>&1; [ -n "$EMU" ] && kill "$EMU" 2>/dev/null; }
@@ -54,11 +54,11 @@ sleep 20  # first boot: let the launcher and Play services settle
 
 # A build signed with another key (e.g. a release build) blocks the update.
 if ! A install -r "$APK" >/dev/null 2>&1; then
-  A uninstall com.tapnap.app >/dev/null 2>&1
+  A uninstall com.gestura.app >/dev/null 2>&1
   A install "$APK" >/dev/null 2>&1 || { echo "FAIL could not install $APK"; exit 1; }
 fi
 echo "installed"
-A shell settings put secure enabled_accessibility_services com.tapnap.app/com.tapnap.app.TapNapService
+A shell settings put secure enabled_accessibility_services com.gestura.app/com.gestura.app.GesturaService
 A shell settings put secure accessibility_enabled 1
 A shell settings put system screen_off_timeout 600000
 A shell locksettings set-disabled false >/dev/null    # emulators ship with no lock screen
@@ -67,14 +67,15 @@ for k in double_action triple_action status_bar_in_apps; do pref $k; done   # ba
 pref debug_dump --ez value true
 # Notifications on the lock screen (e.g. Android's "Set a screen lock" reminder)
 # can sit where the lock-screen checks tap. Snooze them for the run.
-for key in $(A shell cmd notification list | tr -d '' | grep -v '^-1|'); do
+for key in $(A shell cmd notification list | tr -d '
+' | grep -v '^-1|'); do
   A shell cmd notification snooze --for 3600000 "'$key'" >/dev/null 2>&1
 done
 sleep 6
 
 read -r W H < <(A shell wm size | tail -1 | sed 's/.*: //; s/x/ /' | tr -d '\r')
 CX=$((W / 2)); CY=$((H * 40 / 100)); SB=$((H / 70)); LY=$((H * 22 / 100))
-log()    { A logcat -d -s TapNap | cut -c32- | grep -E "run |blocked" | tail -2 | tr '\n' ' '; }
+log()    { A logcat -d -s Gestura | cut -c32- | grep -E "run |blocked" | tail -2 | tr '\n' ' '; }
 wake()   { A shell dumpsys power | grep -E "^  mWakefulness=" | tr -d ' \r' | sed 's/mWakefulness=//'; }
 focus()  { A shell dumpsys window | grep -oE "mCurrentFocus=[^}]+" | head -1; }
 unlock() { A shell input keyevent KEYCODE_WAKEUP; sleep 1; A shell wm dismiss-keyguard; sleep 1.5; A shell input keyevent KEYCODE_HOME; sleep 2; }
@@ -141,7 +142,7 @@ tap2 $CX $SB
 L=$(log); S=$(wake); [[ "$L" == *"run LOCK on APP -> true"* && "$S" != Awake ]] && r=ok || r=no
 result "status-bar double-tap in an app locks" $r "$S | $L"
 
-C=$(A logcat -d -b crash | grep -c "com.tapnap.app")
+C=$(A logcat -d -b crash | grep -c "com.gestura.app")
 [ "$C" = 0 ] && r=ok || r=no; result "no crashes" $r "$C crash lines"
 
 echo "$FAILED failed"
