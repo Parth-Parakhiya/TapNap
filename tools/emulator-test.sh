@@ -1,6 +1,7 @@
 #!/bin/bash
 # Boots a headless emulator, installs the debug build of Gestura and runs the
-# core on-device checks. Run it after Android updates or detection changes.
+# on-device checks: the double-tap core here, then every other gesture
+# (tools/gesture-checks.sh). Run it after Android updates or detection changes.
 #
 #   export ANDROID_HOME=/path/to/Android/Sdk
 #   export JAVA_HOME=/path/to/jdk            # for avdmanager
@@ -21,8 +22,29 @@ PORT=$((5560 + 2 * (${API%%.*} - 30)))
 SERIAL=emulator-$PORT
 FAILED=0
 EMU=""
-A() { "$ADB" -s $SERIAL "$@"; }
+A() {
+  # Retry if the adb server drops out mid-run (it can be restarted by other tools on the PC).
+  local out rc
+  for _ in 1 2 3; do
+    out=$("$ADB" -s "$SERIAL" "$@" 2>&1); rc=$?
+    if [[ "$out" == *"cannot connect to daemon"* || "$out" == *"daemon not running"* || "$out" == *"device offline"* ]]; then
+      sleep 2; "$ADB" start-server >/dev/null 2>&1; continue
+    fi
+    [ -n "$out" ] && printf '%s\n' "$out"
+    return $rc
+  done
+  return 1
+}
 pref() { A shell am broadcast -n com.gestura.app/.DebugPrefsReceiver --es key "$1" "${@:2}" >/dev/null; }
+# Notifications on the lock screen (e.g. Android's "Set a screen lock" reminder, which
+# Safety Center re-posts a while after the lock screen is turned on) can sit where the
+# lock-screen checks tap. Snooze them before each of those checks.
+snooze_all() {
+  for key in $(A shell cmd notification list | tr -d '
+' | grep -v '^-1|'); do
+    A shell cmd notification snooze --for 3600000 "'$key'" >/dev/null 2>&1
+  done
+}
 
 # Always shut the emulator down, even when the run fails or is interrupted.
 cleanup() { A emu kill >/dev/null 2>&1; [ -n "$EMU" ] && kill "$EMU" 2>/dev/null; }
@@ -65,12 +87,7 @@ A shell locksettings set-disabled false >/dev/null    # emulators ship with no l
 A shell settings put secure lock_screen_lock_after_timeout 0   # lock as soon as the screen is off
 for k in double_action triple_action status_bar_in_apps; do pref $k; done   # back to defaults
 pref debug_dump --ez value true
-# Notifications on the lock screen (e.g. Android's "Set a screen lock" reminder)
-# can sit where the lock-screen checks tap. Snooze them for the run.
-for key in $(A shell cmd notification list | tr -d '
-' | grep -v '^-1|'); do
-  A shell cmd notification snooze --for 3600000 "'$key'" >/dev/null 2>&1
-done
+snooze_all
 sleep 6
 
 read -r W H < <(A shell wm size | tail -1 | sed 's/.*: //; s/x/ /' | tr -d '\r')
@@ -83,6 +100,7 @@ result() { if [ "$2" = ok ]; then echo "PASS  $1"; else echo "FAIL  $1   [$3]"; 
 skip()   { echo "SKIP  $1   [$2]"; }
 # Precondition for lock-screen checks: sleep, wake, and wait for the lock screen.
 lockscreen() {
+  snooze_all
   for _ in 1 2; do
     A shell input keyevent KEYCODE_SLEEP; sleep 2; A shell input keyevent KEYCODE_WAKEUP
     for _ in 1 2 3 4 5; do
@@ -115,7 +133,9 @@ result "home double-tap locks" $r "$S | $L"
 if lockscreen; then
   tap2 $CX $LY
   L=$(log); S=$(wake); [[ "$L" == *"run LOCK on LOCK_SCREEN -> true"* && "$S" != Awake ]] && r=ok || r=no
-  result "lock-screen double-tap turns display off" $r "$S | $L"
+  result "lock-screen double-tap turns display off" $r "$S | $L | $(A logcat -d -s Gestura | cut -c32- | tail -5 | tr '
+' ' ') | $(A shell cmd notification list | tr '
+' ' ')"
 else skip "lock-screen double-tap turns display off" "lock screen never appeared"; fi
 
 if lockscreen && shade_open; then
@@ -141,6 +161,10 @@ A shell cmd statusbar collapse; sleep 1.5
 tap2 $CX $SB
 L=$(log); S=$(wake); [[ "$L" == *"run LOCK on APP -> true"* && "$S" != Awake ]] && r=ok || r=no
 result "status-bar double-tap in an app locks" $r "$S | $L"
+
+# Every other gesture and feature.
+SERIAL=$SERIAL ADB="$ADB" "$(dirname "$0")/gesture-checks.sh" | grep -v ' failed$'
+FAILED=$((FAILED + ${PIPESTATUS[0]}))
 
 C=$(A logcat -d -b crash | grep -c "com.gestura.app")
 [ "$C" = 0 ] && r=ok || r=no; result "no crashes" $r "$C crash lines"

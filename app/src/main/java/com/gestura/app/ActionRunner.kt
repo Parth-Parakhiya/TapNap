@@ -7,6 +7,7 @@ import android.media.AudioManager
 import android.os.PowerManager
 import android.os.SystemClock
 import android.provider.Settings
+import android.util.Log
 import android.view.KeyEvent
 
 /**
@@ -30,12 +31,16 @@ class ActionRunner(
     fun run(choice: ActionChoice, anchor: Side? = null, onResult: (Boolean) -> Unit = {}) {
         val action = choice.action
         if (choice.isNone) return onResult(false)
-        if (!power.isInteractive && !action.worksScreenOff) return onResult(false)
+        val done: (Boolean) -> Unit = { ok ->
+            if (BuildConfig.DEBUG) Log.d("Gestura", "action ${choice.encode()} -> $ok")
+            onResult(ok)
+        }
+        if (!power.isInteractive && !action.worksScreenOff) return done(false)
         if (action == TapAction.LOCK) {
-            service.lock(onResult)
+            service.lock(done)
             return
         }
-        onResult(perform(choice, anchor))
+        done(perform(choice, anchor))
     }
 
     private fun perform(choice: ActionChoice, anchor: Side?): Boolean = when (choice.action) {

@@ -228,6 +228,16 @@ class GesturaService : AccessibilityService(), SharedPreferences.OnSharedPrefere
                 motion?.update(power.isInteractive)
                 refresh()
             }
+            // Debug builds: on-device tests act as if a motion gesture was just detected,
+            // to check everything after detection (actions, pocket protection, lock screen).
+            BuildConfig.DEBUG && key == DEBUG_FIRE -> {
+                val name = prefs?.getString(key, null) ?: return
+                prefs.edit().remove(key).apply()
+                MotionHub.Gesture.entries.firstOrNull { it.name == name }?.let {
+                    log { "debug fire $it" }
+                    onMotion(it)
+                }
+            }
         }
     }
 
@@ -1109,6 +1119,7 @@ class GesturaService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         private val BACK_MOVES = setOf(EdgeMove.SWIPE_IN, EdgeMove.SWIPE_IN_UP, EdgeMove.SWIPE_IN_DOWN)
 
         private const val TAG = "Gestura"
+        private const val DEBUG_FIRE = "debug_fire"
         private const val CONFIRM_DELAY_MS = 150L
         private const val PASS_THROUGH_MS = 600L
         private const val SYSTEM_UI = "com.android.systemui"

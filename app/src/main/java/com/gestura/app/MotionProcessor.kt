@@ -1,0 +1,82 @@
+package com.gestura.app
+
+/**
+ * Turns raw accelerometer and gyroscope samples into gestures, exactly as the phone
+ * does: gravity is filtered out for the movement gestures, and each switched-on
+ * detector sees every sample. Pure Kotlin, so recorded sensor traces can be replayed
+ * through it in unit tests ([MotionHub] feeds it live samples on its sensor thread).
+ */
+class MotionProcessor {
+
+    /** Which detectors run. Set by [MotionHub] from the settings. */
+    data class Enabled(
+        val chop: Boolean = false,
+        val twist: Boolean = false,
+        val backTap: Boolean = false,
+        val shake: Boolean = false,
+        val flip: Boolean = false,
+        /** Put away by turning face down: only with the screen on, and not while testing a gesture. */
+        val putAwayFaceDown: Boolean = false,
+    )
+
+    var enabled = Enabled()
+
+    val gravity = LowPass(GRAVITY_TAU_MS)
+    val chop = ChopDetector()
+    val twist = TwistDetector()
+    val backTap = BackTapDetector()
+    val shake = ShakeDetector()
+    val flip = FlipDetector()
+    val putAway = FlipDetector()
+
+    /** One accelerometer sample (m/s², including gravity) at [t] ms. */
+    fun accel(t: Long, x: Float, y: Float, z: Float, emit: (MotionHub.Gesture) -> Unit) {
+        val e = enabled
+        val g = gravity.update(t, x, y, z)
+        val lx = x - g[0]
+        val ly = y - g[1]
+        val lz = z - g[2]
+        if (e.chop && chop.update(t, lx, ly, lz)) emit(MotionHub.Gesture.CHOP)
+        if (e.shake && shake.update(t, lx, ly, lz)) emit(MotionHub.Gesture.SHAKE)
+        if (e.backTap) {
+            when (backTap.update(t, x, y, z)) {
+                2 -> emit(MotionHub.Gesture.BACK_TAP_2)
+                3 -> emit(MotionHub.Gesture.BACK_TAP_3)
+            }
+        }
+        if (e.flip) {
+            when (flip.update(t, x, y, z)) {
+                FlipDetector.Event.FACE_DOWN -> emit(MotionHub.Gesture.FLIP_DOWN)
+                FlipDetector.Event.FACE_UP -> emit(MotionHub.Gesture.FLIP_UP)
+                FlipDetector.Event.NONE -> Unit
+            }
+        }
+        if (e.putAwayFaceDown && putAway.update(t, x, y, z) == FlipDetector.Event.FACE_DOWN) {
+            emit(MotionHub.Gesture.PUT_AWAY)
+        }
+    }
+
+    /** One gyroscope sample (rad/s) at [t] ms. */
+    fun gyro(t: Long, x: Float, y: Float, z: Float, emit: (MotionHub.Gesture) -> Unit) {
+        val e = enabled
+        if (e.chop) chop.gyro(y)
+        if (e.twist && twist.update(t, x, y, z)) {
+            chop.reset() // the same wrist movement must not also count as a chop
+            emit(MotionHub.Gesture.TWIST)
+        }
+    }
+
+    fun reset() {
+        gravity.reset()
+        chop.reset()
+        twist.reset()
+        backTap.reset()
+        shake.reset()
+        flip.reset()
+        putAway.reset()
+    }
+
+    companion object {
+        const val GRAVITY_TAU_MS = 250f
+    }
+}

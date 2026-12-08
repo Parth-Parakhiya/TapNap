@@ -58,13 +58,13 @@ class MotionHub(
     private val main = Handler(Looper.getMainLooper())
 
     // Detectors (used on the sensor thread).
-    private val gravity = LowPass(GRAVITY_TAU_MS)
-    private val chop = ChopDetector()
-    private val twist = TwistDetector()
-    private val backTap = BackTapDetector()
-    private val shake = ShakeDetector()
-    private val flip = FlipDetector()
-    private val putAway = FlipDetector()
+    private val motion = MotionProcessor()
+    private val chop get() = motion.chop
+    private val twist get() = motion.twist
+    private val backTap get() = motion.backTap
+    private val shake get() = motion.shake
+    private val flip get() = motion.flip
+    private val putAway get() = motion.putAway
     private val wave = WaveDetector()
 
     /** What's switched on right now, decided on the main thread in [update]. */
@@ -130,6 +130,14 @@ class MotionHub(
         }
         applyThresholds(a)
         active = a
+        motion.enabled = MotionProcessor.Enabled(
+            chop = a.chop,
+            twist = a.twist,
+            backTap = a.backTap && a.screenOn,
+            shake = a.shake,
+            flip = a.flip,
+            putAwayFaceDown = a.putAwayFaceDown && a.screenOn && a.testing == null,
+        )
         register(wanted(a))
     }
 
@@ -211,13 +219,7 @@ class MotionHub(
     }
 
     private fun resetDetectors() {
-        gravity.reset()
-        chop.reset()
-        twist.reset()
-        backTap.reset()
-        shake.reset()
-        flip.reset()
-        putAway.reset()
+        motion.reset()
         wave.reset()
     }
 
@@ -274,48 +276,18 @@ class MotionHub(
     private var reported = FloatArray(4)
 
     private fun onAccel(t: Long, x: Float, y: Float, z: Float) {
+        motion.accel(t, x, y, z, ::fire)
         val a = active
-        val g = gravity.update(t, x, y, z)
-        val lx = x - g[0]
-        val ly = y - g[1]
-        val lz = z - g[2]
-        if (a.chop) {
-            if (chop.update(t, lx, ly, lz)) fire(Gesture.CHOP)
-            strength(a, Feature.CHOP, 0, chop.lastStrength)
-        }
-        if (a.shake) {
-            if (shake.update(t, lx, ly, lz)) fire(Gesture.SHAKE)
-            strength(a, Feature.SHAKE, 1, shake.lastStrength)
-        }
-        if (a.backTap && a.screenOn) {
-            when (backTap.update(t, x, y, z)) {
-                2 -> fire(Gesture.BACK_TAP_2)
-                3 -> fire(Gesture.BACK_TAP_3)
-            }
-            strength(a, Feature.BACK_TAP, 2, backTap.lastStrength)
-        }
-        if (a.flip) {
-            when (flip.update(t, x, y, z)) {
-                FlipDetector.Event.FACE_DOWN -> fire(Gesture.FLIP_DOWN)
-                FlipDetector.Event.FACE_UP -> fire(Gesture.FLIP_UP)
-                FlipDetector.Event.NONE -> Unit
-            }
-        }
-        if (a.putAwayFaceDown && a.screenOn && a.testing == null) {
-            if (putAway.update(t, x, y, z) == FlipDetector.Event.FACE_DOWN) fire(Gesture.PUT_AWAY)
-        }
+        if (a.testing == null) return
+        if (a.chop) strength(a, Feature.CHOP, 0, chop.lastStrength)
+        if (a.shake) strength(a, Feature.SHAKE, 1, shake.lastStrength)
+        if (a.backTap && a.screenOn) strength(a, Feature.BACK_TAP, 2, backTap.lastStrength)
     }
 
     private fun onGyro(t: Long, x: Float, y: Float, z: Float) {
+        motion.gyro(t, x, y, z, ::fire)
         val a = active
-        if (a.chop) chop.gyro(y)
-        if (a.twist) {
-            if (twist.update(t, x, y, z)) {
-                chop.reset() // the same wrist movement must not also count as a chop
-                fire(Gesture.TWIST)
-            }
-            strength(a, Feature.TWIST, 3, twist.lastStrength)
-        }
+        if (a.twist && a.testing != null) strength(a, Feature.TWIST, 3, twist.lastStrength)
     }
 
     private val pocketLock = Runnable {
@@ -396,7 +368,6 @@ class MotionHub(
 
     companion object {
         const val DEBUG_RECORD = "debug_record_sensors"
-        private const val GRAVITY_TAU_MS = 250f
         private const val BACK_TAP_RATE_US = 2_500        // 400 Hz: knocks are only a few ms long
         private const val MOTION_RATE_US = 10_000         // 100 Hz
         private const val SLOW_RATE_US = 50_000           // 20 Hz
