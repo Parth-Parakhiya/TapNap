@@ -48,7 +48,7 @@
     <string name="hud_brightness">Luminosité %1$d%%</string>
     <string name="hud_adaptive_off">Luminosité adaptative désactivée</string>
     <string name="hud_adaptive_on">La luminosité adaptative est activée</string>
-    <string name="hud_needs_access">Ouvrez TapNap pour autoriser l\'accès d\'abord</string>
+    <string name="hud_needs_access">Ouvrez Gestura pour autoriser l\'accès d\'abord</string>
     <string name="hud_app_missing">Cette app n\'est plus installée</string>
     <string name="hud_flashlight_off_soon">La lampe s\'éteindra dans %1$d min</string>
     <string name="gestures_section_taps">Appuis</string>
@@ -111,20 +111,20 @@
     <string name="g_lock_screen">Sur l\'écran de verrouillage</string>
     <string name="g_lock_screen_sub">Fonctionne aussi quand le téléphone est verrouillé</string>
     <string name="g_try">Essayer</string>
-    <string name="g_try_sub">Tant que cette page est ouverte, TapNap indique seulement qu\'il a remarqué le geste. Rien d\'autre ne s\'exécute.</string>
+    <string name="g_try_sub">Tant que cette page est ouverte, Gestura indique seulement qu\'il a remarqué le geste. Rien d\'autre ne s\'exécute.</string>
     <string name="g_try_idle">Faites le geste maintenant</string>
     <string name="g_try_hit">Détecté !</string>
     <string name="g_try_strength">Dernier mouvement : %1$d%% de ce qu\'il faut</string>
-    <string name="g_try_off">Activez TapNap pour essayer les gestes</string>
+    <string name="g_try_off">Activez Gestura pour essayer les gestes</string>
     <string name="g_seconds">%1$s s</string>
     <string name="g_no_sensor">Votre téléphone n\'a pas le capteur nécessaire à ce geste.</string>
     <string name="g_no_screen_off">Votre téléphone ne peut pas utiliser ce geste écran éteint.</string>
     <string name="g_builtin_quick_tap">Votre Pixel intègre Appui rapide (Paramètres → Système → Gestes). S\'il est activé, désactivez l\'un des deux pour qu\'un appui ne lance pas deux actions.</string>
     <string name="g_builtin_flip">Votre Pixel intègre Retourner pour Chut. S\'il est activé, utilisez l\'un ou l\'autre.</string>
     <string name="g_permission_dnd_title">Autoriser l\'accès à Ne pas déranger</string>
-    <string name="g_permission_dnd_body">TapNap en a besoin pour activer et désactiver Ne pas déranger.</string>
+    <string name="g_permission_dnd_body">Gestura en a besoin pour activer et désactiver Ne pas déranger.</string>
     <string name="g_permission_write_title">Autoriser la modification des paramètres système</string>
-    <string name="g_permission_write_body">TapNap en a besoin pour changer la luminosité et la rotation auto.</string>
+    <string name="g_permission_write_body">Gestura en a besoin pour changer la luminosité et la rotation auto.</string>
     <string name="g_permission_button">Autoriser</string>
     <string name="torch_section">Lampe de poche</string>
     <string name="torch_level">Intensité de la lampe</string>
@@ -196,7 +196,7 @@
     <string name="bubble_size">Taille</string>
     <string name="bubble_idle">Opacité au repos</string>
     <string name="bubble_lock_screen">Afficher sur l\'écran de verrouillage</string>
-    <string name="bubble_label">Bouton flottant TapNap</string>
+    <string name="bubble_label">Bouton flottant Gestura</string>
     <string name="panel_items">Raccourcis</string>
     <string name="panel_add_app">Ajouter une app</string>
     <string name="panel_add_action">Ajouter une action</string>
@@ -209,7 +209,7 @@
     <string name="panel_empty">Aucun raccourci pour l\'instant</string>
     <string name="panel_recent">Récentes</string>
     <string name="panel_recents">Afficher les applis récentes</string>
-    <string name="panel_recents_sub">D\'après les applis que vous ouvrez. Reste uniquement sur ce téléphone.</string>
+    <string name="panel_recents_sub">Retient les dernières applis ouvertes, uniquement sur ce téléphone. La désactiver efface la liste.</string>
     <string name="panel_edit">Modifier</string>
     <string name="panel_preview">Ouvrir le panneau</string>
     <string name="brightness_adaptive">Désactiver la luminosité adaptative en glissant</string>
@@ -217,5 +217,6 @@
     <string name="brightness_speed">Vitesse de glissement</string>
     <string name="brightness_speed_slow">Plus précis</string>
     <string name="brightness_speed_fast">Plus rapide</string>
-    <string name="disclosure_gestures">Si vous activez des gestes supplémentaires, TapNap lit aussi les capteurs de mouvement et de proximité pour les reconnaître, surveille les boutons de volume tant que « Maintenir un bouton de volume » est activé, et affiche ses poignées, son bouton flottant et son panneau au-dessus des autres apps. Les mesures des capteurs sont utilisées sur le moment et ne sont jamais enregistrées ni envoyées.</string>
+    <string name="disclosure_gestures">Si vous activez des gestes supplémentaires, Gestura lit aussi les capteurs de mouvement et de proximité pour les reconnaître, surveille les boutons de volume tant que « Maintenir un bouton de volume » est activé, et affiche ses poignées, son bouton flottant et son panneau au-dessus des autres apps. Les mesures des capteurs sont utilisées sur le moment et ne sont jamais enregistrées ni envoyées.</string>
+    <string name="disclosure_recents">Si vous activez « Afficher les applis récentes » dans le panneau de raccourcis, Gestura garde aussi la liste des dernières applis ouvertes, uniquement sur ce téléphone, pour les y afficher. La désactiver efface la liste.</string>
 </resources>

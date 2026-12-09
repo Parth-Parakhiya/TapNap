@@ -83,14 +83,14 @@ They add to the declaration above. Suggested extra text:
 
 - **Core functionality:**
   > Optional gestures, each off by default: motion gestures (chop, twist, back tap, shake, flip, put away) read the accelerometer, gyroscope and proximity sensor; edge handles, a floating button and a shortcuts panel are accessibility overlays (TYPE_ACCESSIBILITY_OVERLAY) that run actions the user picks; "hold a volume key" uses FLAG_REQUEST_FILTER_KEY_EVENTS, requested at runtime only while that setting is on, to tell a hold from a press. Short presses are replayed as normal volume changes, and only volume up and down are examined.
-- **Data accessed:** adds sensor values (used in the moment, never stored), volume key events (only while the setting is on), and whether media is playing.
+- **Data accessed:** adds sensor values (used in the moment, never stored), volume key events (only while the setting is on), and whether media is playing. If the user turns on "Show recent apps" in the shortcuts panel settings (off by default, explained in the in-app disclosure), the package names of the last 12 foreground apps, taken from window state events, are kept in the app's private storage to show them in the panel. The list never leaves the device, is excluded from backup, and is deleted when the setting is turned off.
 - **Gestures:** `canPerformGestures` is also used to pass a tap on an edge handle through to the app underneath.
 - **Permissions to explain:** `ACCESS_NOTIFICATION_POLICY` (flip to silence, Do Not Disturb action), `WRITE_SETTINGS` (brightness slide, auto-rotate action), `HIGH_SAMPLING_RATE_SENSORS` (back tap).
 - **Video:** also show an edge swipe, the floating button and one motion gesture.
 
 ### Data safety
 
-- **Does your app collect or share any of the required user data types?** No.
+- **Does your app collect or share any of the required user data types?** No. Play counts data as "collected" only when it leaves the device; the optional recent-apps list (package names of recently opened apps) is processed only on the phone and excluded from backup, so it isn't collected. Mention it in the accessibility declaration (above) instead.
 - **Is all user data encrypted in transit?** Not applicable (no data is transmitted).
 - **Can users request data deletion?** Not applicable (no data is collected).
 

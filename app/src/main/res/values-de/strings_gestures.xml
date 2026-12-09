@@ -48,7 +48,7 @@
     <string name="hud_brightness">Helligkeit %1$d%%</string>
     <string name="hud_adaptive_off">Automatische Helligkeit ausgeschaltet</string>
     <string name="hud_adaptive_on">Automatische Helligkeit ist an</string>
-    <string name="hud_needs_access">Öffne zuerst TapNap, um den Zugriff zu erlauben</string>
+    <string name="hud_needs_access">Öffne zuerst Gestura, um den Zugriff zu erlauben</string>
     <string name="hud_app_missing">Diese App ist nicht mehr installiert</string>
     <string name="hud_flashlight_off_soon">Taschenlampe geht in %1$d Min. aus</string>
     <string name="gestures_section_taps">Tippen</string>
@@ -111,20 +111,20 @@
     <string name="g_lock_screen">Auf dem Sperrbildschirm</string>
     <string name="g_lock_screen_sub">Funktioniert auch, wenn dein Smartphone gesperrt ist</string>
     <string name="g_try">Ausprobieren</string>
-    <string name="g_try_sub">Solange diese Seite offen ist, zeigt TapNap nur an, dass es die Geste erkannt hat. Sonst passiert nichts.</string>
+    <string name="g_try_sub">Solange diese Seite offen ist, zeigt Gestura nur an, dass es die Geste erkannt hat. Sonst passiert nichts.</string>
     <string name="g_try_idle">Mach jetzt die Geste</string>
     <string name="g_try_hit">Erkannt!</string>
     <string name="g_try_strength">Letzte Bewegung: %1$d%% des Nötigen</string>
-    <string name="g_try_off">Schalte TapNap ein, um Gesten auszuprobieren</string>
+    <string name="g_try_off">Schalte Gestura ein, um Gesten auszuprobieren</string>
     <string name="g_seconds">%1$s s</string>
     <string name="g_no_sensor">Dein Smartphone hat den Sensor nicht, den diese Geste braucht.</string>
     <string name="g_no_screen_off">Dein Smartphone kann diese Geste bei ausgeschaltetem Display nicht nutzen.</string>
     <string name="g_builtin_quick_tap">Dein Pixel hat „Schnelles Tippen“ eingebaut (Einstellungen → System → Gesten). Wenn es an ist, schalte eins von beiden aus, damit ein Tippen nicht zwei Aktionen auslöst.</string>
     <string name="g_builtin_flip">Dein Pixel hat „Umdrehen für Stumm“ eingebaut. Wenn es an ist, nutze nur eins von beiden.</string>
     <string name="g_permission_dnd_title">Zugriff auf „Bitte nicht stören“ erlauben</string>
-    <string name="g_permission_dnd_body">TapNap braucht das, um „Bitte nicht stören“ ein- und auszuschalten.</string>
+    <string name="g_permission_dnd_body">Gestura braucht das, um „Bitte nicht stören“ ein- und auszuschalten.</string>
     <string name="g_permission_write_title">Ändern von Systemeinstellungen erlauben</string>
-    <string name="g_permission_write_body">TapNap braucht das, um Helligkeit und automatisches Drehen zu ändern.</string>
+    <string name="g_permission_write_body">Gestura braucht das, um Helligkeit und automatisches Drehen zu ändern.</string>
     <string name="g_permission_button">Erlauben</string>
     <string name="torch_section">Taschenlampe</string>
     <string name="torch_level">Helligkeit der Taschenlampe</string>
@@ -195,7 +195,7 @@
     <string name="bubble_size">Größe</string>
     <string name="bubble_idle">Deckkraft, wenn nicht verwendet</string>
     <string name="bubble_lock_screen">Auf dem Sperrbildschirm zeigen</string>
-    <string name="bubble_label">Schwebende Taste von TapNap</string>
+    <string name="bubble_label">Schwebende Taste von Gestura</string>
     <string name="panel_items">Verknüpfungen</string>
     <string name="panel_add_app">App hinzufügen</string>
     <string name="panel_add_action">Aktion hinzufügen</string>
@@ -208,7 +208,7 @@
     <string name="panel_empty">Noch keine Verknüpfungen</string>
     <string name="panel_recent">Zuletzt verwendet</string>
     <string name="panel_recents">Zuletzt verwendete Apps zeigen</string>
-    <string name="panel_recents_sub">Aus den Apps, die du öffnest. Bleibt nur auf diesem Smartphone.</string>
+    <string name="panel_recents_sub">Merkt sich die zuletzt geöffneten Apps, nur auf diesem Smartphone. Beim Ausschalten wird die Liste gelöscht.</string>
     <string name="panel_edit">Bearbeiten</string>
     <string name="panel_preview">Leiste öffnen</string>
     <string name="brightness_adaptive">Automatische Helligkeit beim Wischen ausschalten</string>
@@ -216,5 +216,6 @@
     <string name="brightness_speed">Wischgeschwindigkeit</string>
     <string name="brightness_speed_slow">Feiner</string>
     <string name="brightness_speed_fast">Schneller</string>
-    <string name="disclosure_gestures">Wenn du weitere Gesten einschaltest, liest TapNap außerdem die Bewegungs- und Näherungssensoren, beobachtet die Lautstärketasten, solange „Lautstärketaste halten“ an ist, und zeigt Griffe, die schwebende Taste und die Leiste über anderen Apps. Sensorwerte werden sofort verwendet und nie gespeichert oder gesendet.</string>
+    <string name="disclosure_gestures">Wenn du weitere Gesten einschaltest, liest Gestura außerdem die Bewegungs- und Näherungssensoren, beobachtet die Lautstärketasten, solange „Lautstärketaste halten“ an ist, und zeigt Griffe, die schwebende Taste und die Leiste über anderen Apps. Sensorwerte werden sofort verwendet und nie gespeichert oder gesendet.</string>
+    <string name="disclosure_recents">Wenn du in der Verknüpfungsleiste „Zuletzt verwendete Apps zeigen“ einschaltest, merkt sich Gestura außerdem die zuletzt geöffneten Apps, nur auf diesem Smartphone, um sie dort anzuzeigen. Beim Ausschalten wird die Liste gelöscht.</string>
 </resources>

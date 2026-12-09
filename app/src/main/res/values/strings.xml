@@ -106,7 +106,7 @@
     <string name="disclosure_intro">Gestura uses Android\'s Accessibility Service API. This is the only way Android lets an app notice double-taps on your home screen and lock your phone.</string>
     <string name="disclosure_uses">With this permission, Gestura checks which screen is in front (home screen, lock screen or another app), notices when your finger touches the screen, and sees whether a touch was a tap or a swipe. It then runs the action you chose, such as locking the screen.</string>
     <string name="disclosure_apps">If you turn on the status-bar double-tap, Gestura also checks which app is open, so it can skip apps you exclude, and passes single status-bar taps through to the app.</string>
-    <string name="disclosure_never">Gestura does not read text on your screen. It does not collect, store or share any personal data, and it has no internet access.</string>
+    <string name="disclosure_never">Gestura does not read text on your screen. Nothing it sees leaves your phone: it has no internet access, and it doesn\'t collect, share or sell personal data.</string>
     <string name="disclosure_agree">Agree and continue</string>
     <string name="disclosure_decline">Not now</string>
 

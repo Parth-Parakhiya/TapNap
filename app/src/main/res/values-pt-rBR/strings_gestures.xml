@@ -48,7 +48,7 @@
     <string name="hud_brightness">Brilho %1$d%%</string>
     <string name="hud_adaptive_off">Brilho adaptável desativado</string>
     <string name="hud_adaptive_on">O brilho adaptável está ativado</string>
-    <string name="hud_needs_access">Abra o TapNap para permitir o acesso primeiro</string>
+    <string name="hud_needs_access">Abra o Gestura para permitir o acesso primeiro</string>
     <string name="hud_app_missing">Esse app não está mais instalado</string>
     <string name="hud_flashlight_off_soon">A lanterna desliga em %1$d min</string>
     <string name="gestures_section_taps">Toques</string>
@@ -111,20 +111,20 @@
     <string name="g_lock_screen">Na tela de bloqueio</string>
     <string name="g_lock_screen_sub">Também funciona com o smartphone bloqueado</string>
     <string name="g_try">Experimente</string>
-    <string name="g_try_sub">Enquanto esta página estiver aberta, o TapNap só mostra que percebeu o gesto. Nada mais é executado.</string>
+    <string name="g_try_sub">Enquanto esta página estiver aberta, o Gestura só mostra que percebeu o gesto. Nada mais é executado.</string>
     <string name="g_try_idle">Faça o gesto agora</string>
     <string name="g_try_hit">Detectado!</string>
     <string name="g_try_strength">Último movimento: %1$d%% do necessário</string>
-    <string name="g_try_off">Ative o TapNap para experimentar gestos</string>
+    <string name="g_try_off">Ative o Gestura para experimentar gestos</string>
     <string name="g_seconds">%1$s s</string>
     <string name="g_no_sensor">Seu smartphone não tem o sensor que este gesto precisa.</string>
     <string name="g_no_screen_off">Seu smartphone não consegue usar este gesto com a tela desligada.</string>
     <string name="g_builtin_quick_tap">Seu Pixel já tem o Toque rápido (Configurações → Sistema → Gestos). Se estiver ativado, desative um dos dois para que um toque não execute duas ações.</string>
     <string name="g_builtin_flip">Seu Pixel já tem o Virar para silenciar. Se estiver ativado, use um ou outro.</string>
     <string name="g_permission_dnd_title">Permitir acesso ao Não perturbe</string>
-    <string name="g_permission_dnd_body">O TapNap precisa disso para ativar e desativar o Não perturbe.</string>
+    <string name="g_permission_dnd_body">O Gestura precisa disso para ativar e desativar o Não perturbe.</string>
     <string name="g_permission_write_title">Permitir mudar configurações do sistema</string>
-    <string name="g_permission_write_body">O TapNap precisa disso para mudar o brilho e o giro automático.</string>
+    <string name="g_permission_write_body">O Gestura precisa disso para mudar o brilho e o giro automático.</string>
     <string name="g_permission_button">Permitir</string>
     <string name="torch_section">Lanterna</string>
     <string name="torch_level">Brilho da lanterna</string>
@@ -196,7 +196,7 @@
     <string name="bubble_size">Tamanho</string>
     <string name="bubble_idle">Opacidade quando não está em uso</string>
     <string name="bubble_lock_screen">Mostrar na tela de bloqueio</string>
-    <string name="bubble_label">Botão flutuante do TapNap</string>
+    <string name="bubble_label">Botão flutuante do Gestura</string>
     <string name="panel_items">Atalhos</string>
     <string name="panel_add_app">Adicionar app</string>
     <string name="panel_add_action">Adicionar ação</string>
@@ -209,7 +209,7 @@
     <string name="panel_empty">Ainda não há atalhos</string>
     <string name="panel_recent">Recentes</string>
     <string name="panel_recents">Mostrar apps recentes</string>
-    <string name="panel_recents_sub">Com base nos apps que você abre. Fica só neste smartphone.</string>
+    <string name="panel_recents_sub">Lembra os últimos apps abertos, só neste smartphone. Ao desativar, a lista é apagada.</string>
     <string name="panel_edit">Editar</string>
     <string name="panel_preview">Abrir o painel</string>
     <string name="brightness_adaptive">Desativar o brilho adaptável ao deslizar</string>
@@ -217,5 +217,6 @@
     <string name="brightness_speed">Velocidade do deslize</string>
     <string name="brightness_speed_slow">Mais preciso</string>
     <string name="brightness_speed_fast">Mais rápido</string>
-    <string name="disclosure_gestures">Se você ativar gestos extras, o TapNap também lê os sensores de movimento e de proximidade para reconhecê-los, observa os botões de volume enquanto “Segurar um botão de volume” estiver ativado e mostra as alças, o botão flutuante e o painel sobre outros apps. As leituras dos sensores são usadas na hora e nunca são salvas nem enviadas.</string>
+    <string name="disclosure_gestures">Se você ativar gestos extras, o Gestura também lê os sensores de movimento e de proximidade para reconhecê-los, observa os botões de volume enquanto “Segurar um botão de volume” estiver ativado e mostra as alças, o botão flutuante e o painel sobre outros apps. As leituras dos sensores são usadas na hora e nunca são salvas nem enviadas.</string>
+    <string name="disclosure_recents">Se você ativar “Mostrar apps recentes” no painel de atalhos, o Gestura também guarda uma lista dos últimos apps abertos, só neste smartphone, para mostrá-los ali. Ao desativar, a lista é apagada.</string>
 </resources>

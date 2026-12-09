@@ -48,7 +48,7 @@
     <string name="hud_brightness">明るさ %1$d%%</string>
     <string name="hud_adaptive_off">明るさの自動調節をオフにしました</string>
     <string name="hud_adaptive_on">明るさの自動調節がオンになっています</string>
-    <string name="hud_needs_access">先に TapNap を開いてアクセスを許可してください</string>
+    <string name="hud_needs_access">先に Gestura を開いてアクセスを許可してください</string>
     <string name="hud_app_missing">そのアプリはインストールされていません</string>
     <string name="hud_flashlight_off_soon">ライトは %1$d 分後にオフになります</string>
     <string name="gestures_section_taps">タップ</string>
@@ -111,11 +111,11 @@
     <string name="g_lock_screen">ロック画面で使用</string>
     <string name="g_lock_screen_sub">スマートフォンがロックされているときも動作します</string>
     <string name="g_try">試してみる</string>
-    <string name="g_try_sub">このページを開いている間、TapNap はジェスチャーを認識したことを表示するだけで、他の操作は実行しません。</string>
+    <string name="g_try_sub">このページを開いている間、Gestura はジェスチャーを認識したことを表示するだけで、他の操作は実行しません。</string>
     <string name="g_try_idle">ジェスチャーを行ってください</string>
     <string name="g_try_hit">認識しました</string>
     <string name="g_try_strength">直前の動き: 必要な強さの %1$d%%</string>
-    <string name="g_try_off">ジェスチャーを試すには TapNap をオンにしてください</string>
+    <string name="g_try_off">ジェスチャーを試すには Gestura をオンにしてください</string>
     <string name="g_seconds">%1$s 秒</string>
     <string name="g_no_sensor">お使いのスマートフォンには、このジェスチャーに必要なセンサーがありません。</string>
     <string name="g_no_screen_off">お使いのスマートフォンでは、画面オフでこのジェスチャーを使えません。</string>
@@ -194,7 +194,7 @@
     <string name="bubble_size">サイズ</string>
     <string name="bubble_idle">未使用時の不透明度</string>
     <string name="bubble_lock_screen">ロック画面に表示</string>
-    <string name="bubble_label">TapNap フローティング ボタン</string>
+    <string name="bubble_label">Gestura フローティング ボタン</string>
     <string name="panel_items">ショートカット</string>
     <string name="panel_add_app">アプリを追加</string>
     <string name="panel_add_action">操作を追加</string>
@@ -207,7 +207,7 @@
     <string name="panel_empty">ショートカットはまだありません</string>
     <string name="panel_recent">最近</string>
     <string name="panel_recents">最近使ったアプリを表示</string>
-    <string name="panel_recents_sub">開いたアプリから学習します。このスマートフォン内にのみ保存されます。</string>
+    <string name="panel_recents_sub">最近開いたアプリをこのスマートフォン内にのみ記録します。オフにすると一覧は削除されます。</string>
     <string name="panel_edit">編集</string>
     <string name="panel_preview">パネルを開く</string>
     <string name="brightness_adaptive">スライド時に明るさの自動調節をオフにする</string>
@@ -215,5 +215,6 @@
     <string name="brightness_speed">スライドの速さ</string>
     <string name="brightness_speed_slow">細かく調整</string>
     <string name="brightness_speed_fast">すばやく調整</string>
-    <string name="disclosure_gestures">追加のジェスチャーをオンにすると、TapNap はそれを認識するためにモーション センサーと近接センサーも読み取り、「音量ボタンの長押し」がオンの間は音量ボタンを監視し、ハンドル、フローティング ボタン、パネルを他のアプリの上に表示します。センサーの値はその場でのみ使われ、保存や送信されることはありません。</string>
+    <string name="disclosure_gestures">追加のジェスチャーをオンにすると、Gestura はそれを認識するためにモーション センサーと近接センサーも読み取り、「音量ボタンの長押し」がオンの間は音量ボタンを監視し、ハンドル、フローティング ボタン、パネルを他のアプリの上に表示します。センサーの値はその場でのみ使われ、保存や送信されることはありません。</string>
+    <string name="disclosure_recents">ショートカット パネルで「最近使ったアプリを表示」をオンにすると、そこに表示するために、最近開いたアプリの一覧もこのスマートフォン内にのみ保存します。オフにすると一覧は削除されます。</string>
 </resources>

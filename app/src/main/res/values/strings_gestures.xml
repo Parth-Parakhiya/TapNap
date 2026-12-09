@@ -237,7 +237,7 @@
     <string name="panel_empty">No shortcuts yet</string>
     <string name="panel_recent">Recent</string>
     <string name="panel_recents">Show recent apps</string>
-    <string name="panel_recents_sub">Learned from the apps you open. Kept on this phone only.</string>
+    <string name="panel_recents_sub">Remembers the last apps you opened, on this phone only. Turning this off deletes the list.</string>
     <string name="panel_edit">Edit</string>
     <string name="panel_preview">Open the panel</string>
 
@@ -250,4 +250,5 @@
 
     <!-- Disclosure addition -->
     <string name="disclosure_gestures">If you turn on extra gestures, Gestura also reads the motion and proximity sensors to recognise them, watches the volume keys while “Hold a volume key” is on, and shows its handles, floating button and panel over other apps. Sensor readings are used on the spot and never saved or sent.</string>
+    <string name="disclosure_recents">If you turn on “Show recent apps” in the shortcuts panel, Gestura also keeps a list of the last apps you opened, only on this phone, to show them there. Turning it off deletes the list.</string>
 </resources>

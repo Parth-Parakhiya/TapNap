@@ -99,14 +99,14 @@
     <string name="more_lock_sub">Bloqueia o smartphone agora</string>
     <string name="more_lock_btn">Bloquear</string>
 
-    <string name="privacy_note">O TapNap só verifica qual tela ou app está aparecendo e se um toque foi um toque ou um deslize, além dos sensores de movimento e dos botões de volume para os gestos que você ativar. Ele nunca lê, salva nem envia nada da sua tela e não tem acesso à internet.</string>
+    <string name="privacy_note">O Gestura só verifica qual tela ou app está aparecendo e se um toque foi um toque ou um deslize, além dos sensores de movimento e dos botões de volume para os gestos que você ativar. Ele nunca lê, salva nem envia nada da sua tela e não tem acesso à internet.</string>
 
     <!-- Accessibility disclosure -->
     <string name="disclosure_title">Antes de ativar o Gestura</string>
     <string name="disclosure_intro">O Gestura usa a API do serviço de acessibilidade do Android. Essa é a única forma que o Android oferece para um app detectar toques duplos na tela inicial e bloquear o smartphone.</string>
     <string name="disclosure_uses">Com essa permissão, o Gestura verifica qual tela está em primeiro plano (tela inicial, tela de bloqueio ou outro app), percebe quando seu dedo toca a tela e se foi um toque ou um deslize. Depois, executa a ação que você escolheu, como bloquear a tela.</string>
     <string name="disclosure_apps">Se você ativar o toque duplo na barra de status, o Gestura também verifica qual app está aberto, para ignorar os apps excluídos, e repassa toques simples na barra de status para o app.</string>
-    <string name="disclosure_never">O Gestura não lê textos da sua tela. Ele não coleta, armazena nem compartilha dados pessoais e não tem acesso à internet.</string>
+    <string name="disclosure_never">O Gestura não lê textos da sua tela. Nada do que ele vê sai do seu smartphone: ele não tem acesso à internet e não coleta, compartilha nem vende dados pessoais.</string>
     <string name="disclosure_agree">Concordar e continuar</string>
     <string name="disclosure_decline">Agora não</string>
 
@@ -135,7 +135,7 @@
 
     <!-- System surfaces -->
     <string name="tile_label">Bloquear tela</string>
-    <string name="accessibility_description">Permite que o TapNap bloqueie a tela quando você toca duas vezes na tela inicial, desligue a tela quando você toca duas vezes na tela de bloqueio e execute qualquer outra ação que você escolher. Se você ativar o toque duplo na barra de status, o TapNap também verifica qual app está aberto para pular os apps excluídos. O TapNap só verifica qual tela ou app está aparecendo e se um toque foi um toque ou um deslize. Os gestos extras que você ativar também usam os sensores de movimento e de proximidade, podem observar os botões de volume e mostram alças, um botão flutuante ou um painel sobre os apps. O TapNap nunca lê, salva nem envia nada da sua tela.</string>
+    <string name="accessibility_description">Permite que o Gestura bloqueie a tela quando você toca duas vezes na tela inicial, desligue a tela quando você toca duas vezes na tela de bloqueio e execute qualquer outra ação que você escolher. Se você ativar o toque duplo na barra de status, o Gestura também verifica qual app está aberto para pular os apps excluídos. O Gestura só verifica qual tela ou app está aparecendo e se um toque foi um toque ou um deslize. Os gestos extras que você ativar também usam os sensores de movimento e de proximidade, podem observar os botões de volume e mostram alças, um botão flutuante ou um painel sobre os apps. O Gestura nunca lê, salva nem envia nada da sua tela.</string>
     <string name="toast_enable_service">Gestura: primeiro ative o serviço nas configurações de acessibilidade</string>
 
     <!-- Feedback and TalkBack -->

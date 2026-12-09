@@ -97,14 +97,14 @@
     <string name="more_lock_sub">Sperrt dein Smartphone sofort</string>
     <string name="more_lock_btn">Sperren</string>
 
-    <string name="privacy_note">TapNap prüft nur, welcher Bildschirm oder welche App angezeigt wird und ob eine Berührung ein Tippen oder Wischen war, sowie die Bewegungssensoren und Lautstärketasten für Gesten, die du einschaltest. Es liest, speichert oder sendet nie etwas von deinem Bildschirm und hat keinen Internetzugriff.</string>
+    <string name="privacy_note">Gestura prüft nur, welcher Bildschirm oder welche App angezeigt wird und ob eine Berührung ein Tippen oder Wischen war, sowie die Bewegungssensoren und Lautstärketasten für Gesten, die du einschaltest. Es liest, speichert oder sendet nie etwas von deinem Bildschirm und hat keinen Internetzugriff.</string>
 
     <!-- Accessibility disclosure -->
     <string name="disclosure_title">Bevor du Gestura aktivierst</string>
     <string name="disclosure_intro">Gestura nutzt die Bedienungshilfen-API von Android. Nur so kann eine App Doppeltipps auf dem Startbildschirm erkennen und das Smartphone sperren.</string>
     <string name="disclosure_uses">Mit dieser Berechtigung prüft Gestura, welcher Bildschirm im Vordergrund ist (Startbildschirm, Sperrbildschirm oder eine andere App), erkennt, wenn dein Finger das Display berührt, und ob es ein Tippen oder Wischen war. Danach führt es die von dir gewählte Aktion aus, zum Beispiel das Sperren des Bildschirms.</string>
     <string name="disclosure_apps">Wenn du Doppeltippen auf die Statusleiste aktivierst, prüft Gestura außerdem, welche App geöffnet ist, um ausgenommene Apps zu überspringen, und leitet einzelne Tipps auf die Statusleiste an die App weiter.</string>
-    <string name="disclosure_never">Gestura liest keinen Text auf deinem Bildschirm. Es erhebt, speichert und teilt keine personenbezogenen Daten und hat keinen Internetzugriff.</string>
+    <string name="disclosure_never">Gestura liest keinen Text auf deinem Bildschirm. Nichts davon verlässt dein Smartphone: Es hat keinen Internetzugriff und erhebt, teilt oder verkauft keine personenbezogenen Daten.</string>
     <string name="disclosure_agree">Zustimmen und weiter</string>
     <string name="disclosure_decline">Nicht jetzt</string>
 
@@ -133,7 +133,7 @@
 
     <!-- System surfaces -->
     <string name="tile_label">Bildschirm sperren</string>
-    <string name="accessibility_description">Damit kann TapNap den Bildschirm sperren, wenn du zweimal auf den Startbildschirm tippst, das Display ausschalten, wenn du zweimal auf den Sperrbildschirm tippst, und jede andere gewählte Aktion ausführen. Wenn du das Doppeltippen auf die Statusleiste einschaltest, prüft TapNap auch, welche App offen ist, um ausgeschlossene Apps zu überspringen. TapNap prüft nur, welcher Bildschirm oder welche App angezeigt wird und ob eine Berührung ein Tippen oder Wischen war. Weitere Gesten, die du einschaltest, nutzen auch die Bewegungs- und Näherungssensoren, können die Lautstärketasten beobachten und zeigen Griffe, eine schwebende Taste oder eine Leiste über Apps. TapNap liest, speichert oder sendet nie etwas von deinem Bildschirm.</string>
+    <string name="accessibility_description">Damit kann Gestura den Bildschirm sperren, wenn du zweimal auf den Startbildschirm tippst, das Display ausschalten, wenn du zweimal auf den Sperrbildschirm tippst, und jede andere gewählte Aktion ausführen. Wenn du das Doppeltippen auf die Statusleiste einschaltest, prüft Gestura auch, welche App offen ist, um ausgeschlossene Apps zu überspringen. Gestura prüft nur, welcher Bildschirm oder welche App angezeigt wird und ob eine Berührung ein Tippen oder Wischen war. Weitere Gesten, die du einschaltest, nutzen auch die Bewegungs- und Näherungssensoren, können die Lautstärketasten beobachten und zeigen Griffe, eine schwebende Taste oder eine Leiste über Apps. Gestura liest, speichert oder sendet nie etwas von deinem Bildschirm.</string>
     <string name="toast_enable_service">Gestura: Aktiviere zuerst den Dienst in den Bedienungshilfen</string>
 
     <!-- Feedback and TalkBack -->

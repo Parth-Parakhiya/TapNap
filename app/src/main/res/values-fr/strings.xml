@@ -99,14 +99,14 @@
     <string name="more_lock_sub">Verrouille le téléphone immédiatement</string>
     <string name="more_lock_btn">Verrouiller</string>
 
-    <string name="privacy_note">TapNap vérifie seulement quel écran ou quelle app est affiché et si un contact était un appui ou un balayage, ainsi que les capteurs de mouvement et les boutons de volume pour les gestes que vous activez. Il ne lit, n\'enregistre et n\'envoie jamais rien de votre écran, et n\'a pas accès à Internet.</string>
+    <string name="privacy_note">Gestura vérifie seulement quel écran ou quelle app est affiché et si un contact était un appui ou un balayage, ainsi que les capteurs de mouvement et les boutons de volume pour les gestes que vous activez. Il ne lit, n\'enregistre et n\'envoie jamais rien de votre écran, et n\'a pas accès à Internet.</string>
 
     <!-- Accessibility disclosure -->
     <string name="disclosure_title">Avant d\'activer Gestura</string>
     <string name="disclosure_intro">Gestura utilise l\'API du service d\'accessibilité d\'Android. C\'est le seul moyen, sur Android, pour qu\'une app détecte un double appui sur l\'écran d\'accueil et verrouille le téléphone.</string>
     <string name="disclosure_uses">Avec cette autorisation, Gestura vérifie quel écran est au premier plan (écran d\'accueil, écran de verrouillage ou une autre app), détecte quand votre doigt touche l\'écran et s\'il s\'agissait d\'un appui ou d\'un balayage. Il exécute ensuite l\'action choisie, par exemple verrouiller l\'écran.</string>
     <string name="disclosure_apps">Si vous activez le double appui sur la barre d\'état, Gestura vérifie aussi quelle app est ouverte, afin d\'ignorer les apps exclues, et transmet les appuis simples sur la barre d\'état à l\'app.</string>
-    <string name="disclosure_never">Gestura ne lit pas le texte affiché à l\'écran. Il ne collecte, ne stocke et ne partage aucune donnée personnelle, et n\'a pas accès à Internet.</string>
+    <string name="disclosure_never">Gestura ne lit pas le texte affiché à l\'écran. Rien de ce qu\'il voit ne quitte votre téléphone : il n\'a pas accès à Internet et ne collecte, ne partage ni ne vend aucune donnée personnelle.</string>
     <string name="disclosure_agree">Accepter et continuer</string>
     <string name="disclosure_decline">Pas maintenant</string>
 
@@ -135,7 +135,7 @@
 
     <!-- System surfaces -->
     <string name="tile_label">Verrouiller l\'écran</string>
-    <string name="accessibility_description">Permet à TapNap de verrouiller l\'écran quand vous appuyez deux fois sur l\'écran d\'accueil, d\'éteindre l\'écran quand vous appuyez deux fois sur l\'écran de verrouillage, et d\'exécuter toute autre action choisie. Si vous activez le double appui sur la barre d\'état, TapNap vérifie aussi quelle app est ouverte pour ignorer les apps exclues. TapNap vérifie seulement quel écran ou quelle app est affiché et si un contact était un appui ou un balayage. Les gestes supplémentaires que vous activez utilisent aussi les capteurs de mouvement et de proximité, peuvent surveiller les boutons de volume et affichent des poignées, un bouton flottant ou un panneau au-dessus des apps. TapNap ne lit, n\'enregistre et n\'envoie jamais rien de votre écran.</string>
+    <string name="accessibility_description">Permet à Gestura de verrouiller l\'écran quand vous appuyez deux fois sur l\'écran d\'accueil, d\'éteindre l\'écran quand vous appuyez deux fois sur l\'écran de verrouillage, et d\'exécuter toute autre action choisie. Si vous activez le double appui sur la barre d\'état, Gestura vérifie aussi quelle app est ouverte pour ignorer les apps exclues. Gestura vérifie seulement quel écran ou quelle app est affiché et si un contact était un appui ou un balayage. Les gestes supplémentaires que vous activez utilisent aussi les capteurs de mouvement et de proximité, peuvent surveiller les boutons de volume et affichent des poignées, un bouton flottant ou un panneau au-dessus des apps. Gestura ne lit, n\'enregistre et n\'envoie jamais rien de votre écran.</string>
     <string name="toast_enable_service">Gestura : activez d\'abord le service dans les paramètres d\'accessibilité</string>
 
     <!-- Feedback and TalkBack -->

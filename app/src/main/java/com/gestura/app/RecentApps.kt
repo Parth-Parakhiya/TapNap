@@ -8,10 +8,10 @@ import androidx.core.content.edit
 /**
  * The apps the user switched to most recently, for the shortcuts panel's
  * "Recent" row. Learned from the window changes the accessibility service
- * already receives (no usage-access permission). The list stays on this phone:
- * it's kept with device state, which isn't backed up, and wiped when the row is
- * turned off.
- * Main thread only.
+ * already receives (no usage-access permission). Off until the user turns it
+ * on in the panel settings, as the accessibility disclosure explains. The list
+ * stays on this phone: it's kept with device state, which isn't backed up, and
+ * wiped when the row is turned off. Main thread only.
  */
 object RecentApps {
     private const val MAX = 12

@@ -48,7 +48,7 @@
     <string name="hud_brightness">चमक %1$d%%</string>
     <string name="hud_adaptive_off">अडैप्टिव ब्राइटनेस बंद की गई</string>
     <string name="hud_adaptive_on">अडैप्टिव ब्राइटनेस चालू है</string>
-    <string name="hud_needs_access">पहले TapNap खोलकर अनुमति दें</string>
+    <string name="hud_needs_access">पहले Gestura खोलकर अनुमति दें</string>
     <string name="hud_app_missing">वह ऐप अब इंस्टॉल नहीं है</string>
     <string name="hud_flashlight_off_soon">फ़्लैशलाइट %1$d मिनट में बंद हो जाएगी</string>
     <string name="gestures_section_taps">टैप</string>
@@ -111,20 +111,20 @@
     <string name="g_lock_screen">लॉक स्क्रीन पर</string>
     <string name="g_lock_screen_sub">फ़ोन लॉक होने पर भी काम करता है</string>
     <string name="g_try">आज़माएं</string>
-    <string name="g_try_sub">जब तक यह पेज खुला है, TapNap सिर्फ़ दिखाता है कि उसने जेस्चर पहचाना। और कुछ नहीं चलता।</string>
+    <string name="g_try_sub">जब तक यह पेज खुला है, Gestura सिर्फ़ दिखाता है कि उसने जेस्चर पहचाना। और कुछ नहीं चलता।</string>
     <string name="g_try_idle">अभी जेस्चर करें</string>
     <string name="g_try_hit">पहचान लिया!</string>
     <string name="g_try_strength">पिछली हलचल: ज़रूरत का %1$d%%</string>
-    <string name="g_try_off">जेस्चर आज़माने के लिए TapNap चालू करें</string>
+    <string name="g_try_off">जेस्चर आज़माने के लिए Gestura चालू करें</string>
     <string name="g_seconds">%1$s सेकंड</string>
     <string name="g_no_sensor">आपके फ़ोन में इस जेस्चर के लिए ज़रूरी सेंसर नहीं है।</string>
     <string name="g_no_screen_off">आपका फ़ोन स्क्रीन बंद होने पर यह जेस्चर इस्तेमाल नहीं कर सकता।</string>
     <string name="g_builtin_quick_tap">आपके Pixel में पहले से क्विक टैप है (सेटिंग → सिस्टम → जेस्चर)। अगर वह चालू है, तो दोनों में से एक बंद करें ताकि एक टैप से दो कार्रवाइयां न चलें।</string>
     <string name="g_builtin_flip">आपके Pixel में पहले से फ़्लिप टू श्श है। अगर वह चालू है, तो दोनों में से एक ही इस्तेमाल करें।</string>
     <string name="g_permission_dnd_title">परेशान न करें की अनुमति दें</string>
-    <string name="g_permission_dnd_body">परेशान न करें को चालू और बंद करने के लिए TapNap को इसकी ज़रूरत है।</string>
+    <string name="g_permission_dnd_body">परेशान न करें को चालू और बंद करने के लिए Gestura को इसकी ज़रूरत है।</string>
     <string name="g_permission_write_title">सिस्टम सेटिंग बदलने की अनुमति दें</string>
-    <string name="g_permission_write_body">चमक और ऑटो-रोटेट बदलने के लिए TapNap को इसकी ज़रूरत है।</string>
+    <string name="g_permission_write_body">चमक और ऑटो-रोटेट बदलने के लिए Gestura को इसकी ज़रूरत है।</string>
     <string name="g_permission_button">अनुमति दें</string>
     <string name="torch_section">फ़्लैशलाइट</string>
     <string name="torch_level">फ़्लैशलाइट की चमक</string>
@@ -195,7 +195,7 @@
     <string name="bubble_size">आकार</string>
     <string name="bubble_idle">इस्तेमाल न होने पर पारदर्शिता</string>
     <string name="bubble_lock_screen">लॉक स्क्रीन पर दिखाएं</string>
-    <string name="bubble_label">TapNap फ़्लोटिंग बटन</string>
+    <string name="bubble_label">Gestura फ़्लोटिंग बटन</string>
     <string name="panel_items">शॉर्टकट</string>
     <string name="panel_add_app">ऐप जोड़ें</string>
     <string name="panel_add_action">कार्रवाई जोड़ें</string>
@@ -208,7 +208,7 @@
     <string name="panel_empty">अभी कोई शॉर्टकट नहीं है</string>
     <string name="panel_recent">हाल ही के</string>
     <string name="panel_recents">हाल ही के ऐप्लिकेशन दिखाएं</string>
-    <string name="panel_recents_sub">आपके खोले गए ऐप्लिकेशन से। सिर्फ़ इसी फ़ोन पर रहता है।</string>
+    <string name="panel_recents_sub">हाल ही में खोले गए ऐप्लिकेशन याद रखता है, सिर्फ़ इसी फ़ोन पर. इसे बंद करने पर सूची मिट जाती है.</string>
     <string name="panel_edit">बदलाव करें</string>
     <string name="panel_preview">पैनल खोलें</string>
     <string name="brightness_adaptive">स्लाइड करने पर अडैप्टिव ब्राइटनेस बंद करें</string>
@@ -216,5 +216,6 @@
     <string name="brightness_speed">स्लाइड की रफ़्तार</string>
     <string name="brightness_speed_slow">ज़्यादा सटीक</string>
     <string name="brightness_speed_fast">ज़्यादा तेज़</string>
-    <string name="disclosure_gestures">अगर आप अतिरिक्त जेस्चर चालू करते हैं, तो TapNap उन्हें पहचानने के लिए मोशन और प्रॉक्सिमिटी सेंसर भी पढ़ता है, “वॉल्यूम बटन दबाए रखें” चालू रहने पर वॉल्यूम बटन पर नज़र रखता है, और अपने हैंडल, फ़्लोटिंग बटन और पैनल दूसरे ऐप के ऊपर दिखाता है। सेंसर की रीडिंग उसी समय इस्तेमाल होती है और कभी सेव या भेजी नहीं जाती।</string>
+    <string name="disclosure_gestures">अगर आप अतिरिक्त जेस्चर चालू करते हैं, तो Gestura उन्हें पहचानने के लिए मोशन और प्रॉक्सिमिटी सेंसर भी पढ़ता है, “वॉल्यूम बटन दबाए रखें” चालू रहने पर वॉल्यूम बटन पर नज़र रखता है, और अपने हैंडल, फ़्लोटिंग बटन और पैनल दूसरे ऐप के ऊपर दिखाता है। सेंसर की रीडिंग उसी समय इस्तेमाल होती है और कभी सेव या भेजी नहीं जाती।</string>
+    <string name="disclosure_recents">शॉर्टकट पैनल में “हाल ही के ऐप्लिकेशन दिखाएं” चालू करने पर, Gestura हाल ही में खोले गए ऐप्लिकेशन की सूची भी रखता है, सिर्फ़ इसी फ़ोन पर, ताकि उन्हें वहां दिखा सके. इसे बंद करने पर सूची मिट जाती है.</string>
 </resources>

@@ -1,12 +1,12 @@
 # Gestura Privacy Policy
 
-_Last updated: 6 December 2026_
+_Last updated: 8 December 2026_
 
 Gestura is an Android app that lets you double-tap your home screen to lock your phone, and double-tap your lock screen to turn the display off. It also has optional extra gestures, such as chop for the flashlight, back tap, edge swipes and a floating button.
 
 ## The short version
 
-Gestura does not collect, store, sell or share any personal data. It has no internet access.
+Gestura does not collect, sell or share any personal data, and it has no internet access. Nothing it sees leaves your phone. The only thing it can remember about how you use your phone is the optional list of recent apps described below, which stays on the phone.
 
 ## Accessibility Service
 
@@ -25,7 +25,9 @@ Gestura uses Android's Accessibility Service API. This is the only way Android l
 
 **Only if you turn on edge gestures, the floating button or the shortcuts panel**, Gestura also checks which app is in front, for the same reason: to hide them in apps you exclude. It shows its handles, button and panel on top of other apps. If you choose "Open an app" as an action, or add apps to the shortcuts panel, Gestura lists your installed apps so you can pick one.
 
-The name of the app in front is used only at that moment, on your phone. It is never logged, stored or sent anywhere.
+**Only if you turn on "Show recent apps" in the shortcuts panel's settings** (it's off until you do), Gestura also remembers the names (package names) of the last 12 apps you opened, so the panel can show them. This list is kept only on your phone, in Gestura's private storage. It is not included in Android backups, is never sent anywhere, and is deleted when you turn the setting off or uninstall Gestura.
+
+Apart from that list, the name of the app in front is used only at that moment, on your phone. It is never logged, stored or sent anywhere.
 
 ## Optional extra gestures
 
@@ -39,13 +41,13 @@ Every extra gesture is off until you turn it on in **Gestures**. Depending on wh
 
 Sensor readings are used in the moment to recognise a gesture, and then thrown away. They are never stored or sent anywhere.
 
-Gestura does **not** read text on your screen. It does not record what you type, and does not monitor which apps you use. Nothing it observes is stored or leaves your phone.
+Gestura does **not** read text on your screen and does not record what you type. Unless you turn on recent apps in the shortcuts panel, it does not keep track of which apps you use. Nothing it observes leaves your phone.
 
 ## Data stored on your phone
 
-Gestura saves only your settings (for example, tap speed, chosen actions and your list of excluded apps), plus a few counters and flags for its own status checks. These stay in the app's private storage on your phone and are deleted when you uninstall it.
+Gestura saves only your settings (for example, tap speed, chosen actions and your list of excluded apps), plus a few counters and flags for its own status checks. If you turn on recent apps in the shortcuts panel, it also keeps that list (see above). These stay in the app's private storage on your phone and are deleted when you uninstall it.
 
-If Android backup is on for your phone, Android may include these settings in your Google account backup so they're restored on a new phone. Gestura itself sends nothing anywhere.
+If Android backup is on for your phone, Android may include your settings (not the recent-apps list) in your Google account backup so they're restored on a new phone. Gestura itself sends nothing anywhere.
 
 If you install Gestura from Google Play, it may ask Google Play to show the standard "rate this app" prompt after you've used it a while. That prompt is shown by Google Play; Gestura doesn't send any data for it.
 

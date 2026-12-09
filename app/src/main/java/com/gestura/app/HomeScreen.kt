@@ -552,6 +552,7 @@ internal fun DisclosureBody() {
         Text(stringResource(R.string.disclosure_uses))
         Text(stringResource(R.string.disclosure_apps))
         Text(stringResource(R.string.disclosure_gestures))
+        Text(stringResource(R.string.disclosure_recents))
         Text(stringResource(R.string.disclosure_never))
     }
 }

@@ -95,14 +95,14 @@
     <string name="more_lock_sub">今すぐスマートフォンをロックします</string>
     <string name="more_lock_btn">ロック</string>
 
-    <string name="privacy_note">TapNap が確認するのは、表示中の画面やアプリ、操作がタップかスワイプか、そしてオンにしたジェスチャーのためのモーション センサーと音量ボタンだけです。画面の内容を読み取ったり、保存したり、送信したりすることはなく、インターネットにもアクセスしません。</string>
+    <string name="privacy_note">Gestura が確認するのは、表示中の画面やアプリ、操作がタップかスワイプか、そしてオンにしたジェスチャーのためのモーション センサーと音量ボタンだけです。画面の内容を読み取ったり、保存したり、送信したりすることはなく、インターネットにもアクセスしません。</string>
 
     <!-- Accessibility disclosure -->
     <string name="disclosure_title">Gestura をオンにする前に</string>
     <string name="disclosure_intro">Gestura は Android のユーザー補助サービス API を使用します。アプリがホーム画面のダブルタップを検出してスマートフォンをロックするには、この方法しかありません。</string>
     <string name="disclosure_uses">この権限により、Gestura は前面に表示されている画面（ホーム画面、ロック画面、他のアプリ）を確認し、指が画面に触れたことと、それがタップかスワイプかを検出します。そのうえで、画面のロックなど、選択した操作を実行します。</string>
     <string name="disclosure_apps">ステータスバーのダブルタップをオンにすると、除外したアプリをスキップするために、開いているアプリも確認します。また、ステータスバーへの 1 回のタップはそのままアプリに渡します。</string>
-    <string name="disclosure_never">Gestura は画面上のテキストを読み取りません。個人データの収集、保存、共有は行わず、インターネットにもアクセスしません。</string>
+    <string name="disclosure_never">Gestura は画面上のテキストを読み取りません。確認した情報がスマートフォンの外に出ることはありません。インターネットにアクセスせず、個人データの収集、共有、販売も行いません。</string>
     <string name="disclosure_agree">同意して続ける</string>
     <string name="disclosure_decline">後で</string>
 
@@ -131,7 +131,7 @@
 
     <!-- System surfaces -->
     <string name="tile_label">画面をロック</string>
-    <string name="accessibility_description">ホーム画面をダブルタップすると画面をロックし、ロック画面をダブルタップすると画面をオフにし、選択したその他の操作を実行できるようにします。ステータスバーのダブルタップをオンにすると、除外したアプリをスキップするために、どのアプリが開いているかも確認します。TapNap が確認するのは、表示中の画面やアプリと、操作がタップかスワイプかだけです。オンにした追加のジェスチャーは、モーション センサーと近接センサーも使用し、音量ボタンを監視することがあり、アプリの上にハンドル、フローティング ボタン、パネルを表示します。TapNap が画面の内容を読み取ったり、保存したり、送信したりすることはありません。</string>
+    <string name="accessibility_description">ホーム画面をダブルタップすると画面をロックし、ロック画面をダブルタップすると画面をオフにし、選択したその他の操作を実行できるようにします。ステータスバーのダブルタップをオンにすると、除外したアプリをスキップするために、どのアプリが開いているかも確認します。Gestura が確認するのは、表示中の画面やアプリと、操作がタップかスワイプかだけです。オンにした追加のジェスチャーは、モーション センサーと近接センサーも使用し、音量ボタンを監視することがあり、アプリの上にハンドル、フローティング ボタン、パネルを表示します。Gestura が画面の内容を読み取ったり、保存したり、送信したりすることはありません。</string>
     <string name="toast_enable_service">Gestura: 先にユーザー補助の設定でサービスをオンにしてください</string>
 
     <!-- Feedback and TalkBack -->
