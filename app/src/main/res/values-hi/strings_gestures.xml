@@ -218,4 +218,27 @@
     <string name="brightness_speed_fast">ज़्यादा तेज़</string>
     <string name="disclosure_gestures">अगर आप अतिरिक्त जेस्चर चालू करते हैं, तो Gestura उन्हें पहचानने के लिए मोशन और प्रॉक्सिमिटी सेंसर भी पढ़ता है, “वॉल्यूम बटन दबाए रखें” चालू रहने पर वॉल्यूम बटन पर नज़र रखता है, और अपने हैंडल, फ़्लोटिंग बटन और पैनल दूसरे ऐप के ऊपर दिखाता है। सेंसर की रीडिंग उसी समय इस्तेमाल होती है और कभी सेव या भेजी नहीं जाती।</string>
     <string name="disclosure_recents">शॉर्टकट पैनल में “हाल ही के ऐप्लिकेशन दिखाएं” चालू करने पर, Gestura हाल ही में खोले गए ऐप्लिकेशन की सूची भी रखता है, सिर्फ़ इसी फ़ोन पर, ताकि उन्हें वहां दिखा सके. इसे बंद करने पर सूची मिट जाती है.</string>
+    <!-- More panel toggles -->
+    <string name="action_keep_awake">स्क्रीन चालू रखें</string>
+    <string name="tile_keep_awake">चालू रखें</string>
+    <string name="action_mute_media">मीडिया म्यूट चालू/बंद</string>
+    <string name="tile_mute_media">मीडिया म्यूट</string>
+    <string name="action_auto_brightness">ऑटो ब्राइटनेस चालू/बंद</string>
+    <string name="tile_auto_brightness">ऑटो ब्राइटनेस</string>
+    <string name="action_silent">साइलेंट मोड चालू/बंद</string>
+    <string name="tile_silent">साइलेंट</string>
+    <string name="action_wifi">वाई-फ़ाई</string>
+    <string name="action_bluetooth">ब्लूटूथ</string>
+    <string name="action_internet">इंटरनेट (वाई-फ़ाई और मोबाइल डेटा)</string>
+    <string name="tile_internet">इंटरनेट</string>
+    <string name="action_location">जगह की जानकारी</string>
+    <string name="action_battery_saver">बैटरी सेवर</string>
+    <string name="action_group_connections">कनेक्शन</string>
+    <string name="hud_keep_awake_on">लॉक करने तक स्क्रीन चालू रहेगी</string>
+    <string name="hud_keep_awake_off">स्क्रीन अब फिर से बंद हो सकती है</string>
+    <string name="hud_media_muted">मीडिया म्यूट है</string>
+    <string name="hud_media_unmuted">मीडिया की आवाज़ चालू है</string>
+    <string name="hud_auto_brightness_on">ऑटो ब्राइटनेस चालू</string>
+    <string name="hud_auto_brightness_off">ऑटो ब्राइटनेस बंद</string>
+    <string name="hud_silent">साइलेंट</string>
 </resources>

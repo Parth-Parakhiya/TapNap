@@ -37,7 +37,9 @@ Every extra gesture is off until you turn it on in **Gestures**. Depending on wh
 - reads the proximity sensor (near the earpiece) to recognise a hand wave, to notice the phone is in a pocket, and for pocket protection;
 - watches the volume keys while "Hold a volume key" is on, to tell a hold from a press. A short press is passed straight back to Android as a normal volume change. Gestura never sees other keys: Android only gives it key events while this setting is on, and it ignores every key except volume up and volume down;
 - checks whether music or video is playing, to listen for hand waves only then (if you keep that setting on);
-- changes Do Not Disturb, ringer mode, screen brightness or auto-rotate, only when you choose those actions and grant Android's matching permission.
+- changes Do Not Disturb, ringer mode, silent mode, screen brightness, auto-brightness or auto-rotate, only when you choose those actions and grant Android's matching permission;
+- mutes or unmutes media volume, and keeps the screen on with "Stay awake" until you turn it off or the screen goes off, only when you choose those actions;
+- checks whether Wi-Fi, Bluetooth, location and battery saver are on, only to show their state in the shortcuts panel when you add them. Gestura can't switch these itself; tapping one opens Android's own controls.
 
 Sensor readings are used in the moment to recognise a gesture, and then thrown away. They are never stored or sent anywhere.
 
@@ -64,8 +66,9 @@ The "Report a problem" button lets you either email the developer (parthparakhiy
 | Notifications | Optional alert if Android turns Gestura's service off |
 | See launchable apps | List your apps in the optional status-bar exclusion picker |
 | Run at startup | Keeps that alert's periodic check scheduled after a reboot |
-| Do Not Disturb access | Only for flip to silence and the Do Not Disturb action, after you grant it |
-| Modify system settings | Only for brightness slide and the auto-rotate action, after you grant it |
+| Do Not Disturb access | Only for flip to silence and the Do Not Disturb and Silent actions, after you grant it |
+| Modify system settings | Only for brightness slide and the auto-rotate and auto-brightness actions, after you grant it |
+| View Wi-Fi connections | Only to show whether Wi-Fi is on in the shortcuts panel. It can't change Wi-Fi or see networks you connect to |
 | High-rate sensors | Back tap needs the motion sensor read quickly to tell a tap from a bump |
 
 Gestura does not request internet, location, contacts, storage, camera or microphone access. The flashlight action uses Android's torch API, which needs no camera permission. The camera action opens your camera app; Gestura itself never uses the camera.

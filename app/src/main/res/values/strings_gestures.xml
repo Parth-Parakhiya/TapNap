@@ -251,4 +251,27 @@
     <!-- Disclosure addition -->
     <string name="disclosure_gestures">If you turn on extra gestures, Gestura also reads the motion and proximity sensors to recognise them, watches the volume keys while “Hold a volume key” is on, and shows its handles, floating button and panel over other apps. Sensor readings are used on the spot and never saved or sent.</string>
     <string name="disclosure_recents">If you turn on “Show recent apps” in the shortcuts panel, Gestura also keeps a list of the last apps you opened, only on this phone, to show them there. Turning it off deletes the list.</string>
+    <!-- More panel toggles -->
+    <string name="action_keep_awake">Keep screen on</string>
+    <string name="tile_keep_awake">Stay awake</string>
+    <string name="action_mute_media">Mute media on/off</string>
+    <string name="tile_mute_media">Mute media</string>
+    <string name="action_auto_brightness">Auto brightness on/off</string>
+    <string name="tile_auto_brightness">Auto brightness</string>
+    <string name="action_silent">Silent mode on/off</string>
+    <string name="tile_silent">Silent</string>
+    <string name="action_wifi">Wi-Fi</string>
+    <string name="action_bluetooth">Bluetooth</string>
+    <string name="action_internet">Internet (Wi-Fi and mobile data)</string>
+    <string name="tile_internet">Internet</string>
+    <string name="action_location">Location</string>
+    <string name="action_battery_saver">Battery saver</string>
+    <string name="action_group_connections">Connections</string>
+    <string name="hud_keep_awake_on">Screen stays on until you lock it</string>
+    <string name="hud_keep_awake_off">Screen can turn off again</string>
+    <string name="hud_media_muted">Media muted</string>
+    <string name="hud_media_unmuted">Media sound on</string>
+    <string name="hud_auto_brightness_on">Auto brightness on</string>
+    <string name="hud_auto_brightness_off">Auto brightness off</string>
+    <string name="hud_silent">Silent</string>
 </resources>

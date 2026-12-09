@@ -95,6 +95,7 @@ class GesturaService : AccessibilityService(), SharedPreferences.OnSharedPrefere
     /** What the edge handles look like right now (null while hidden), so the floating button can keep clear. */
     private var edgesShown: EdgeHandles.Config? = null
     private var bubble: FloatingButton? = null
+    private var keepAwake: KeepAwake? = null
     private var runner: ActionRunner? = null
     private var motion: MotionHub? = null
     private var volume: VolumeKeys? = null
@@ -119,6 +120,7 @@ class GesturaService : AccessibilityService(), SharedPreferences.OnSharedPrefere
     private val screenReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) {
             if (intent.action == Intent.ACTION_SCREEN_OFF) {
+                keepAwake?.turnOff() // "keep screen on" lasts until the screen goes off
                 fade?.hide()
                 panel?.remove()
                 hud?.hide()
@@ -167,9 +169,10 @@ class GesturaService : AccessibilityService(), SharedPreferences.OnSharedPrefere
                 brightness?.end()
             }
         })
-        val actions = ActionRunner(this, { torch }, { hud })
+        keepAwake = KeepAwake(this)
+        val actions = ActionRunner(this, { torch }, { hud }, { keepAwake })
         runner = actions
-        panel = ShortcutsPanel(this, actions::isActive, ::onPanelPick, ::onPanelToggle) { refresh() }
+        panel = ShortcutsPanel(this, actions::state, ::onPanelPick, ::onPanelToggle) { refresh() }
         edges = EdgeHandles(this, this)
         edgeBubble = EdgeBubble(this)
         bubble = FloatingButton(this, this)
@@ -1095,6 +1098,7 @@ class GesturaService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         fade?.hide()
         hud?.hide()
         adjustCard?.hide()
+        keepAwake?.turnOff()
         panel?.remove()
         edges?.hide()
         edgeBubble?.hide()

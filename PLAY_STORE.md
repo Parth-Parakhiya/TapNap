@@ -51,6 +51,7 @@ Before each new release, raise `versionCode` (and usually `versionName`) in `app
 > • Put the phone away to lock it, with pocket protection so nothing fires by accident.
 > • Edge handles: swipe in, up, down or hold. Place them anywhere on either edge and set their length.
 > • A floating button, a shortcuts panel, a hand wave over the screen, and a swipe on the status bar for brightness.
+> • The shortcuts panel switches the flashlight, Do Not Disturb, vibrate, silent, media mute, auto-brightness and "stay awake" in place. It shows whether Wi-Fi, Bluetooth, location and battery saver are on, and opens Android's own controls for them, since Android doesn't let apps switch those.
 > • Hold a volume key for an action of your choice.
 >
 > Private by design: no internet access, no ads, no data collection. Gestura uses Android's Accessibility Service only to detect your taps and gestures, show the handles and button you turn on, and run the actions you pick. It never reads what's on your screen.
@@ -85,7 +86,7 @@ They add to the declaration above. Suggested extra text:
   > Optional gestures, each off by default: motion gestures (chop, twist, back tap, shake, flip, put away) read the accelerometer, gyroscope and proximity sensor; edge handles, a floating button and a shortcuts panel are accessibility overlays (TYPE_ACCESSIBILITY_OVERLAY) that run actions the user picks; "hold a volume key" uses FLAG_REQUEST_FILTER_KEY_EVENTS, requested at runtime only while that setting is on, to tell a hold from a press. Short presses are replayed as normal volume changes, and only volume up and down are examined.
 - **Data accessed:** adds sensor values (used in the moment, never stored), volume key events (only while the setting is on), and whether media is playing. If the user turns on "Show recent apps" in the shortcuts panel settings (off by default, explained in the in-app disclosure), the package names of the last 12 foreground apps, taken from window state events, are kept in the app's private storage to show them in the panel. The list never leaves the device, is excluded from backup, and is deleted when the setting is turned off.
 - **Gestures:** `canPerformGestures` is also used to pass a tap on an edge handle through to the app underneath.
-- **Permissions to explain:** `ACCESS_NOTIFICATION_POLICY` (flip to silence, Do Not Disturb action), `WRITE_SETTINGS` (brightness slide, auto-rotate action), `HIGH_SAMPLING_RATE_SENSORS` (back tap).
+- **Permissions to explain:** `ACCESS_NOTIFICATION_POLICY` (flip to silence, Do Not Disturb and Silent actions), `WRITE_SETTINGS` (brightness slide, auto-rotate and auto-brightness actions), `HIGH_SAMPLING_RATE_SENSORS` (back tap), `ACCESS_WIFI_STATE` (shows whether Wi-Fi is on in the shortcuts panel; the app can't change Wi-Fi, so tapping opens Android's Wi-Fi panel).
 - **Video:** also show an edge swipe, the floating button and one motion gesture.
 
 ### Data safety

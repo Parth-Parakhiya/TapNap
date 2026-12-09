@@ -218,4 +218,27 @@
     <string name="brightness_speed_fast">Schneller</string>
     <string name="disclosure_gestures">Wenn du weitere Gesten einschaltest, liest Gestura außerdem die Bewegungs- und Näherungssensoren, beobachtet die Lautstärketasten, solange „Lautstärketaste halten“ an ist, und zeigt Griffe, die schwebende Taste und die Leiste über anderen Apps. Sensorwerte werden sofort verwendet und nie gespeichert oder gesendet.</string>
     <string name="disclosure_recents">Wenn du in der Verknüpfungsleiste „Zuletzt verwendete Apps zeigen“ einschaltest, merkt sich Gestura außerdem die zuletzt geöffneten Apps, nur auf diesem Smartphone, um sie dort anzuzeigen. Beim Ausschalten wird die Liste gelöscht.</string>
+    <!-- More panel toggles -->
+    <string name="action_keep_awake">Bildschirm anlassen</string>
+    <string name="tile_keep_awake">Wach bleiben</string>
+    <string name="action_mute_media">Medien stumm ein/aus</string>
+    <string name="tile_mute_media">Medien stumm</string>
+    <string name="action_auto_brightness">Automatische Helligkeit ein/aus</string>
+    <string name="tile_auto_brightness">Auto-Helligkeit</string>
+    <string name="action_silent">Lautlos ein/aus</string>
+    <string name="tile_silent">Lautlos</string>
+    <string name="action_wifi">WLAN</string>
+    <string name="action_bluetooth">Bluetooth</string>
+    <string name="action_internet">Internet (WLAN und mobile Daten)</string>
+    <string name="tile_internet">Internet</string>
+    <string name="action_location">Standort</string>
+    <string name="action_battery_saver">Energiesparmodus</string>
+    <string name="action_group_connections">Verbindungen</string>
+    <string name="hud_keep_awake_on">Bildschirm bleibt an, bis du sperrst</string>
+    <string name="hud_keep_awake_off">Bildschirm kann wieder ausgehen</string>
+    <string name="hud_media_muted">Medien stumm</string>
+    <string name="hud_media_unmuted">Medienton an</string>
+    <string name="hud_auto_brightness_on">Automatische Helligkeit an</string>
+    <string name="hud_auto_brightness_off">Automatische Helligkeit aus</string>
+    <string name="hud_silent">Lautlos</string>
 </resources>

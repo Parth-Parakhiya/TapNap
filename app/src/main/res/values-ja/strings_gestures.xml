@@ -217,4 +217,27 @@
     <string name="brightness_speed_fast">すばやく調整</string>
     <string name="disclosure_gestures">追加のジェスチャーをオンにすると、Gestura はそれを認識するためにモーション センサーと近接センサーも読み取り、「音量ボタンの長押し」がオンの間は音量ボタンを監視し、ハンドル、フローティング ボタン、パネルを他のアプリの上に表示します。センサーの値はその場でのみ使われ、保存や送信されることはありません。</string>
     <string name="disclosure_recents">ショートカット パネルで「最近使ったアプリを表示」をオンにすると、そこに表示するために、最近開いたアプリの一覧もこのスマートフォン内にのみ保存します。オフにすると一覧は削除されます。</string>
+    <!-- More panel toggles -->
+    <string name="action_keep_awake">画面をオンのままにする</string>
+    <string name="tile_keep_awake">画面オン維持</string>
+    <string name="action_mute_media">メディアのミュート オン / オフ</string>
+    <string name="tile_mute_media">メディアをミュート</string>
+    <string name="action_auto_brightness">明るさの自動調節 オン / オフ</string>
+    <string name="tile_auto_brightness">明るさの自動調節</string>
+    <string name="action_silent">サイレント モード オン / オフ</string>
+    <string name="tile_silent">サイレント</string>
+    <string name="action_wifi">Wi-Fi</string>
+    <string name="action_bluetooth">Bluetooth</string>
+    <string name="action_internet">インターネット（Wi-Fi とモバイルデータ）</string>
+    <string name="tile_internet">インターネット</string>
+    <string name="action_location">位置情報</string>
+    <string name="action_battery_saver">バッテリー セーバー</string>
+    <string name="action_group_connections">接続</string>
+    <string name="hud_keep_awake_on">ロックするまで画面はオンのままです</string>
+    <string name="hud_keep_awake_off">画面が再びオフになるようになりました</string>
+    <string name="hud_media_muted">メディアをミュートしました</string>
+    <string name="hud_media_unmuted">メディアの音: オン</string>
+    <string name="hud_auto_brightness_on">明るさの自動調節: オン</string>
+    <string name="hud_auto_brightness_off">明るさの自動調節: オフ</string>
+    <string name="hud_silent">サイレント</string>
 </resources>

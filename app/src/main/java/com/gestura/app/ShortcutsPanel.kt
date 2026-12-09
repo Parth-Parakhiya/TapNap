@@ -64,6 +64,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
@@ -78,12 +79,14 @@ data class PanelAnchor(val side: Side?, val y: Float? = null)
 /**
  * The shortcuts panel: a card that springs out of the edge it was opened from,
  * level with the thumb. Toggles (flashlight, Do Not Disturb…) flip in place and
- * keep it open; recent apps, apps and actions run and close it. Tapping
+ * keep it open; Wi-Fi, Bluetooth and the like show their state and open
+ * Android's controls; recent apps, apps and actions run and close it. Tapping
  * outside or Back closes it.
  */
 class ShortcutsPanel(
     private val service: GesturaService,
-    private val isActive: (TapAction) -> Boolean,
+    /** On, off, or null if it has no state to show. */
+    private val stateOf: (TapAction) -> Boolean?,
     private val onPick: (PanelItem) -> Unit,
     private val onToggle: (TapAction) -> Unit,
     private val onClosed: () -> Unit,
@@ -131,9 +134,9 @@ class ShortcutsPanel(
 
         val items = GesturePrefs.panelItems(service)
         val content = PanelContent(
-            toggles = items.mapNotNull { (it as? PanelItem.Action)?.action?.takeIf { a -> a.isToggle } },
+            toggles = items.mapNotNull { (it as? PanelItem.Action)?.action?.takeIf { a -> a.isPill } },
             recents = recents.map { PanelItem.App(it) },
-            shortcuts = items.filterNot { it is PanelItem.Action && it.action.isToggle },
+            shortcuts = items.filterNot { it is PanelItem.Action && it.action.isPill },
             columns = GesturePrefs.int(service, GesturePrefs.PANEL_COLUMNS).coerceIn(2, 6),
             labels = GesturePrefs.on(service, GesturePrefs.PANEL_LABELS),
         )
@@ -342,14 +345,17 @@ class ShortcutsPanel(
         }
     }
 
-    /** Quick Settings–style pills, two to a row, that show and flip their state live. */
+    /**
+     * Quick Settings–style pills, two to a row, showing their state live. Toggles flip in
+     * place; the rest (Wi-Fi…) open Android's controls and close the panel.
+     */
     @Composable
     private fun Toggles(toggles: List<TapAction>, labels: Boolean) {
-        val states = remember { mutableStateMapOf<TapAction, Boolean>().apply { toggles.forEach { put(it, isActive(it)) } } }
+        val states = remember { mutableStateMapOf<TapAction, Boolean?>().apply { toggles.forEach { put(it, stateOf(it)) } } }
         // Some switch a moment later (the torch), or from elsewhere (Quick Settings): keep up.
         LaunchedEffect(toggles) {
             while (true) {
-                toggles.forEach { states[it] = isActive(it) }
+                toggles.forEach { states[it] = stateOf(it) }
                 delay(STATE_POLL_MS)
             }
         }
@@ -357,9 +363,13 @@ class ShortcutsPanel(
             toggles.chunked(2).forEach { row ->
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     row.forEach { action ->
-                        TogglePill(action, states[action] == true, labels, Modifier.weight(1f)) {
-                            onToggle(action)
-                            states[action] = isActive(action)
+                        TogglePill(action, states[action], labels, Modifier.weight(1f)) {
+                            if (action.isToggle) {
+                                onToggle(action)
+                                states[action] = stateOf(action)
+                            } else {
+                                pick(PanelItem.Action(action))
+                            }
                         }
                     }
                     if (row.size == 1) Spacer(Modifier.weight(1f))
@@ -369,20 +379,30 @@ class ShortcutsPanel(
     }
 
     @Composable
-    private fun TogglePill(action: TapAction, on: Boolean, labels: Boolean, modifier: Modifier, flip: () -> Unit) {
+    private fun TogglePill(action: TapAction, state: Boolean?, labels: Boolean, modifier: Modifier, flip: () -> Unit) {
         val scheme = MaterialTheme.colorScheme
+        val on = state == true
         val background by animateColorAsState(if (on) scheme.primary else scheme.surfaceContainerHighest, label = "pill")
         val foreground by animateColorAsState(if (on) scheme.onPrimary else scheme.onSurface, label = "pillText")
         val label = stringResource(action.tileLabel)
+        val stateText = stringResource(if (on) R.string.g_on else R.string.g_off)
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = modifier
                 .height(56.dp)
                 .clip(RoundedCornerShape(20.dp))
                 .background(background)
-                .toggleable(value = on, role = Role.Switch) { flip() }
+                .then(
+                    if (action.isToggle) Modifier.toggleable(value = on, role = Role.Switch) { flip() }
+                    else Modifier.clickable(role = Role.Button) { flip() },
+                )
                 .padding(horizontal = 14.dp)
-                .semantics { contentDescription = label },
+                .semantics {
+                    contentDescription = label
+                    if (!action.isToggle && state != null) {
+                        stateDescription = stateText
+                    }
+                },
         ) {
             Icon(action.icon, contentDescription = null, tint = foreground, modifier = Modifier.size(22.dp))
             if (labels) {
@@ -395,12 +415,14 @@ class ShortcutsPanel(
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
-                    Text(
-                        stringResource(if (on) R.string.g_on else R.string.g_off),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = foreground.copy(alpha = 0.75f),
-                        maxLines = 1,
-                    )
+                    if (state != null) {
+                        Text(
+                            stateText,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = foreground.copy(alpha = 0.75f),
+                            maxLines = 1,
+                        )
+                    }
                 }
             }
         }

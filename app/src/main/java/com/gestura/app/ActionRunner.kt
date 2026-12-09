@@ -2,8 +2,11 @@ package com.gestura.app
 
 import android.accessibilityservice.AccessibilityService
 import android.app.NotificationManager
+import android.bluetooth.BluetoothManager
 import android.content.Intent
+import android.location.LocationManager
 import android.media.AudioManager
+import android.net.wifi.WifiManager
 import android.os.PowerManager
 import android.os.SystemClock
 import android.provider.Settings
@@ -19,6 +22,7 @@ class ActionRunner(
     private val service: GesturaService,
     private val torch: () -> Torch?,
     private val hud: () -> Hud?,
+    private val keepAwake: () -> KeepAwake?,
 ) {
     private val audio = service.getSystemService(AudioManager::class.java)
     private val notifications = service.getSystemService(NotificationManager::class.java)
@@ -74,13 +78,40 @@ class ActionRunner(
         TapAction.DO_NOT_DISTURB -> toggleDnd()
         TapAction.RING_VIBRATE -> toggleRingVibrate()
         TapAction.AUTO_ROTATE -> toggleRotation()
+        TapAction.MUTE_MEDIA -> toggleMuteMedia()
+        TapAction.SILENT -> toggleSilent()
+        TapAction.KEEP_AWAKE -> toggleKeepAwake()
+        TapAction.AUTO_BRIGHTNESS -> toggleAutoBrightness()
+        TapAction.BATTERY_SAVER -> openControls(Intent(Settings.ACTION_BATTERY_SAVER_SETTINGS))
+        TapAction.WIFI -> openControls(Intent(Settings.Panel.ACTION_WIFI))
+        TapAction.BLUETOOTH -> openControls(Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
+        TapAction.INTERNET -> openControls(Intent(Settings.Panel.ACTION_INTERNET_CONNECTIVITY))
+        TapAction.LOCATION -> openControls(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS))
     }
 
-    /** Current state of a toggle action, for the shortcuts panel. */
+    /** On or off, for the shortcuts panel's pills; null when it has no state to show. */
+    fun state(action: TapAction): Boolean? = when (action) {
+        TapAction.WIFI -> runCatching { service.getSystemService(WifiManager::class.java).isWifiEnabled }.getOrNull()
+        TapAction.BLUETOOTH -> runCatching {
+            service.getSystemService(BluetoothManager::class.java).adapter?.isEnabled
+        }.getOrNull()
+        TapAction.LOCATION -> service.getSystemService(LocationManager::class.java).isLocationEnabled
+        TapAction.BATTERY_SAVER -> power.isPowerSaveMode
+        TapAction.INTERNET -> null
+        else -> if (action.isToggle) isActive(action) else null
+    }
+
+    /** Current state of a toggle action. */
     fun isActive(action: TapAction): Boolean = when (action) {
         TapAction.FLASHLIGHT -> torch()?.isOn == true
         TapAction.DO_NOT_DISTURB -> notifications.currentInterruptionFilter > NotificationManager.INTERRUPTION_FILTER_ALL
         TapAction.RING_VIBRATE -> audio.ringerMode == AudioManager.RINGER_MODE_VIBRATE
+        TapAction.SILENT -> audio.ringerMode == AudioManager.RINGER_MODE_SILENT
+        TapAction.MUTE_MEDIA -> audio.isStreamMute(AudioManager.STREAM_MUSIC)
+        TapAction.KEEP_AWAKE -> keepAwake()?.isOn == true
+        TapAction.AUTO_BRIGHTNESS -> Settings.System.getInt(
+            service.contentResolver, Settings.System.SCREEN_BRIGHTNESS_MODE, 0,
+        ) == Settings.System.SCREEN_BRIGHTNESS_MODE_AUTOMATIC
         TapAction.AUTO_ROTATE -> Settings.System.getInt(
             service.contentResolver, Settings.System.ACCELEROMETER_ROTATION, 0,
         ) == 1
@@ -163,6 +194,72 @@ class ActionRunner(
             hud()?.show(TapAction.AUTO_ROTATE.icon, service.getString(if (on) R.string.hud_rotate_off else R.string.hud_rotate_on))
         }
         return ok
+    }
+
+    private fun toggleMuteMedia(): Boolean {
+        val muted = audio.isStreamMute(AudioManager.STREAM_MUSIC)
+        audio.adjustStreamVolume(
+            AudioManager.STREAM_MUSIC, if (muted) AudioManager.ADJUST_UNMUTE else AudioManager.ADJUST_MUTE, 0,
+        )
+        service.buzz()
+        if (power.isInteractive) {
+            hud()?.show(TapAction.MUTE_MEDIA.icon, service.getString(if (muted) R.string.hud_media_unmuted else R.string.hud_media_muted))
+        }
+        return true
+    }
+
+    private fun toggleSilent(): Boolean {
+        // Android only lets apps with Do Not Disturb access switch Silent on or off.
+        if (!notifications.isNotificationPolicyAccessGranted) return needsAccess()
+        val toSilent = audio.ringerMode != AudioManager.RINGER_MODE_SILENT
+        val ok = runCatching {
+            audio.ringerMode = if (toSilent) AudioManager.RINGER_MODE_SILENT else AudioManager.RINGER_MODE_NORMAL
+        }.isSuccess
+        if (!ok) return needsAccess()
+        service.buzz()
+        if (power.isInteractive) {
+            hud()?.show(TapAction.SILENT.icon, service.getString(if (toSilent) R.string.hud_silent else R.string.hud_ring))
+        }
+        return true
+    }
+
+    private fun toggleKeepAwake(): Boolean {
+        val k = keepAwake() ?: return false
+        val on = if (k.isOn) {
+            k.turnOff()
+            false
+        } else {
+            if (!k.turnOn()) return false
+            true
+        }
+        service.buzz()
+        hud()?.show(TapAction.KEEP_AWAKE.icon, service.getString(if (on) R.string.hud_keep_awake_on else R.string.hud_keep_awake_off))
+        return true
+    }
+
+    private fun toggleAutoBrightness(): Boolean {
+        if (!Settings.System.canWrite(service)) return needsAccess()
+        val on = isActive(TapAction.AUTO_BRIGHTNESS)
+        val ok = runCatching {
+            Settings.System.putInt(
+                service.contentResolver, Settings.System.SCREEN_BRIGHTNESS_MODE,
+                if (on) Settings.System.SCREEN_BRIGHTNESS_MODE_MANUAL else Settings.System.SCREEN_BRIGHTNESS_MODE_AUTOMATIC,
+            )
+        }.getOrDefault(false)
+        if (ok) {
+            service.buzz()
+            hud()?.show(
+                TapAction.AUTO_BRIGHTNESS.icon,
+                service.getString(if (on) R.string.hud_auto_brightness_off else R.string.hud_auto_brightness_on),
+            )
+        }
+        return ok
+    }
+
+    /** Apps may not switch Wi-Fi, Bluetooth and the like: open Android's own controls instead. */
+    private fun openControls(intent: Intent): Boolean {
+        service.buzz()
+        return runCatching { service.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess
     }
 
     companion object {

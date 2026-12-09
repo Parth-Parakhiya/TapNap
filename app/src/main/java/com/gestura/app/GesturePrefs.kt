@@ -147,11 +147,14 @@ object GesturePrefs {
     const val MAX_EXCLUSION_DP = 200
 
     val DEFAULT_PANEL_ITEMS = listOf(
+        PanelItem.Action(TapAction.WIFI),
+        PanelItem.Action(TapAction.BLUETOOTH),
         PanelItem.Action(TapAction.FLASHLIGHT),
         PanelItem.Action(TapAction.CAMERA),
         PanelItem.Action(TapAction.SCREENSHOT),
         PanelItem.Action(TapAction.DO_NOT_DISTURB),
         PanelItem.Action(TapAction.RING_VIBRATE),
+        PanelItem.Action(TapAction.KEEP_AWAKE),
         PanelItem.Action(TapAction.SPLIT_SCREEN),
         PanelItem.Action(TapAction.PLAY_PAUSE),
         PanelItem.Action(TapAction.LOCK),

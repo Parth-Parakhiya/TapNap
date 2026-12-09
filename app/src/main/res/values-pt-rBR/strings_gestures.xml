@@ -219,4 +219,27 @@
     <string name="brightness_speed_fast">Mais rápido</string>
     <string name="disclosure_gestures">Se você ativar gestos extras, o Gestura também lê os sensores de movimento e de proximidade para reconhecê-los, observa os botões de volume enquanto “Segurar um botão de volume” estiver ativado e mostra as alças, o botão flutuante e o painel sobre outros apps. As leituras dos sensores são usadas na hora e nunca são salvas nem enviadas.</string>
     <string name="disclosure_recents">Se você ativar “Mostrar apps recentes” no painel de atalhos, o Gestura também guarda uma lista dos últimos apps abertos, só neste smartphone, para mostrá-los ali. Ao desativar, a lista é apagada.</string>
+    <!-- More panel toggles -->
+    <string name="action_keep_awake">Manter a tela ligada</string>
+    <string name="tile_keep_awake">Tela ativa</string>
+    <string name="action_mute_media">Silenciar mídia sim/não</string>
+    <string name="tile_mute_media">Silenciar mídia</string>
+    <string name="action_auto_brightness">Brilho automático sim/não</string>
+    <string name="tile_auto_brightness">Brilho automático</string>
+    <string name="action_silent">Modo silencioso sim/não</string>
+    <string name="tile_silent">Silencioso</string>
+    <string name="action_wifi">Wi-Fi</string>
+    <string name="action_bluetooth">Bluetooth</string>
+    <string name="action_internet">Internet (Wi-Fi e dados móveis)</string>
+    <string name="tile_internet">Internet</string>
+    <string name="action_location">Localização</string>
+    <string name="action_battery_saver">Economia de bateria</string>
+    <string name="action_group_connections">Conexões</string>
+    <string name="hud_keep_awake_on">A tela fica ligada até você bloquear</string>
+    <string name="hud_keep_awake_off">A tela já pode desligar</string>
+    <string name="hud_media_muted">Mídia silenciada</string>
+    <string name="hud_media_unmuted">Som da mídia ativado</string>
+    <string name="hud_auto_brightness_on">Brilho automático ativado</string>
+    <string name="hud_auto_brightness_off">Brilho automático desativado</string>
+    <string name="hud_silent">Silencioso</string>
 </resources>

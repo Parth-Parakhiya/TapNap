@@ -219,4 +219,27 @@
     <string name="brightness_speed_fast">Plus rapide</string>
     <string name="disclosure_gestures">Si vous activez des gestes supplémentaires, Gestura lit aussi les capteurs de mouvement et de proximité pour les reconnaître, surveille les boutons de volume tant que « Maintenir un bouton de volume » est activé, et affiche ses poignées, son bouton flottant et son panneau au-dessus des autres apps. Les mesures des capteurs sont utilisées sur le moment et ne sont jamais enregistrées ni envoyées.</string>
     <string name="disclosure_recents">Si vous activez « Afficher les applis récentes » dans le panneau de raccourcis, Gestura garde aussi la liste des dernières applis ouvertes, uniquement sur ce téléphone, pour les y afficher. La désactiver efface la liste.</string>
+    <!-- More panel toggles -->
+    <string name="action_keep_awake">Garder l\'écran allumé</string>
+    <string name="tile_keep_awake">Écran actif</string>
+    <string name="action_mute_media">Couper le son des médias (oui/non)</string>
+    <string name="tile_mute_media">Son des médias</string>
+    <string name="action_auto_brightness">Luminosité auto (oui/non)</string>
+    <string name="tile_auto_brightness">Luminosité auto</string>
+    <string name="action_silent">Mode silencieux (oui/non)</string>
+    <string name="tile_silent">Silencieux</string>
+    <string name="action_wifi">Wi-Fi</string>
+    <string name="action_bluetooth">Bluetooth</string>
+    <string name="action_internet">Internet (Wi-Fi et données mobiles)</string>
+    <string name="tile_internet">Internet</string>
+    <string name="action_location">Localisation</string>
+    <string name="action_battery_saver">Économiseur de batterie</string>
+    <string name="action_group_connections">Connexions</string>
+    <string name="hud_keep_awake_on">L\'écran reste allumé jusqu\'au verrouillage</string>
+    <string name="hud_keep_awake_off">L\'écran peut de nouveau s\'éteindre</string>
+    <string name="hud_media_muted">Son des médias coupé</string>
+    <string name="hud_media_unmuted">Son des médias activé</string>
+    <string name="hud_auto_brightness_on">Luminosité auto activée</string>
+    <string name="hud_auto_brightness_off">Luminosité auto désactivée</string>
+    <string name="hud_silent">Silencieux</string>
 </resources>

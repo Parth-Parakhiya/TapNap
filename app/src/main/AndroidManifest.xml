@@ -4,6 +4,8 @@
 
     <!-- A short haptic tick when an action runs. -->
     <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Shows whether Wi-Fi is on in the shortcuts panel; can't change it. -->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <!-- "Gestura stopped" reminder: notification + periodic job that survives reboots. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
