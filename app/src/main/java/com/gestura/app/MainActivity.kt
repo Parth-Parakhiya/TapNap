@@ -21,8 +21,6 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
@@ -100,11 +98,12 @@ class MainActivity : ComponentActivity() {
                 AnimatedContent(
                     targetState = screen to feature,
                     transitionSpec = {
-                        // A short shared-axis slide, like Settings: forward goes left.
+                        // The new page pushes the old one aside (forward goes left). No fading:
+                        // a fade-through leaves the screen blank for a moment, which flashes.
                         val forward = targetState.first.depth > initialState.first.depth
                         val dir = if (forward) 1 else -1
-                        (slideInHorizontally(tween(300)) { dir * it / 8 } + fadeIn(tween(210, delayMillis = 90)))
-                            .togetherWith(slideOutHorizontally(tween(300)) { -dir * it / 8 } + fadeOut(tween(90)))
+                        slideInHorizontally(tween(280)) { dir * it }
+                            .togetherWith(slideOutHorizontally(tween(280)) { -dir * it })
                     },
                     label = "screen",
                 ) { (shown, shownFeature) ->
