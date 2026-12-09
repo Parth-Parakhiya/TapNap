@@ -64,7 +64,8 @@ fun OnboardingScreen(
     onFinish: (completed: Boolean) -> Unit,
 ) {
     var step by rememberSaveable { mutableIntStateOf(0) }
-    LaunchedEffect(serviceOn) { if (serviceOn && step == STEP_TURN_ON) step = STEP_TRY }
+    // Also keyed on step: if the service was already on before reaching this step, skip past it.
+    LaunchedEffect(serviceOn, step) { if (serviceOn && step == STEP_TURN_ON) step = STEP_TRY }
 
     Scaffold { insets ->
         Column(
