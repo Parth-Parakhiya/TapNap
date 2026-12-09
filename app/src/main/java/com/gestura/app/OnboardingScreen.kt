@@ -7,6 +7,7 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -256,7 +257,11 @@ private fun StepDots(current: Int, count: Int) {
 /** The adaptive launcher icon, drawn from its layers. */
 @Composable
 internal fun AppIcon(size: Dp, modifier: Modifier = Modifier) {
-    Box(modifier.size(size).clip(CircleShape)) {
+    // The icon is white, so a hairline keeps it from melting into light backgrounds.
+    Box(
+        modifier.size(size).clip(CircleShape)
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape),
+    ) {
         // Layers are 108dp with the visible area in the middle 72dp, so scale up 1.5×.
         val layer = Modifier
             .requiredSize(size * 1.5f)

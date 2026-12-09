@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Themed-icon version of the foreground: one colour, Android tints it. -->
+<!-- Themed-icon version: one colour, Android tints it. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <path android:strokeColor="#FF000000" android:strokeWidth="1.8"
-        android:pathData="M54,44.5 a9.5,9.5 0 1,0 0.01,0 Z" />
-    <path android:strokeColor="#FF000000" android:strokeWidth="7"
-        android:strokeLineCap="round" android:strokeLineJoin="round"
-        android:pathData="M66.02,41.98 A17,17 0 1,0 71,54 L64,54" />
     <path android:fillColor="#FF000000"
-        android:pathData="M54,49 a5,5 0 1,0 0.01,0 Z" />
+        android:pathData="M52.16,60.77 L63.73,60.77 A8.5,8.5 0 0,1 72.23,69.27 L72.23,72 A8.5,8.5 0 0,1 63.73,80.5 L52.16,80.5 A8.5,8.5 0 0,1 43.66,72 L43.66,69.27 A8.5,8.5 0 0,1 52.16,60.77 Z M59.37,53.29 L59.37,64.17 A3.61,3.61 0 0,1 52.16,64.17 L52.16,53.29 A3.61,3.61 0 0,1 59.37,53.29 Z M66.18,55.67 L66.18,64.85 A3.4,3.4 0 0,1 59.37,64.85 L59.37,55.67 A3.4,3.4 0 0,1 66.18,55.67 Z M72.23,58.73 L72.23,65.87 A3.13,3.13 0 0,1 65.97,65.87 L65.97,58.73 A3.13,3.13 0 0,1 72.23,58.73 Z M43.69,73.93 L36.89,67.47 A3.61,3.61 0 0,1 41.86,62.24 L48.66,68.7 A3.61,3.61 0 0,1 43.69,73.93 Z M52.09,43.08 L52.09,63.49 A4.22,4.22 0 0,1 43.66,63.49 L43.66,43.08 A4.22,4.22 0 0,1 52.09,43.08 Z" />
+    <path android:strokeColor="#FF000000" android:strokeWidth="2.59"
+        android:strokeLineCap="round"
+        android:pathData="M41.69,37.81 A7.14,7.14 0 0,1 54.06,37.81" />
+    <path android:strokeColor="#FF000000" android:strokeWidth="2.59"
+        android:strokeLineCap="round"
+        android:pathData="M37.69,33.98 A12.59,12.59 0 0,1 58.06,33.98" />
 </vector>
