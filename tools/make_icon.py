@@ -1,4 +1,5 @@
-"""Generate Gestura's icons (launcher layers, themed icon, status-bar icon, store PNG) from one geometry.
+"""Generate Gestura's icons (launcher layers, themed icon, status-bar icon, store icon) and the
+Play Store feature graphic from one geometry.
 
 Design: a hand tapping with its index finger, with a double ripple above the fingertip
 (a double-tap), drawn as flat overlapping shapes on white.
@@ -238,6 +239,48 @@ def render(size, circle):
     return img.resize((size, size), Image.LANCZOS)
 
 
+FONTS = "C:/Windows/Fonts"  # Segoe UI, as in the original banner
+TITLE, TAGLINE = "Gestura", ["Double-tap to lock, and more", "gestures from other phones"]
+
+
+def feature_graphic(path):
+    """Play Store feature graphic (1024x500): the icon on a soft light background, name and tagline."""
+    from PIL import ImageFont
+    W_, H_, SS = 1024, 500, 2
+    w, h = W_ * SS, H_ * SS
+    # soft diagonal wash: white to a pale indigo
+    bg = Image.new("RGB", (w, h))
+    px = bg.load()
+    a, b = (255, 255, 255), (232, 234, 253)
+    for y in range(h):
+        for x in range(0, w):
+            t = min(1.0, max(0.0, (x / w) * 0.55 + (y / h) * 0.45))
+            px[x, y] = tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3))
+    img = bg.convert("RGBA")
+    # faint double ripple behind the icon, echoing the glyph
+    cx, cy, d = 205 * SS, 250 * SS, ImageDraw.Draw(img)
+    for r, alpha in ((250, 26), (330, 16)):
+        ring = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        ImageDraw.Draw(ring).ellipse([cx - r * SS, cy - r * SS, cx + r * SS, cy + r * SS],
+                                     outline=(79, 91, 234, alpha), width=10 * SS)
+        img.alpha_composite(ring)
+    icon_px = 300 * SS
+    icon = render(icon_px // SS, True).resize((icon_px, icon_px), Image.LANCZOS)
+    shadow = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    ImageDraw.Draw(shadow).ellipse([cx - icon_px // 2, cy - icon_px // 2 + 10 * SS,
+                                    cx + icon_px // 2, cy + icon_px // 2 + 10 * SS], fill=(40, 44, 110, 70))
+    img.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(18 * SS)))
+    img.alpha_composite(icon, (cx - icon_px // 2, cy - icon_px // 2))
+    d = ImageDraw.Draw(img)
+    title = ImageFont.truetype(os.path.join(FONTS, "segoeuib.ttf"), 112 * SS)
+    tag = ImageFont.truetype(os.path.join(FONTS, "segoeui.ttf"), 38 * SS)
+    x = 405 * SS
+    d.text((x, 148 * SS), TITLE, font=title, fill=(31, 33, 64))
+    for i, line in enumerate(TAGLINE):
+        d.text((x, (300 + i * 54) * SS), line, font=tag, fill=(84, 88, 122))
+    img.convert("RGB").resize((W_, H_), Image.LANCZOS).save(path)
+
+
 if __name__ == "__main__":
     repo, preview = sys.argv[1], sys.argv[2]
     d = os.path.join(repo, "app", "src", "main", "res", "drawable")
@@ -246,6 +289,7 @@ if __name__ == "__main__":
         with open(os.path.join(d, name + ".xml"), "w", encoding="utf-8", newline="\n") as fh:
             fh.write(body)
     render(512, False).convert("RGB").save(os.path.join(repo, "store", "icon-512.png"))
+    feature_graphic(os.path.join(repo, "store", "feature-graphic-1024x500.png"))
     sheet = Image.new("RGBA", (760, 340), (32, 33, 36, 255))
     ImageDraw.Draw(sheet).rectangle([380, 0, 760, 340], fill=(236, 239, 244, 255))
     sheet.alpha_composite(render(300, True), (40, 20))
