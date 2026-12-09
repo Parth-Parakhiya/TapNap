@@ -59,7 +59,7 @@ Before each new release, raise `versionCode` (and usually `versionName`) in `app
 **Graphics (ready in `store/`):**
 - `store/icon-512.png`: 512×512 app icon
 - `store/feature-graphic-1024x500.png`: feature graphic
-- `store/screenshots/`: 5 phone screenshots (welcome, privacy, try it, ready, actions). **Retake these before uploading:** they still show the old TapNap name and the old home screen.
+- `store/screenshots/`: 6 phone screenshots, 1080×1920 (9:16) with English captions: double-tap, home, motion gestures, shortcuts panel, edge gestures, privacy. Made with `tools/store_screenshots.py` from emulator captures (light theme). For translated listings, recapture in each language and translate the captions in that script.
 
 **Translations:** the app ships in English, Spanish, German, French, Portuguese (Brazil), Hindi and Japanese. Add translated store listings in Play Console for the same languages.
 
