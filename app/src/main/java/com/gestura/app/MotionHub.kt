@@ -144,7 +144,9 @@ class MotionHub(
     private fun applyThresholds(a: Active) {
         chop.threshold = ChopDetector.thresholdFor(GesturePrefs.int(context, GesturePrefs.CHOP_SENS))
         twist.threshold = TwistDetector.thresholdFor(GesturePrefs.int(context, GesturePrefs.TWIST_SENS))
-        chop.maxTwistRate = if (a.twist) twist.threshold * 0.8f else Float.MAX_VALUE
+        // Gyro samples only arrive with twist on; then a twist mustn't also count as a chop or shake.
+        chop.twistRate = twist.threshold
+        shake.twistRate = twist.threshold
         backTap.threshold = BackTapDetector.thresholdFor(GesturePrefs.int(context, GesturePrefs.BACK_TAP_SENS))
         backTap.maxTaps = if (a.testing == Feature.BACK_TAP ||
             !GesturePrefs.action(context, GesturePrefs.BACK_TAP_TRIPLE).isNone

@@ -125,13 +125,27 @@ open_drawer() {
   sleep 2.5
 }
 tap2()   { A logcat -c; A shell "input tap $1 $2; input tap $1 $2"; sleep 1.5; }
+# A height on the lock screen that no notification covers (Safety Center re-posts one that won't snooze).
+free_y() {
+  local rows; rows=$(A exec-out uiautomator dump /dev/tty 2>/dev/null | tr '>' '\n' |
+    grep -E 'resource-id="[^"]*(expandableNotificationRow|notification_shelf|notificationShelf)"' | grep -oE 'bounds="\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]"' |
+    sed -E 's/bounds="\[[0-9]+,([0-9]+)\]\[[0-9]+,([0-9]+)\]"/\1 \2/')
+  for y in $LY $((H * 70 / 100)) $((H * 62 / 100)) $((H * 78 / 100)); do
+    local hit=no
+    while read -r top bottom; do
+      [ -n "$top" ] && [ "$y" -ge "$top" ] && [ "$y" -le "$bottom" ] && hit=yes
+    done <<< "$rows"
+    [ $hit = no ] && { echo "$y"; return; }
+  done
+  echo "$LY"
+}
 
 unlock; tap2 $CX $CY
 L=$(log); S=$(wake); [[ "$L" == *"run LOCK on HOME -> true"* && "$S" != Awake ]] && r=ok || r=no
 result "home double-tap locks" $r "$S | $L"
 
 if lockscreen; then
-  tap2 $CX $LY
+  tap2 $CX "$(free_y)"
   L=$(log); S=$(wake); [[ "$L" == *"run LOCK on LOCK_SCREEN -> true"* && "$S" != Awake ]] && r=ok || r=no
   result "lock-screen double-tap turns display off" $r "$S | $L | $(A logcat -d -s Gestura | cut -c32- | tail -5 | tr '
 ' ' ') | $(A shell cmd notification list | tr '

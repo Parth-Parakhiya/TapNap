@@ -59,7 +59,8 @@ class MotionProcessor {
     /** One gyroscope sample (rad/s) at [t] ms. */
     fun gyro(t: Long, x: Float, y: Float, z: Float, emit: (MotionHub.Gesture) -> Unit) {
         val e = enabled
-        if (e.chop) chop.gyro(y)
+        if (e.chop) chop.gyro(x, y, z)
+        if (e.shake) shake.gyro(x, y, z)
         if (e.twist && twist.update(t, x, y, z)) {
             chop.reset() // the same wrist movement must not also count as a chop
             emit(MotionHub.Gesture.TWIST)

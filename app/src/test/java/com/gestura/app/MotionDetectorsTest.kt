@@ -22,9 +22,9 @@ class MotionDetectorsTest {
     }
 
     private fun countChops(samples: List<Sample>, gyroY: (Long) -> Float = { 0f }): Int {
-        val d = ChopDetector().apply { threshold = 16f; maxTwistRate = 5f }
+        val d = ChopDetector().apply { threshold = 16f; twistRate = 5f }
         return samples.count { s ->
-            d.gyro(gyroY(s.t))
+            d.gyro(0f, gyroY(s.t), 0f)
             d.update(s.t, s.x, s.y, s.z)
         }
     }

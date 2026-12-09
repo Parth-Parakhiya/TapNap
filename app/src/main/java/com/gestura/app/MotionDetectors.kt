@@ -52,37 +52,107 @@ fun sensitivityToThreshold(sensitivity: Int, atLeast: Float, atMost: Float): Flo
 }
 
 /**
- * Chop-chop: two short, forceful movements of the phone in quick succession,
- * with a calm moment between them. Fed linear acceleration (gravity removed).
+ * Follows the back-and-forth of one fast movement: picks the direction of the
+ * first strong sample and counts "lobes", the stretches where acceleration
+ * points one way along it and then the other. One chop is about two lobes
+ * (speed up, stop), two quick chops about four, and shaking more. Small
+ * wobbles and impact ringing don't count: a new lobe must reach [MIN_FRACTION]
+ * of the peak so far and come at least [MIN_LOBE_MS] after the last one.
+ */
+class Oscillation {
+    private val axis = FloatArray(3)
+    private var sign = 0f
+    private var lastLobe = 0L
+    var lobes = 0
+        private set
+    var peak = 0f
+        private set
+    var lastReversal = 0L
+        private set
+
+    fun start(t: Long, x: Float, y: Float, z: Float, mag: Float) {
+        axis[0] = x / mag; axis[1] = y / mag; axis[2] = z / mag
+        sign = 1f
+        lobes = 1
+        lastLobe = t
+        lastReversal = t
+        peak = mag
+    }
+
+    /** Returns true when this sample starts a new lobe. */
+    fun update(t: Long, x: Float, y: Float, z: Float, mag: Float, floor: Float): Boolean {
+        peak = max(peak, mag)
+        val along = x * axis[0] + y * axis[1] + z * axis[2]
+        if (abs(along) < max(floor, peak * MIN_FRACTION)) return false
+        val s = sign(along)
+        if (s == sign || t - lastLobe < MIN_LOBE_MS) return false
+        sign = s
+        lobes++
+        lastLobe = t
+        lastReversal = t
+        return true
+    }
+
+    companion object {
+        const val MIN_FRACTION = 0.3f
+        const val MIN_LOBE_MS = 40L
+    }
+}
+
+/** Largest rotation rate about each axis during a movement (rad/s). */
+class RotationPeak {
+    private val peak = FloatArray(3)
+
+    fun clear() = peak.fill(0f)
+
+    fun update(x: Float, y: Float, z: Float) {
+        peak[0] = max(peak[0], abs(x)); peak[1] = max(peak[1], abs(y)); peak[2] = max(peak[2], abs(z))
+    }
+
+    /** Mostly turning about the long (y) axis, at least [rate]: a twist of the wrist. */
+    fun isTwist(rate: Float) = peak[1] >= rate && peak[1] >= TWIST_DOMINANCE * max(peak[0], peak[2])
+
+    companion object {
+        const val TWIST_DOMINANCE = 1.2f
+    }
+}
+
+/**
+ * Chop-chop: two short, forceful movements of the phone in quick succession.
+ * Fed linear acceleration (gravity removed) and, when it runs, the gyroscope.
  *
- * Each chop is a "burst": acceleration above [threshold], which may dip
- * briefly while the arm decelerates. Bursts that last too long (swinging,
- * car turns) or come in threes and more (shaking) cancel the sequence.
+ * A "burst" is acceleration above [threshold] that may dip while the arm turns
+ * around. Fast chops run together into one burst of four or five lobes
+ * ([Oscillation]); gentler ones are two bursts of up to three lobes each with a
+ * calm moment between. Very short bursts (knocks, bumps) are ignored; long
+ * ones (swinging, car turns), shaking (six lobes or more) and twisting cancel.
  */
 class ChopDetector {
-    var threshold = 16f
+    var threshold = 17f
 
-    /** Rotation about the long axis above this (twisting) disqualifies a burst. */
-    var maxTwistRate = Float.MAX_VALUE
+    /** A burst that mostly turns about the long axis at this rate is a twist, not a chop. */
+    var twistRate = Float.MAX_VALUE
 
     /** Peak of the last burst relative to [threshold], for the live tester. */
     var lastStrength = 0f
         private set
 
+    private val wave = Oscillation()
+    private val rotation = RotationPeak()
     private var inBurst = false
     private var burstStart = 0L
     private var lastAbove = 0L
-    private var burstPeak = 0f
-    private var burstTwist = 0f
+    private var lastSample = 0L
+    private var activeMs = 0L
 
-    private val starts = ArrayList<Long>(4)
+    private var strokes = 0
+    private var lastStrokeStart = 0L
     private var lastBurstEnd = 0L
     private var tainted = false
     private var fired = false
 
-    /** Rotation rate about the phone's long (y) axis, if a gyroscope is running. */
-    fun gyro(rateY: Float) {
-        if (inBurst) burstTwist = max(burstTwist, abs(rateY))
+    fun gyro(x: Float, y: Float, z: Float) {
+        if (inBurst) rotation.update(x, y, z)
     }
 
     /** Returns true once when a chop-chop completes. */
@@ -92,26 +162,31 @@ class ChopDetector {
             if (!inBurst) {
                 inBurst = true
                 burstStart = t
-                burstPeak = 0f
-                burstTwist = 0f
+                activeMs = 0
+                rotation.clear()
+                wave.start(t, x, y, z, mag)
+            } else {
+                activeMs += (t - lastSample).coerceAtMost(MAX_STEP_MS)
             }
             lastAbove = t
-            burstPeak = max(burstPeak, mag)
         } else if (inBurst) {
-            if (mag >= threshold * HOLD_FRACTION) {
+            if (mag >= threshold * ACTIVE_FRACTION) activeMs += (t - lastSample).coerceAtMost(MAX_STEP_MS)
+            if (mag >= max(threshold * HOLD_FRACTION, wave.peak * PEAK_HOLD_FRACTION)) {
                 lastAbove = t
             } else if (t - lastAbove >= BURST_GAP_MS) {
                 endBurst()
             }
         }
+        lastSample = t
+        if (inBurst) wave.update(t, x, y, z, mag, threshold * LOBE_FRACTION)
 
-        if (inBurst || starts.isEmpty() && !tainted) return false
+        if (inBurst || strokes == 0 && !tainted) return false
         val quiet = t - lastBurstEnd
         if (quiet >= EPISODE_END_MS) {
             reset()
             return false
         }
-        if (!fired && !tainted && starts.size == 2 && quiet >= CONFIRM_QUIET_MS) {
+        if (!fired && !tainted && strokes == 2 && quiet >= CONFIRM_QUIET_MS) {
             fired = true
             return true
         }
@@ -120,39 +195,45 @@ class ChopDetector {
 
     private fun endBurst() {
         inBurst = false
+        lastStrength = wave.peak / threshold
+        if (activeMs < MIN_ACTIVE_MS) return // a knock or bump, not a chop
         lastBurstEnd = lastAbove
-        lastStrength = burstPeak / threshold
-        val duration = lastAbove - burstStart
-        if (duration > MAX_BURST_MS || burstTwist > maxTwistRate) {
+        val lobes = wave.lobes
+        if (lastAbove - burstStart > MAX_BURST_MS || lobes >= SHAKE_LOBES || rotation.isTwist(twistRate)) {
             tainted = true
             return
         }
-        val previous = starts.lastOrNull()
-        when {
-            previous == null -> starts += burstStart
-            burstStart - previous < MIN_GAP_MS -> Unit // the same chop's rebound
-            burstStart - previous > MAX_GAP_MS -> {
-                starts.clear()
-                starts += burstStart
-            }
-            else -> {
-                starts += burstStart
-                if (starts.size > 2) tainted = true
-            }
+        if (lobes >= DOUBLE_LOBES) {
+            // Both chops in one go.
+            if (strokes == 0) strokes = 2 else tainted = true
+            lastStrokeStart = burstStart
+            return
         }
+        if (strokes > 0 && burstStart - lastStrokeStart < MIN_GAP_MS) return // the same chop's rebound
+        if (strokes > 0 && burstStart - lastStrokeStart > MAX_GAP_MS) strokes = 0
+        strokes++
+        if (strokes > 2) tainted = true
+        lastStrokeStart = burstStart
     }
 
     fun reset() {
         inBurst = false
-        starts.clear()
+        strokes = 0
         tainted = false
         fired = false
     }
 
     companion object {
         const val HOLD_FRACTION = 0.35f
+        const val PEAK_HOLD_FRACTION = 0.12f
+        const val ACTIVE_FRACTION = 0.5f
+        const val LOBE_FRACTION = 0.5f
         const val BURST_GAP_MS = 80L
-        const val MAX_BURST_MS = 450L
+        const val MAX_STEP_MS = 20L
+        const val MIN_ACTIVE_MS = 60L
+        const val MAX_BURST_MS = 1100L
+        const val DOUBLE_LOBES = 4
+        const val SHAKE_LOBES = 6
         const val MIN_GAP_MS = 150L
         const val MAX_GAP_MS = 900L
         const val CONFIRM_QUIET_MS = 220L
@@ -257,6 +338,7 @@ class BackTapDetector {
     private val spikes = ArrayList<Long>(4)
     private var lastTouch = Long.MIN_VALUE / 2
     private var lastMoving = Long.MIN_VALUE / 2
+    private var lastSpike = Long.MIN_VALUE / 2
 
     /** A finger touched the screen at [t] (same clock as the sensor samples). */
     fun onTouch(t: Long) {
@@ -271,10 +353,15 @@ class BackTapDetector {
         val hz = z - slow[2]
         val g = gravity.update(t, x, y, z)
         val m = movement.update(t, x - g[0], y - g[1], z - g[2])
-        if (sqrt(m[0] * m[0] + m[1] * m[1] + m[2] * m[2]) > MOVING) lastMoving = t
-
         val az = abs(hz)
-        if (az >= threshold && az >= DOMINANCE * max(abs(hx), abs(hy))) {
+        val spike = az >= threshold && az >= DOMINANCE * max(abs(hx), abs(hy))
+        // A knock jolts the phone a little. For a moment after one only a strong movement
+        // counts, or the second knock would look like the phone being moved about.
+        val moving = sqrt(m[0] * m[0] + m[1] * m[1] + m[2] * m[2])
+        if (moving > MOVING && (moving > JOLT || !spike && t - lastSpike > SETTLE_MS)) lastMoving = t
+
+        if (spike) {
+            lastSpike = t
             lastStrength = az / threshold
             val last = spikes.lastOrNull()
             val accept = t - lastTouch > TOUCH_GUARD_MS &&
@@ -289,7 +376,9 @@ class BackTapDetector {
         val wait = if (spikes.size >= maxTaps) DECIDE_FAST_MS else MAX_GAP_MS
         if (t - last <= wait) return 0
         val n = spikes.size
+        val first = spikes.first()
         spikes.clear()
+        if (lastMoving >= first) return 0 // the phone was moving about, not held for knocks
         if (t - lastTouch <= TOUCH_GUARD_MS) return 0 // a touch arrived late
         return if (n in 2..maxTaps) n else 0
     }
@@ -309,6 +398,9 @@ class BackTapDetector {
         const val DOMINANCE = 1.3f
         const val TOUCH_GUARD_MS = 150L
         const val STILL_BEFORE_MS = 250L
+        /** After a knock, movement up to [JOLT] (m/s², smoothed) is its own jolt for this long. */
+        const val SETTLE_MS = 300L
+        const val JOLT = 6f
         const val MIN_GAP_MS = 90L
         const val MAX_GAP_MS = 500L
         const val DECIDE_FAST_MS = 60L
@@ -320,52 +412,52 @@ class BackTapDetector {
 
 /**
  * Shake: several fast back-and-forth movements along one direction. Fed
- * linear acceleration. Needs [REVERSALS] direction changes, each within
- * [MAX_REVERSAL_GAP_MS] of the previous one, so walking and single jolts
- * don't count.
+ * linear acceleration and, when it runs, the gyroscope. Needs [REVERSALS]
+ * direction changes ([Oscillation]), each within [MAX_REVERSAL_GAP_MS] of the
+ * previous one, so walking, single jolts, the ringing after a bump and a
+ * chop-chop (at most four) don't count. Twisting the wrist back and forth
+ * doesn't count either.
  */
 class ShakeDetector {
     var threshold = 15f
 
+    /** Movement that mostly turns about the long axis at this rate is a twist. */
+    var twistRate = Float.MAX_VALUE
+
     var lastStrength = 0f
         private set
 
-    private val axis = FloatArray(3)
-    private var lastSign = 0f
-    private var lastReversal = 0L
-    private var count = 0
+    private val wave = Oscillation()
+    private val rotation = RotationPeak()
+    private var active = false
     private var cooldownUntil = 0L
 
+    fun gyro(x: Float, y: Float, z: Float) {
+        if (active) rotation.update(x, y, z)
+    }
+
     fun update(t: Long, x: Float, y: Float, z: Float): Boolean {
-        if (count > 0 && t - lastReversal > MAX_REVERSAL_GAP_MS) count = 0
+        if (active && t - wave.lastReversal > MAX_REVERSAL_GAP_MS) active = false
         val mag = sqrt(x * x + y * y + z * z)
-        if (mag < threshold) return false
-        lastStrength = mag / threshold
-        if (count == 0) {
-            axis[0] = x / mag; axis[1] = y / mag; axis[2] = z / mag
-            lastSign = 1f
-            lastReversal = t
-            count = 1
+        if (!active) {
+            if (mag < threshold) return false
+            lastStrength = mag / threshold
+            active = true
+            rotation.clear()
+            wave.start(t, x, y, z, mag)
             return false
         }
-        val along = x * axis[0] + y * axis[1] + z * axis[2]
-        if (abs(along) < threshold * ALONG_FRACTION) return false
-        val s = sign(along)
-        if (s != lastSign) {
-            lastSign = s
-            lastReversal = t
-            count++
-            if (count >= REVERSALS && t >= cooldownUntil) {
-                count = 0
-                cooldownUntil = t + COOLDOWN_MS
-                return true
-            }
-        }
-        return false
+        if (mag >= threshold) lastStrength = max(lastStrength, mag / threshold)
+        if (!wave.update(t, x, y, z, mag, threshold * ALONG_FRACTION)) return false
+        if (wave.lobes - 1 < REVERSALS || t < cooldownUntil) return false
+        active = false
+        if (rotation.isTwist(twistRate)) return false
+        cooldownUntil = t + COOLDOWN_MS
+        return true
     }
 
     fun reset() {
-        count = 0
+        active = false
     }
 
     companion object {

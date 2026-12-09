@@ -50,7 +50,8 @@ class MotionRealisticTest {
             )
             chop.threshold = ChopDetector.thresholdFor(GesturePrefs.DEFAULT_SENS)
             twist.threshold = TwistDetector.thresholdFor(GesturePrefs.DEFAULT_SENS)
-            chop.maxTwistRate = twist.threshold * 0.8f // as MotionHub sets it with twist on
+            chop.twistRate = twist.threshold // as MotionHub sets them
+            shake.twistRate = twist.threshold
             this.backTap.threshold = BackTapDetector.thresholdFor(GesturePrefs.DEFAULT_SENS)
             shake.threshold = ShakeDetector.thresholdFor(GesturePrefs.DEFAULT_SENS)
         }
