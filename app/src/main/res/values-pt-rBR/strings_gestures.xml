@@ -207,6 +207,9 @@
     <string name="panel_labels">Mostrar nomes</string>
     <string name="panel_blur">Desfocar atrás do painel</string>
     <string name="panel_empty">Ainda não há atalhos</string>
+    <string name="panel_recent">Recentes</string>
+    <string name="panel_recents">Mostrar apps recentes</string>
+    <string name="panel_recents_sub">Com base nos apps que você abre. Fica só neste smartphone.</string>
     <string name="panel_edit">Editar</string>
     <string name="panel_preview">Abrir o painel</string>
     <string name="brightness_adaptive">Desativar o brilho adaptável ao deslizar</string>

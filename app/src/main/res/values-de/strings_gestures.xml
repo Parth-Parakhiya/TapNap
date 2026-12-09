@@ -206,6 +206,9 @@
     <string name="panel_labels">Namen anzeigen</string>
     <string name="panel_blur">Hintergrund unscharf</string>
     <string name="panel_empty">Noch keine Verknüpfungen</string>
+    <string name="panel_recent">Zuletzt verwendet</string>
+    <string name="panel_recents">Zuletzt verwendete Apps zeigen</string>
+    <string name="panel_recents_sub">Aus den Apps, die du öffnest. Bleibt nur auf diesem Smartphone.</string>
     <string name="panel_edit">Bearbeiten</string>
     <string name="panel_preview">Leiste öffnen</string>
     <string name="brightness_adaptive">Automatische Helligkeit beim Wischen ausschalten</string>

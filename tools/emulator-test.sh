@@ -80,6 +80,7 @@ if ! A install -r "$APK" >/dev/null 2>&1; then
   A install "$APK" >/dev/null 2>&1 || { echo "FAIL could not install $APK"; exit 1; }
 fi
 echo "installed"
+A shell pm clear com.gestura.app >/dev/null   # start from default settings, whatever earlier runs left
 A shell settings put secure enabled_accessibility_services com.gestura.app/com.gestura.app.GesturaService
 A shell settings put secure accessibility_enabled 1
 A shell settings put system screen_off_timeout 600000

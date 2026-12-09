@@ -104,6 +104,8 @@ class GesturaService : AccessibilityService(), SharedPreferences.OnSharedPrefere
     private var homePackage: String? = null
     private var pending: Runnable? = null
     private var edgePending: Runnable? = null
+    /** Where the finger is on the edge during a swipe (screen y), so the panel opens there. */
+    private var edgeY: Float? = null
     private var stripSuppressedUntil = 0L
     private var edgesSuppressedUntil = 0L
     private val gameCache = HashMap<String, Boolean>()
@@ -167,7 +169,7 @@ class GesturaService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         })
         val actions = ActionRunner(this, { torch }, { hud })
         runner = actions
-        panel = ShortcutsPanel(this, actions::isActive, ::onPanelPick) { refresh() }
+        panel = ShortcutsPanel(this, actions::isActive, ::onPanelPick, ::onPanelToggle) { refresh() }
         edges = EdgeHandles(this, this)
         edgeBubble = EdgeBubble(this)
         bubble = FloatingButton(this, this)
@@ -248,6 +250,7 @@ class GesturaService : AccessibilityService(), SharedPreferences.OnSharedPrefere
             AccessibilityEvent.TYPE_VIEW_SCROLLED -> markUiActivity(event)
 
             AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED -> {
+                event.packageName?.let { RecentApps.onForeground(this, it.toString()) }
                 markUiActivity(event)
                 refresh()
             }
@@ -482,14 +485,16 @@ class GesturaService : AccessibilityService(), SharedPreferences.OnSharedPrefere
             performGlobalAction(GLOBAL_ACTION_BACK)
             return
         }
-        runGesture(choice, side)
+        runGesture(choice, PanelAnchor(side, edgeY))
     }
 
     override fun onEdgeDown(side: Side) {
+        edgeY = null
         edgeBubble?.prepare(side)
     }
 
     override fun onEdgeDrag(side: Side, y: Float, pull: Float, move: EdgeMove?) {
+        edgeY = y
         edgeBubble?.drag(y, pull, move?.let { edgeIcon(side, it) })
     }
 
@@ -514,7 +519,7 @@ class GesturaService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         cancelEdgePending()
         if (taps >= 2) {
             edgeTaps.reset()
-            runGesture(double, side)
+            runGesture(double, PanelAnchor(side))
             return
         }
         val r = Runnable {
@@ -552,7 +557,7 @@ class GesturaService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         !GesturePrefs.action(this, bubbleSlot(press)).isNone
 
     override fun onBubble(press: FloatingButton.Press, side: Side) {
-        runGesture(GesturePrefs.action(this, bubbleSlot(press)), side)
+        runGesture(GesturePrefs.action(this, bubbleSlot(press)), PanelAnchor(side, bubble?.centerY))
     }
 
     override fun onBubbleMoved(side: Side, yFraction: Float) {
@@ -564,14 +569,17 @@ class GesturaService : AccessibilityService(), SharedPreferences.OnSharedPrefere
 
     // ---- shortcuts panel ---------------------------------------------------------------
 
-    /** Opens the shortcuts panel, sliding in from [anchor] (centred if null). */
-    fun openPanel(anchor: Side?): Boolean {
+    /**
+     * Opens the shortcuts panel on [side] (centred if null), level with [y]
+     * (screen pixels; the middle of the screen if null).
+     */
+    fun openPanel(side: Side?, y: Float? = null): Boolean {
         val p = panel ?: return false
         if (p.isOpen) {
             p.close()
             return true
         }
-        val ok = p.open(anchor)
+        val ok = p.open(side, y, RecentApps.forPanel(this, GesturePrefs.int(this, GesturePrefs.PANEL_COLUMNS)))
         refresh() // hides the handles and floating button while it's open
         return ok
     }
@@ -582,6 +590,11 @@ class GesturaService : AccessibilityService(), SharedPreferences.OnSharedPrefere
             is PanelItem.App -> ActionChoice(TapAction.OPEN_APP, item.packageName)
         }
         runner?.run(choice)
+    }
+
+    /** A toggle in the open panel: flip it and keep the panel open. */
+    private fun onPanelToggle(action: TapAction) {
+        runner?.run(ActionChoice(action))
     }
 
     private fun finishEdgeAdjust() {
@@ -636,7 +649,7 @@ class GesturaService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         }
     }
 
-    private fun runGesture(choice: ActionChoice, anchor: Side? = null) {
+    private fun runGesture(choice: ActionChoice, anchor: PanelAnchor? = null) {
         runner?.run(choice, anchor) { ok -> if (ok) Prefs.recordSuccess(this) }
     }
 

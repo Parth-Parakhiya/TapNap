@@ -25,10 +25,10 @@ class ActionRunner(
     private val power = service.getSystemService(PowerManager::class.java)
 
     /**
-     * @param anchor which side of the screen the gesture came from (opens the panel there)
+     * @param anchor where on screen the gesture came from (opens the panel there)
      * @param onResult Android's answer; for a faded lock it arrives after the fade
      */
-    fun run(choice: ActionChoice, anchor: Side? = null, onResult: (Boolean) -> Unit = {}) {
+    fun run(choice: ActionChoice, anchor: PanelAnchor? = null, onResult: (Boolean) -> Unit = {}) {
         val action = choice.action
         if (choice.isNone) return onResult(false)
         val done: (Boolean) -> Unit = { ok ->
@@ -43,7 +43,7 @@ class ActionRunner(
         done(perform(choice, anchor))
     }
 
-    private fun perform(choice: ActionChoice, anchor: Side?): Boolean = when (choice.action) {
+    private fun perform(choice: ActionChoice, anchor: PanelAnchor?): Boolean = when (choice.action) {
         TapAction.NONE, TapAction.LOCK -> false
         TapAction.SCREENSHOT -> global(AccessibilityService.GLOBAL_ACTION_TAKE_SCREENSHOT, buzz = false)
         TapAction.NOTIFICATIONS -> global(AccessibilityService.GLOBAL_ACTION_NOTIFICATIONS)
@@ -55,7 +55,7 @@ class ActionRunner(
         TapAction.POWER_MENU -> global(AccessibilityService.GLOBAL_ACTION_POWER_DIALOG)
         TapAction.SHORTCUTS_PANEL -> {
             service.buzz()
-            service.openPanel(anchor)
+            service.openPanel(anchor?.side, anchor?.y)
         }
         TapAction.FLASHLIGHT -> flashlight()
         TapAction.CAMERA -> launch(LaunchActivity.WHAT_CAMERA)

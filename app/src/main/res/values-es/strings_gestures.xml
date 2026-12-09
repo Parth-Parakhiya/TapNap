@@ -207,6 +207,9 @@
     <string name="panel_labels">Mostrar nombres</string>
     <string name="panel_blur">Desenfocar detrás del panel</string>
     <string name="panel_empty">Aún no hay accesos directos</string>
+    <string name="panel_recent">Recientes</string>
+    <string name="panel_recents">Mostrar apps recientes</string>
+    <string name="panel_recents_sub">Según las apps que abres. Solo se guarda en este teléfono.</string>
     <string name="panel_edit">Editar</string>
     <string name="panel_preview">Abrir el panel</string>
     <string name="brightness_adaptive">Desactivar el brillo automático al deslizar</string>

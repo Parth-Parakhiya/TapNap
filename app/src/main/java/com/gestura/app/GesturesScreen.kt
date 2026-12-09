@@ -919,6 +919,7 @@ private fun PanelOptions(status: AppStatus) {
             valueText = { it.toString() },
         )
         PrefSwitch(stringResource(R.string.panel_labels), null, GesturePrefs.PANEL_LABELS)
+        PrefSwitch(stringResource(R.string.panel_recents), stringResource(R.string.panel_recents_sub), GesturePrefs.PANEL_RECENTS)
         val blurPossible = remember { context.getSystemService(WindowManager::class.java).isCrossWindowBlurEnabled }
         if (blurPossible) PrefSwitch(stringResource(R.string.panel_blur), null, GesturePrefs.PANEL_BLUR)
     }

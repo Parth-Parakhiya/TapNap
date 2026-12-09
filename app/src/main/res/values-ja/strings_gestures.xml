@@ -205,6 +205,9 @@
     <string name="panel_labels">名前を表示</string>
     <string name="panel_blur">パネルの背景をぼかす</string>
     <string name="panel_empty">ショートカットはまだありません</string>
+    <string name="panel_recent">最近</string>
+    <string name="panel_recents">最近使ったアプリを表示</string>
+    <string name="panel_recents_sub">開いたアプリから学習します。このスマートフォン内にのみ保存されます。</string>
     <string name="panel_edit">編集</string>
     <string name="panel_preview">パネルを開く</string>
     <string name="brightness_adaptive">スライド時に明るさの自動調節をオフにする</string>

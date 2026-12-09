@@ -207,6 +207,9 @@
     <string name="panel_labels">Afficher les noms</string>
     <string name="panel_blur">Flouter derrière le panneau</string>
     <string name="panel_empty">Aucun raccourci pour l\'instant</string>
+    <string name="panel_recent">Récentes</string>
+    <string name="panel_recents">Afficher les applis récentes</string>
+    <string name="panel_recents_sub">D\'après les applis que vous ouvrez. Reste uniquement sur ce téléphone.</string>
     <string name="panel_edit">Modifier</string>
     <string name="panel_preview">Ouvrir le panneau</string>
     <string name="brightness_adaptive">Désactiver la luminosité adaptative en glissant</string>

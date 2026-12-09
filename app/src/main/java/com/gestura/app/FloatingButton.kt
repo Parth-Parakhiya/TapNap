@@ -105,6 +105,9 @@ class FloatingButton(
         return ((6 + inset) * view.density).toInt()
     }
 
+    /** Middle of the button, in screen pixels from the top (the panel opens beside it). */
+    val centerY: Float get() = params.y + params.height / 2f
+
     private fun place(side: Side, yFraction: Float) {
         val b = bounds()
         params.x = if (side == Side.LEFT) margin(side) else b.width() - params.width - margin(side)

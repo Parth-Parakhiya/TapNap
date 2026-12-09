@@ -206,6 +206,9 @@
     <string name="panel_labels">नाम दिखाएं</string>
     <string name="panel_blur">पैनल के पीछे धुंधला करें</string>
     <string name="panel_empty">अभी कोई शॉर्टकट नहीं है</string>
+    <string name="panel_recent">हाल ही के</string>
+    <string name="panel_recents">हाल ही के ऐप्लिकेशन दिखाएं</string>
+    <string name="panel_recents_sub">आपके खोले गए ऐप्लिकेशन से। सिर्फ़ इसी फ़ोन पर रहता है।</string>
     <string name="panel_edit">बदलाव करें</string>
     <string name="panel_preview">पैनल खोलें</string>
     <string name="brightness_adaptive">स्लाइड करने पर अडैप्टिव ब्राइटनेस बंद करें</string>

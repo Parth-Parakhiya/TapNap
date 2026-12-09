@@ -235,6 +235,9 @@
     <string name="panel_labels">Show names</string>
     <string name="panel_blur">Blur behind the panel</string>
     <string name="panel_empty">No shortcuts yet</string>
+    <string name="panel_recent">Recent</string>
+    <string name="panel_recents">Show recent apps</string>
+    <string name="panel_recents_sub">Learned from the apps you open. Kept on this phone only.</string>
     <string name="panel_edit">Edit</string>
     <string name="panel_preview">Open the panel</string>
 

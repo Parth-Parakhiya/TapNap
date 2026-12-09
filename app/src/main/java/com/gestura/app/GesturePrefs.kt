@@ -83,6 +83,7 @@ object GesturePrefs {
     const val PANEL_COLUMNS = "panel_columns"
     const val PANEL_LABELS = "panel_labels"
     const val PANEL_BLUR = "panel_blur"
+    const val PANEL_RECENTS = "panel_recents"
 
     const val BRIGHTNESS_ADAPTIVE_OFF = "brightness_adaptive_off"
     const val BRIGHTNESS_SPEED = "brightness_speed"
@@ -164,7 +165,7 @@ object GesturePrefs {
 
     fun defaultOn(key: String): Boolean = when (key) {
         POCKET_GUARD, EDGE_RIGHT, EDGE_HIDE_FULLSCREEN, EDGE_HIDE_KEYBOARD,
-        BUBBLE_HIDE_FULLSCREEN, BUBBLE_HIDE_KEYBOARD, PANEL_LABELS, PANEL_BLUR,
+        BUBBLE_HIDE_FULLSCREEN, BUBBLE_HIDE_KEYBOARD, PANEL_LABELS, PANEL_BLUR, PANEL_RECENTS,
         PUT_AWAY_FACE_DOWN, PUT_AWAY_POCKET, WAVE_MEDIA_ONLY, VOLUME_LOCK_SCREEN,
         BRIGHTNESS_ADAPTIVE_OFF, MOTION_LOCK_SCREEN -> true
         else -> false
