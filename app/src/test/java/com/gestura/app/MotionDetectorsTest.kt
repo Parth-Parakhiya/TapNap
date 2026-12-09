@@ -4,6 +4,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import kotlin.math.PI
+import kotlin.math.cos
 import kotlin.math.sin
 
 /** Synthetic sensor traces: each test feeds samples the way the sensor would. */
@@ -219,5 +220,71 @@ class MotionDetectorsTest {
         }
         // Halfway on the slider is far below half the light, like Android's own slider.
         assertTrue(BrightnessCurve.gammaToLinear(0.5f) < 0.1f)
+    }
+
+    // ---- put away in a pocket -------------------------------------------------------
+
+    /** Gravity (y, z) with the phone tilted back [deg] from upright (0 = upright, 180 = upside down). */
+    private fun tilted(deg: Double): Pair<Float, Float> =
+        Math.toRadians(deg).let { (9.81 * cos(it)).toFloat() to (9.81 * sin(it)).toFloat() }
+
+    /** Feeds 20 Hz accelerometer samples from [from] to [until], pose from [pose]. */
+    private fun PocketDetector.feed(from: Long, until: Long, pose: (Long) -> Pair<Float, Float>) {
+        for (t in from..until step 50) {
+            val (y, z) = pose(t)
+            accel(t, 0f, y, z)
+        }
+    }
+
+    @Test
+    fun thumbOverTheSensorWhileReadingDoesNotLock() {
+        val d = PocketDetector().apply { delayMs = 2000 }
+        d.feed(0, 8000) { tilted(40.0) }
+        d.proximity(5000, near = true)
+        assertEquals(false, d.shouldLock(7000))
+        assertEquals(false, d.shouldLock(8000))
+    }
+
+    @Test
+    fun puttingInAPocketLocks() {
+        val d = PocketDetector().apply { delayMs = 2000 }
+        // Reading, then turned upside down and slid in over half a second.
+        d.feed(0, 7000) { t ->
+            when {
+                t < 4000 -> tilted(40.0)
+                t < 4500 -> tilted(40.0 + 140.0 * (t - 4000) / 500)
+                else -> tilted(180.0)
+            }
+        }
+        d.proximity(4400, near = true)
+        assertEquals(false, d.shouldLock(6000)) // not yet
+        assertTrue(d.shouldLock(6400))
+    }
+
+    @Test
+    fun usingTheScreenWhileCoveredDoesNotLock() {
+        val d = PocketDetector().apply { delayMs = 2000 }
+        d.feed(0, 7000) { t -> if (t < 4000) tilted(40.0) else tilted(180.0) }
+        d.proximity(4400, near = true)
+        d.onUse(5000)
+        assertEquals(false, d.shouldLock(6400))
+    }
+
+    @Test
+    fun uncoveringStartsOver() {
+        val d = PocketDetector().apply { delayMs = 2000 }
+        d.feed(0, 7000) { t -> if (t < 4000) tilted(40.0) else tilted(180.0) }
+        d.proximity(4100, near = true)
+        d.proximity(5000, near = false)
+        assertEquals(false, d.shouldLock(6400))
+    }
+
+    @Test
+    fun withoutTheAccelerometerOnlyScreenUseCounts() {
+        val d = PocketDetector().apply { delayMs = 2000 }
+        d.proximity(1000, near = true)
+        assertTrue(d.shouldLock(3000))
+        d.onUse(3500)
+        assertEquals(false, d.shouldLock(4000))
     }
 }

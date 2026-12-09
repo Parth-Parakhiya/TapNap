@@ -1,6 +1,7 @@
 package com.gestura.app
 
 import kotlin.math.abs
+import kotlin.math.acos
 import kotlin.math.exp
 import kotlin.math.hypot
 import kotlin.math.ln
@@ -533,6 +534,93 @@ class FlipDetector {
         const val UP_Z = -6.5f
         const val STILL_TOLERANCE = 2.5f
         const val UP_CONFIRM_MS = 300L
+    }
+}
+
+/**
+ * Put away in a pocket or bag: the proximity sensor stays covered for [delayMs]
+ * with the screen on. A thumb resting over the sensor while using the phone
+ * mustn't lock it, so this also needs:
+ *  - no use of the screen (touches, scrolls) from [USE_GUARD_MS] before the
+ *    cover until the decision, and
+ *  - the phone to have moved the way putting it away does around the moment it
+ *    was covered: turned by [TURN_DEGREES] or more, or jolted by [JOLT] or more.
+ * Without accelerometer samples only the first rule applies.
+ */
+class PocketDetector {
+    var delayMs = 2000L
+
+    private val gravity = LowPass(GRAVITY_TAU_MS)
+    private class Tilt(val t: Long, val x: Float, val y: Float, val z: Float)
+
+    /** Gravity direction every [HISTORY_STEP_MS], for the last [HISTORY_MS]. */
+    private val history = ArrayDeque<Tilt>()
+    private var lastAccel = NEVER
+    private var lastJolt = NEVER
+    private var lastUse = NEVER
+    private var coveredAt = -1L
+
+    fun accel(t: Long, x: Float, y: Float, z: Float) {
+        val g = gravity.update(t, x, y, z)
+        val lx = x - g[0]; val ly = y - g[1]; val lz = z - g[2]
+        if (lastAccel != NEVER && sqrt(lx * lx + ly * ly + lz * lz) >= JOLT) lastJolt = t
+        lastAccel = t
+        val newest = history.lastOrNull()
+        if (newest == null || t - newest.t >= HISTORY_STEP_MS) {
+            history.addLast(Tilt(t, g[0], g[1], g[2]))
+            while (t - history.first().t > HISTORY_MS) history.removeFirst()
+        }
+    }
+
+    /** The screen was touched, scrolled or changed at [t]. */
+    fun onUse(t: Long) {
+        lastUse = t
+    }
+
+    fun proximity(t: Long, near: Boolean) {
+        coveredAt = if (!near) -1L else if (coveredAt < 0) t else coveredAt
+    }
+
+    /** Call once [delayMs] has passed since the cover began. */
+    fun shouldLock(t: Long): Boolean {
+        val since = coveredAt
+        if (since < 0 || t - since < delayMs) return false
+        if (lastUse >= since - USE_GUARD_MS) return false
+        if (t - lastAccel > NO_DATA_MS) return true // accelerometer off: can't judge movement
+        if (lastJolt in since - MOVE_WINDOW_MS..since + MOVE_WINDOW_AFTER_MS) return true
+        val now = gravity.value
+        return history.any { h ->
+            h.t in since - MOVE_WINDOW_MS..since && angleDegrees(h, now) >= TURN_DEGREES
+        }
+    }
+
+    private fun angleDegrees(h: Tilt, g: FloatArray): Float {
+        val a = sqrt(h.x * h.x + h.y * h.y + h.z * h.z)
+        val b = sqrt(g[0] * g[0] + g[1] * g[1] + g[2] * g[2])
+        if (a < 1f || b < 1f) return 0f
+        val cos = ((h.x * g[0] + h.y * g[1] + h.z * g[2]) / (a * b)).coerceIn(-1f, 1f)
+        return Math.toDegrees(acos(cos).toDouble()).toFloat()
+    }
+
+    fun reset() {
+        gravity.reset()
+        history.clear()
+        lastAccel = NEVER
+        lastJolt = NEVER
+        coveredAt = -1L
+    }
+
+    companion object {
+        private const val NEVER = Long.MIN_VALUE / 2
+        const val GRAVITY_TAU_MS = 250f
+        const val HISTORY_STEP_MS = 100L
+        const val HISTORY_MS = 6000L
+        const val USE_GUARD_MS = 1000L
+        const val MOVE_WINDOW_MS = 1500L
+        const val MOVE_WINDOW_AFTER_MS = 500L
+        const val TURN_DEGREES = 30f
+        const val JOLT = 6f
+        const val NO_DATA_MS = 1000L
     }
 }
 

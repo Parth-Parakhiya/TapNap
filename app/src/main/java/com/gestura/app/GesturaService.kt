@@ -344,7 +344,9 @@ class GesturaService : AccessibilityService(), SharedPreferences.OnSharedPrefere
             screenTaps.reset()
             val quiet = screenTaps.quietSince(now)
             val still = currentSurface() == expected
-            val blocked = blockReason(expected)
+            val blocked = blockReason(expected) ?: "phone swung (chop or shake)".takeIf {
+                motion?.swungWithin(delay + SWING_GUARD_MS) == true
+            }
             log { "confirm $taps taps: quiet=$quiet sameSurface=$still blocked=$blocked" }
             if (BuildConfig.DEBUG && Prefs.of(this).getBoolean("debug_dump", false)) {
                 log { "visible ids: ${visibleIds()}" }
@@ -359,6 +361,7 @@ class GesturaService : AccessibilityService(), SharedPreferences.OnSharedPrefere
     private fun markUiActivity(event: AccessibilityEvent) {
         if (event.packageName == packageName || isLockScreenTapEcho(event)) return
         screenTaps.onUiActivity(SystemClock.uptimeMillis())
+        motion?.onUiActivity()
         if (BuildConfig.DEBUG && (surface == Surface.HOME || surface == Surface.LOCK_SCREEN)) {
             log {
                 "ui activity ${AccessibilityEvent.eventTypeToString(event.eventType)} " +
@@ -1121,6 +1124,8 @@ class GesturaService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         private const val TAG = "Gestura"
         private const val DEBUG_FIRE = "debug_fire"
         private const val CONFIRM_DELAY_MS = 150L
+        /** How long before a double tap is confirmed a swing of the phone still voids it. */
+        private const val SWING_GUARD_MS = 1000L
         private const val PASS_THROUGH_MS = 600L
         private const val SYSTEM_UI = "com.android.systemui"
         private const val DEFAULT_BUBBLE_Y = 400

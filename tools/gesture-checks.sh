@@ -201,10 +201,15 @@ S=$(wake); upright
 [[ "$S" != Awake ]] && r=ok || r=no
 result "put away face down locks" $r "$S"
 off put_away_face_down; on put_away_pocket
-home; sleep 1; near; sleep 4
-S=$(wake); far
+# Held to read (tilted back 40°), then turned upside down into a pocket.
+home; sensor acceleration 0:7.5:6.3; sleep 2; sensor acceleration 0:-9.81:0; near; sleep 4
+S=$(wake); far; upright
 [[ "$S" != Awake ]] && r=ok || r=no
 result "put away in a pocket locks" $r "$S"
+home; sensor acceleration 0:7.5:6.3; sleep 2; near; sleep 4
+S=$(wake); far; upright
+[[ "$S" = Awake ]] && r=ok || r=no
+result "covering the sensor while holding the phone still doesn't lock" $r "$S"
 home; sleep 1; near; sleep 0.8; far; sleep 3
 S=$(wake)
 [[ "$S" = Awake ]] && r=ok || r=no

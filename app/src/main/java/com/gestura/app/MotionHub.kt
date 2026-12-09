@@ -137,6 +137,7 @@ class MotionHub(
             shake = a.shake,
             flip = a.flip,
             putAwayFaceDown = a.putAwayFaceDown && a.screenOn && a.testing == null,
+            putAwayPocket = a.putAwayPocket && a.screenOn,
         )
         register(wanted(a))
     }
@@ -154,6 +155,7 @@ class MotionHub(
         shake.threshold = ShakeDetector.thresholdFor(GesturePrefs.int(context, GesturePrefs.SHAKE_SENS))
         flip.holdMs = GesturePrefs.int(context, GesturePrefs.FLIP_HOLD_MS).toLong()
         putAway.holdMs = a.putAwayDelayMs
+        motion.pocket.delayMs = a.putAwayDelayMs
         wave.doubleEnabled = a.testing == Feature.WAVE ||
             !GesturePrefs.action(context, GesturePrefs.WAVE_TWICE).isNone
     }
@@ -187,7 +189,7 @@ class MotionHub(
             val accelRate = when {
                 a.backTap -> BACK_TAP_RATE_US
                 a.chop || a.shake -> MOTION_RATE_US
-                a.flip || a.putAwayFaceDown -> SLOW_RATE_US
+                a.flip || a.putAwayFaceDown || a.putAwayPocket -> SLOW_RATE_US
                 else -> null
             }
             if (accelRate != null) accel?.let { out += Registration(it, accelRate, 0) }
@@ -228,7 +230,26 @@ class MotionHub(
     /** A finger touched the screen (back taps must not be confused with screen taps). */
     fun onTouch() {
         val t = SystemClock.elapsedRealtime()
-        sensorHandler.post { backTap.onTouch(t) }
+        sensorHandler.post {
+            backTap.onTouch(t)
+            motion.pocket.onUse(t)
+        }
+    }
+
+    /**
+     * Was the phone swung around (a chop, a shake) in the last [ms]? Taps made
+     * while it moves like that are fingers gripping it, not a double tap. Only
+     * known while the accelerometer runs (a movement gesture is on).
+     */
+    fun swungWithin(ms: Long): Boolean {
+        val last = motion.lastSwing
+        return last != Long.MIN_VALUE && SystemClock.elapsedRealtime() - last <= ms
+    }
+
+    /** Something on screen was clicked, scrolled or opened: the phone is in use, not in a pocket. */
+    fun onUiActivity() {
+        val t = SystemClock.elapsedRealtime()
+        sensorHandler.post { motion.pocket.onUse(t) }
     }
 
     /**
@@ -293,7 +314,9 @@ class MotionHub(
     }
 
     private val pocketLock = Runnable {
-        if (near == true && active.putAwayPocket && active.screenOn) fire(Gesture.PUT_AWAY)
+        if (near == true && active.putAwayPocket && active.screenOn &&
+            motion.pocket.shouldLock(SystemClock.elapsedRealtime())
+        ) fire(Gesture.PUT_AWAY)
     }
 
     private val waveTick = Runnable {
@@ -304,6 +327,7 @@ class MotionHub(
         val a = active
         val first = near == null
         near = isNear
+        motion.pocket.proximity(t, isNear)
         if (a.putAwayPocket && a.screenOn) {
             sensorHandler.removeCallbacks(pocketLock)
             if (isNear) sensorHandler.postDelayed(pocketLock, a.putAwayDelayMs)
