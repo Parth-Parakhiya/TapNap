@@ -22,6 +22,8 @@ class StatusBarStrip(
     private val onTap: (x: Float, y: Float) -> Unit,
     private val onSwipeDown: (twoFingers: Boolean) -> Unit,
     private val slide: Slide,
+    /** Called each time the strip's window is added, so overlays that must stay above it can re-add. */
+    private val onAttached: () -> Unit = {},
 ) {
     interface Slide {
         fun enabled(): Boolean
@@ -64,6 +66,7 @@ class StatusBarStrip(
         }
         params.height = heightPx
         shown = runCatching { windowManager.addView(view, params) }.isSuccess
+        if (shown) onAttached()
     }
 
     fun hide() {

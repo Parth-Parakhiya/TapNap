@@ -31,6 +31,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
 import android.widget.Toast
+import com.gestura.app.island.IslandController
+import com.gestura.app.island.islandAllowed
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -88,6 +90,7 @@ class GesturaService : AccessibilityService(), SharedPreferences.OnSharedPrefere
     private var fade: FadeOverlay? = null
     private var torch: Torch? = null
     private var hud: Hud? = null
+    private var island: IslandController? = null
     private var adjustCard: EdgeAdjustCard? = null
     private var panel: ShortcutsPanel? = null
     private var edges: EdgeHandles? = null
@@ -124,9 +127,11 @@ class GesturaService : AccessibilityService(), SharedPreferences.OnSharedPrefere
                 fade?.hide()
                 panel?.remove()
                 hud?.hide()
+                island?.screenOff()
                 volume?.cancel()
                 EdgeAdjust.active.value = false
             }
+            if (intent.action == Intent.ACTION_SCREEN_ON) island?.screenOn()
             if (intent.action != Intent.ACTION_USER_PRESENT) motion?.update(power.isInteractive)
             refresh()
         }
@@ -156,7 +161,8 @@ class GesturaService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         watcher = TouchWatcher(this) { onScreenTouchDown() }
         fade = FadeOverlay(this)
         torch = runCatching { Torch(this) }.getOrNull()
-        hud = Hud(this)
+        island = IslandController(this)
+        hud = Hud(this) { island?.hudSink() }
         adjustCard = EdgeAdjustCard(this) { finishEdgeAdjust() }
         brightness = BrightnessSlide(this) { hud }
         strip = StatusBarStrip(this, ::onStripTap, ::onStripSwipeDown, object : StatusBarStrip.Slide {
@@ -168,7 +174,7 @@ class GesturaService : AccessibilityService(), SharedPreferences.OnSharedPrefere
             override fun end() {
                 brightness?.end()
             }
-        })
+        }) { island?.raise() }
         keepAwake = KeepAwake(this)
         val actions = ActionRunner(this, { torch }, { hud }, { keepAwake })
         runner = actions
@@ -229,6 +235,7 @@ class GesturaService : AccessibilityService(), SharedPreferences.OnSharedPrefere
             key == Prefs.KEY_HOME || key == Prefs.KEY_LOCK_SCREEN || key == Prefs.KEY_STATUS_BAR ||
                 key == Prefs.KEY_IGNORE_GAMES || key == Prefs.KEY_EXCLUDED_APPS -> refresh()
             GesturePrefs.isGestureKey(key) -> {
+                if (key!!.startsWith("island_")) island?.refreshSettings()
                 updateKeyFilter()
                 motion?.update(power.isInteractive)
                 refresh()
@@ -270,6 +277,7 @@ class GesturaService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         super.onConfigurationChanged(newConfig)
         edges?.relayout()
         bubble?.relayout()
+        island?.refreshSettings()
         refresh()
     }
 
@@ -804,6 +812,7 @@ class GesturaService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         }
         updateEdges(f)
         updateBubble(f)
+        updateIsland(f)
     }
 
     private fun hiddenFor(f: Front, hideFullscreen: String, hideKeyboard: String): Boolean =
@@ -846,6 +855,24 @@ class GesturaService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         )
         e.show(config)
         edgesShown = config
+    }
+
+    private fun updateIsland(f: Front?) {
+        val i = island ?: return
+        // An app shown over the lock screen (camera, call) counts as an app: fullscreen hides it.
+        val locked = f != null && f.locked && !f.appOverLock
+        i.setVisibleContext(
+            f != null && islandAllowed(
+                on = GesturePrefs.on(this, GesturePrefs.ISLAND_ON),
+                geoVisible = i.geoVisible,
+                locked = locked,
+                lockPref = GesturePrefs.on(this, GesturePrefs.ISLAND_LOCK_SCREEN),
+                pkg = f.pkg,
+                isHome = f.isHome,
+                statusBarHeight = f.statusBarHeight,
+                excluded = f.pkg != null && !f.isHome && isExcluded(f.pkg),
+            ),
+        )
     }
 
     private fun updateBubble(f: Front?) {
@@ -1097,6 +1124,7 @@ class GesturaService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         strip?.hide()
         fade?.hide()
         hud?.hide()
+        island?.destroy()
         adjustCard?.hide()
         keepAwake?.turnOff()
         panel?.remove()
@@ -1111,6 +1139,7 @@ class GesturaService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         strip = null
         fade = null
         hud = null
+        island = null
         panel = null
         edges = null
         bubble = null

@@ -131,7 +131,7 @@ class ActionRunner(
         if (ok) {
             service.buzz()
             if (turningOn && autoOff > 0 && power.isInteractive) {
-                hud()?.show(TapAction.FLASHLIGHT.icon, service.getString(R.string.hud_flashlight_off_soon, autoOff))
+                hud()?.show(TapAction.FLASHLIGHT.icon, service.getString(R.string.hud_flashlight_off_soon, autoOff), key = "torch")
             }
         }
         return ok
@@ -165,7 +165,7 @@ class ActionRunner(
         )
         service.buzz()
         if (power.isInteractive) {
-            hud()?.show(TapAction.DO_NOT_DISTURB.icon, service.getString(if (on) R.string.hud_dnd_off else R.string.hud_dnd_on))
+            hud()?.show(TapAction.DO_NOT_DISTURB.icon, service.getString(if (on) R.string.hud_dnd_off else R.string.hud_dnd_on), key = "dnd")
         }
         return true
     }
@@ -178,7 +178,7 @@ class ActionRunner(
         if (!ok) return needsAccess() // leaving Silent needs Do Not Disturb access
         service.buzz()
         if (power.isInteractive) {
-            hud()?.show(TapAction.RING_VIBRATE.icon, service.getString(if (toVibrate) R.string.hud_vibrate else R.string.hud_ring))
+            hud()?.show(TapAction.RING_VIBRATE.icon, service.getString(if (toVibrate) R.string.hud_vibrate else R.string.hud_ring), key = "ringer")
         }
         return true
     }
@@ -218,7 +218,7 @@ class ActionRunner(
         if (!ok) return needsAccess()
         service.buzz()
         if (power.isInteractive) {
-            hud()?.show(TapAction.SILENT.icon, service.getString(if (toSilent) R.string.hud_silent else R.string.hud_ring))
+            hud()?.show(TapAction.SILENT.icon, service.getString(if (toSilent) R.string.hud_silent else R.string.hud_ring), key = "ringer")
         }
         return true
     }

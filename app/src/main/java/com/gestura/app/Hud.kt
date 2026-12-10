@@ -36,13 +36,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.unit.dp
+import com.gestura.app.island.IslandAlert
+import com.gestura.app.island.IslandContent
+import com.gestura.app.island.routeHud
 
 /**
  * A small pill at the top of the screen confirming what a gesture did
  * ("Do Not Disturb on", brightness level…), styled like Android's own
  * pop-ups. Never takes touches.
  */
-class Hud(private val service: AccessibilityService) {
+class Hud(
+    private val service: AccessibilityService,
+    /** While the island is on, it takes these messages instead (see [routeHud]). */
+    private val router: () -> ((IslandAlert) -> Boolean)? = { null },
+) {
 
     private data class Message(val icon: ImageVector, val text: String, val progress: Float?)
 
@@ -67,7 +74,11 @@ class Hud(private val service: AccessibilityService) {
         fitInsetsTypes = 0
     }
 
-    fun show(icon: ImageVector, text: String, progress: Float? = null, durationMs: Long = 1600) {
+    /** [key]: a newer message with the same key replaces the older one in the island. */
+    fun show(icon: ImageVector, text: String, progress: Float? = null, durationMs: Long = 1600, key: String = "hud") {
+        // Island alerts last at least 2 s, like its own system alerts.
+        val alert = IslandAlert(key, IslandContent(icon, text, progress = progress), maxOf(durationMs, 2000))
+        if (routeHud(router(), alert)) return
         message = Message(icon, text, progress)
         if (view == null && !attach()) return
         visible.targetState = true

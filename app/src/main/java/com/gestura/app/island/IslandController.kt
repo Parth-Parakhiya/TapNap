@@ -1,0 +1,205 @@
+package com.gestura.app.island
+
+import android.content.Intent
+import android.os.Handler
+import android.os.Looper
+import android.os.SystemClock
+import android.view.WindowInsets
+import android.view.WindowManager
+import com.gestura.app.GesturaService
+import com.gestura.app.GesturePrefs
+
+/** Offers a HUD message to the island; true means the island took it and the HUD stays quiet. */
+fun routeHud(sink: ((IslandAlert) -> Boolean)?, alert: IslandAlert): Boolean = sink?.invoke(alert) ?: false
+
+/**
+ * Where the island may show. Like the status bar it belongs to: not in fullscreen apps, not
+ * with the shade or Gestura's panel in front, on the lock screen only if the user allows it,
+ * never in excluded apps (except the home screen).
+ */
+fun islandAllowed(
+    on: Boolean,
+    geoVisible: Boolean,
+    locked: Boolean,
+    lockPref: Boolean,
+    pkg: String?,
+    isHome: Boolean,
+    statusBarHeight: Int,
+    excluded: Boolean,
+): Boolean = when {
+    !on || !geoVisible -> false
+    locked -> lockPref
+    pkg == null -> false
+    isHome -> true
+    statusBarHeight == 0 -> false
+    else -> !excluded
+}
+
+/**
+ * Owns the island: the state, the overlay and the one timer. Everything runs on the main
+ * thread. Nothing ticks unless an alert or an expanded card is waiting to time out.
+ */
+class IslandController(private val service: GesturaService) {
+
+    private val handler = Handler(Looper.getMainLooper())
+    private val state = IslandState(collapseMs())
+    private val overlay = IslandOverlay(service, ::gesture, ::outside)
+    private val tick = Runnable {
+        state.tick(SystemClock.uptimeMillis())
+        changed()
+    }
+
+    private var allowed = false
+    private var screenOn = true
+    private var geo = geometry()
+
+    init {
+        current = this
+    }
+
+    /** False in landscape, so the service can leave the island out entirely. */
+    val geoVisible: Boolean get() = geo.visible
+
+    fun setVisibleContext(show: Boolean) {
+        if (allowed == show) return
+        allowed = show
+        render()
+    }
+
+    fun screenOn() {
+        screenOn = true
+        render()
+    }
+
+    fun screenOff() {
+        screenOn = false
+        state.screenOff()
+        handler.removeCallbacks(tick)
+        overlay.hide()
+    }
+
+    fun post(alert: IslandAlert) {
+        if (!on()) return
+        state.post(alert, SystemClock.uptimeMillis())
+        changed()
+    }
+
+    fun upsert(a: IslandActivity) {
+        state.upsert(a)
+        changed()
+    }
+
+    fun remove(key: String) {
+        state.remove(key)
+        changed()
+    }
+
+    fun acceptsHud(): Boolean = on() && GesturePrefs.on(service, GesturePrefs.ISLAND_ACTIONS) && overlay.isShown
+
+    /** The HUD's routing hook: a sink while the island takes Gestura's own messages. */
+    fun hudSink(): ((IslandAlert) -> Boolean)? = if (acceptsHud()) { a -> post(a); true } else null
+
+    /** After a settings or configuration change: size, fit, timeout, rotation. */
+    fun refreshSettings() {
+        state.expandTimeoutMs = collapseMs()
+        geo = geometry()
+        if (!on()) {
+            // Turning the island off forgets everything, so it starts clean next time.
+            state.screenOff()
+            handler.removeCallbacks(tick)
+        }
+        render()
+    }
+
+    /** Puts the island's touch area back above the status bar strip. */
+    fun raise() = overlay.raise()
+
+    fun destroy() {
+        handler.removeCallbacksAndMessages(null)
+        overlay.hide()
+        if (current === this) current = null
+    }
+
+    /** Debug builds: lets on-device tests act as if the island was touched. */
+    fun debugGesture(g: IslandGesture) = gesture(g)
+
+    private fun on() = GesturePrefs.on(service, GesturePrefs.ISLAND_ON)
+
+    private fun collapseMs() = GesturePrefs.int(service, GesturePrefs.ISLAND_COLLAPSE_S).coerceIn(2, 60) * 1000L
+
+    private fun changed() {
+        handler.removeCallbacks(tick)
+        state.nextDeadline()?.let { handler.postAtTime(tick, it) }
+        render()
+    }
+
+    private fun render() {
+        if (allowed && screenOn && geo.visible) {
+            overlay.show(state.view, geo, GesturePrefs.on(service, GesturePrefs.ISLAND_HAPTICS))
+        } else {
+            overlay.hide()
+        }
+    }
+
+    private fun gesture(g: IslandGesture) {
+        val now = SystemClock.uptimeMillis()
+        val v = state.view
+        if (v.expanded) state.touch(now)
+        when (g) {
+            IslandGesture.TAP -> when {
+                v.expanded -> {
+                    v.main?.let(::open)
+                    state.collapse(now)
+                }
+                v.alert != null -> state.dismissAlert(now)
+                v.main != null -> open(v.main)
+            }
+            IslandGesture.LONG_PRESS, IslandGesture.SWIPE_DOWN -> state.expand(now)
+            IslandGesture.SWIPE_UP -> if (v.expanded) state.collapse(now) else state.dismissAlert(now)
+            IslandGesture.SWIPE_LEFT, IslandGesture.SWIPE_RIGHT -> state.dismissAlert(now)
+            IslandGesture.NONE -> Unit
+        }
+        changed()
+    }
+
+    private fun outside() {
+        if (!state.view.expanded) return
+        state.collapse(SystemClock.uptimeMillis())
+        changed()
+    }
+
+    private fun open(a: IslandActivity) {
+        val intent = a.open
+        if (intent != null) {
+            runCatching { intent.send() }
+            return
+        }
+        if (a.priority == IslandPriority.CHARGING) {
+            runCatching {
+                service.startActivity(Intent(Intent.ACTION_POWER_USAGE_SUMMARY).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            }
+        }
+    }
+
+    private fun geometry(): IslandGeometry {
+        val metrics = service.getSystemService(WindowManager::class.java).currentWindowMetrics
+        val insets = metrics.windowInsets
+        val bounds = metrics.bounds
+        val top = insets.displayCutout?.boundingRectTop?.takeUnless { it.isEmpty }
+        return islandGeometry(
+            cutoutTop = top?.let { Box(it.left, it.top, it.right, it.bottom) },
+            rotationIsPortrait = bounds.height() >= bounds.width(),
+            screenWidth = bounds.width(),
+            statusBarHeight = insets.getInsetsIgnoringVisibility(WindowInsets.Type.statusBars()).top,
+            density = service.resources.displayMetrics.density,
+            size = GesturePrefs.islandSize(service),
+            fit = GesturePrefs.islandFit(service),
+        )
+    }
+
+    companion object {
+        /** The live controller, for debug hooks; null while the service isn't running. */
+        @Volatile
+        var current: IslandController? = null
+    }
+}

@@ -13,7 +13,7 @@ package com.gestura.app.island
  *    back at the front of the line;
  *  - expanded needs an activity, and collapses [expandTimeoutMs] after the last touch.
  */
-class IslandState(private val expandTimeoutMs: Long = 6000) {
+class IslandState(var expandTimeoutMs: Long = 6000) {
 
     data class View(
         val main: IslandActivity?,

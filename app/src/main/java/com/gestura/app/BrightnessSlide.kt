@@ -31,13 +31,13 @@ class BrightnessSlide(private val context: Context, private val hud: () -> Hud?)
         ) == Settings.System.SCREEN_BRIGHTNESS_MODE_AUTOMATIC
         if (auto) {
             if (!GesturePrefs.on(context, GesturePrefs.BRIGHTNESS_ADAPTIVE_OFF)) {
-                hud()?.show(Icons.Rounded.BrightnessAuto, context.getString(R.string.hud_adaptive_on))
+                hud()?.show(Icons.Rounded.BrightnessAuto, context.getString(R.string.hud_adaptive_on), key = "brightness")
                 return false
             }
             Settings.System.putInt(
                 resolver, Settings.System.SCREEN_BRIGHTNESS_MODE, Settings.System.SCREEN_BRIGHTNESS_MODE_MANUAL,
             )
-            hud()?.show(Icons.Rounded.BrightnessAuto, context.getString(R.string.hud_adaptive_off))
+            hud()?.show(Icons.Rounded.BrightnessAuto, context.getString(R.string.hud_adaptive_off), key = "brightness")
         }
         val current = Settings.System.getInt(resolver, Settings.System.SCREEN_BRIGHTNESS, 128)
         startGamma = BrightnessCurve.linearToGamma((current - MIN) / (MAX - MIN).toFloat())
@@ -61,6 +61,7 @@ class BrightnessSlide(private val context: Context, private val hud: () -> Hud?)
             context.getString(R.string.hud_brightness, (gamma * 100).roundToInt()),
             progress = gamma,
             durationMs = 1200,
+            key = "brightness",
         )
     }
 
