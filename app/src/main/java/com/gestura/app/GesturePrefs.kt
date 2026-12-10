@@ -2,6 +2,8 @@ package com.gestura.app
 
 import android.content.Context
 import android.content.SharedPreferences
+import com.gestura.app.island.Fit
+import com.gestura.app.island.IslandSize
 
 /** Something a gesture can be set to do; stored as an [ActionChoice] under [key]. */
 data class Slot(val key: String, val default: ActionChoice)
@@ -91,6 +93,24 @@ object GesturePrefs {
     const val TORCH_LEVEL = "torch_level"
     const val TORCH_AUTO_OFF_MIN = "torch_auto_off_min"
 
+    const val ISLAND_ON = "island_on"
+    const val ISLAND_LOCK_SCREEN = "island_lock_screen"
+    const val ISLAND_ACTIONS = "island_actions"
+    const val ISLAND_HAPTICS = "island_haptics"
+    const val ISLAND_SIZE = "island_size"
+    const val ISLAND_FIT_X = "island_fit_x"
+    const val ISLAND_FIT_Y = "island_fit_y"
+    const val ISLAND_FIT_GROW = "island_fit_grow"
+    const val ISLAND_COLLAPSE_S = "island_collapse_s"
+    const val ISLAND_EV_CHARGING = "island_ev_charging"
+    const val ISLAND_EV_BATTERY = "island_ev_battery"
+    const val ISLAND_EV_HEADPHONES = "island_ev_headphones"
+    const val ISLAND_EV_RINGER = "island_ev_ringer"
+    const val ISLAND_EV_DND = "island_ev_dnd"
+    const val ISLAND_EV_TORCH = "island_ev_torch"
+    /** Off by default: Pixel already animates the unlock itself. */
+    const val ISLAND_EV_UNLOCK = "island_ev_unlock"
+
     // ---- action slots -----------------------------------------------------------------
 
     val CHOP = Slot("chop_action", ActionChoice.of(TapAction.FLASHLIGHT))
@@ -125,7 +145,7 @@ object GesturePrefs {
             key.startsWith("shake_") || key.startsWith("flip_") || key.startsWith("put_away_") ||
             key.startsWith("wave_") || key.startsWith("cover_") || key.startsWith("volume_") ||
             key.startsWith("edge_") || key.startsWith("bubble_") || key.startsWith("panel_") ||
-            key.startsWith("brightness_") || key.startsWith("torch_") || key == POCKET_GUARD ||
+            key.startsWith("brightness_") || key.startsWith("torch_") || key.startsWith("island_") || key == POCKET_GUARD ||
             key == MOTION_LOCK_SCREEN
         )
 
@@ -170,7 +190,10 @@ object GesturePrefs {
         POCKET_GUARD, EDGE_RIGHT, EDGE_HIDE_FULLSCREEN, EDGE_HIDE_KEYBOARD,
         BUBBLE_HIDE_FULLSCREEN, BUBBLE_HIDE_KEYBOARD, PANEL_LABELS, PANEL_BLUR,
         PUT_AWAY_FACE_DOWN, PUT_AWAY_POCKET, WAVE_MEDIA_ONLY, VOLUME_LOCK_SCREEN,
-        BRIGHTNESS_ADAPTIVE_OFF, MOTION_LOCK_SCREEN -> true
+        BRIGHTNESS_ADAPTIVE_OFF, MOTION_LOCK_SCREEN,
+        ISLAND_LOCK_SCREEN, ISLAND_ACTIONS, ISLAND_HAPTICS,
+        ISLAND_EV_CHARGING, ISLAND_EV_BATTERY, ISLAND_EV_HEADPHONES,
+        ISLAND_EV_RINGER, ISLAND_EV_DND, ISLAND_EV_TORCH -> true
         else -> false
     }
 
@@ -190,6 +213,7 @@ object GesturePrefs {
         BRIGHTNESS_SPEED -> DEFAULT_BRIGHTNESS_SPEED
         TORCH_LEVEL -> 100
         TORCH_AUTO_OFF_MIN -> 0
+        ISLAND_COLLAPSE_S -> 6
         else -> 0
     }
 
@@ -205,6 +229,12 @@ object GesturePrefs {
 
     fun edgeStyle(context: Context): HandleStyle =
         HandleStyle.entries.firstOrNull { it.name == p(context).getString(EDGE_STYLE, null) } ?: HandleStyle.SUBTLE
+
+    fun islandSize(context: Context): IslandSize =
+        IslandSize.entries.firstOrNull { it.name == p(context).getString(ISLAND_SIZE, null) } ?: IslandSize.MEDIUM
+
+    fun islandFit(context: Context): Fit =
+        Fit(int(context, ISLAND_FIT_X), int(context, ISLAND_FIT_Y), int(context, ISLAND_FIT_GROW))
 
     fun panelItems(context: Context): List<PanelItem> {
         val raw = p(context).getString(PANEL_ITEMS, null) ?: return DEFAULT_PANEL_ITEMS
