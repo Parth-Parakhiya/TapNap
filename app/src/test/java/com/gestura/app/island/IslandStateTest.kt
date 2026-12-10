@@ -17,10 +17,14 @@ class IslandStateTest {
     @Test
     fun mainIsHighestPriorityThenNewest() {
         val s = IslandState()
-        s.upsert(act("c", IslandPriority.CHARGING, 0))
+        s.upsert(act("c", IslandPriority.NAVIGATION, 0))
         s.upsert(act("m", IslandPriority.MEDIA, 10))
-        assertEquals("m", s.view.main?.key)
-        assertEquals("c", s.view.second?.key)
+        assertEquals("c", s.view.main?.key)
+        assertEquals("m", s.view.second?.key)
+        s.remove("c")
+        s.upsert(act("c", IslandPriority.LIVE, 0))
+        assertEquals("c", s.view.main?.key)
+        s.remove("c")
         s.upsert(act("m2", IslandPriority.MEDIA, 20))
         assertEquals("m2", s.view.main?.key)
         assertEquals("m", s.view.second?.key)
@@ -29,7 +33,7 @@ class IslandStateTest {
     @Test
     fun swapPinsSecondUntilRemoved() {
         val s = IslandState()
-        s.upsert(act("c", IslandPriority.CHARGING, 0))
+        s.upsert(act("c", IslandPriority.MEDIA, 0))
         s.upsert(act("m", IslandPriority.MEDIA, 10))
         s.swap()
         assertEquals("c", s.view.main?.key)
@@ -149,7 +153,7 @@ class IslandStateTest {
         assertFalse(s.view.expanded)
         s.post(alert("x"), 0)
         s.expand(0)
-        assertFalse(s.view.expanded) // alerts don't expand in stage 1
+        assertFalse(s.view.expanded) // plain alerts don't expand; peeks do
         assertEquals("x", s.view.alert?.key)
     }
 
@@ -187,5 +191,71 @@ class IslandStateTest {
         assertFalse(s.has("c"))
         s.tick(4000)
         assertFalse(s.has("a"))
+    }
+
+    private fun peek(key: String, ms: Long = 5000) = IslandAlert(key, IslandContent(null, key), ms, expandable = true)
+
+    @Test
+    fun chargingStaysQuietBehindAnythingElse() {
+        val s = IslandState()
+        s.upsert(act("c", IslandPriority.CHARGING, 0))
+        assertEquals("c", s.view.main?.key)
+        s.upsert(act("m", IslandPriority.MEDIA, 10))
+        assertEquals("m", s.view.main?.key)
+        assertNull(s.view.second)
+        s.remove("m")
+        assertEquals("c", s.view.main?.key)
+    }
+
+    @Test
+    fun keepChargingOffHidesTheChargingPill() {
+        val s = IslandState()
+        s.upsert(act("c", IslandPriority.CHARGING, 0))
+        s.keepCharging = false
+        assertNull(s.view.main)
+        s.expand(0)
+        assertFalse(s.view.expanded)
+        s.keepCharging = true
+        assertEquals("c", s.view.main?.key)
+    }
+
+    @Test
+    fun peekExpandsWithoutAnActivityAndWaitsWhileOpen() {
+        val s = IslandState(expandTimeoutMs = 6000)
+        s.post(peek("p", ms = 5000), 0)
+        s.expand(1000)
+        assertTrue(s.view.expanded)
+        assertEquals("p", s.view.alert?.key)
+        s.tick(5500) // its own time has passed, but it's open
+        assertEquals("p", s.view.alert?.key)
+        s.tick(7000) // nobody touched it for the expand timeout
+        assertFalse(s.view.expanded)
+        assertNull(s.view.alert)
+    }
+
+    @Test
+    fun collapsingAnOpenPeekFinishesIt() {
+        val s = IslandState()
+        s.upsert(act("m", IslandPriority.MEDIA, 0))
+        s.post(peek("p"), 0)
+        s.post(alert("next"), 0)
+        s.expand(100)
+        assertEquals("p", s.view.alert?.key)
+        s.collapse(200)
+        assertFalse(s.view.expanded)
+        assertEquals("next", s.view.alert?.key)
+    }
+
+    @Test
+    fun removeAlertDropsShowingOrQueued() {
+        val s = IslandState()
+        s.post(peek("a"), 0)
+        s.post(peek("b"), 0)
+        s.removeAlert("b", 10)
+        assertFalse(s.has("b"))
+        s.expand(20)
+        s.removeAlert("a", 30)
+        assertNull(s.view.alert)
+        assertFalse(s.view.expanded)
     }
 }

@@ -11,7 +11,10 @@ package com.gestura.app.island
  *    waiting replaces it where it is;
  *  - alerts wait while the island is expanded; expanding puts a showing alert
  *    back at the front of the line;
- *  - expanded needs an activity, and collapses [expandTimeoutMs] after the last touch.
+ *  - expanded needs an activity or an expandable alert (a peek), and collapses
+ *    [expandTimeoutMs] after the last touch; an open peek doesn't time out on its own, and
+ *    closing it finishes it;
+ *  - charging is quiet: it shows only when nothing else is active and [keepCharging] is on.
  */
 class IslandState(var expandTimeoutMs: Long = 6000) {
 
@@ -33,6 +36,13 @@ class IslandState(var expandTimeoutMs: Long = 6000) {
     var view: View = View(null, null, null, false)
         private set
 
+    var keepCharging = true
+        set(value) {
+            field = value
+            if (expanded && current == null && visible().isEmpty()) expanded = false
+            publish()
+        }
+
     fun upsert(a: IslandActivity) {
         val isNew = a.key !in activities
         activities[a.key] = a
@@ -44,7 +54,7 @@ class IslandState(var expandTimeoutMs: Long = 6000) {
     fun remove(key: String) {
         activities.remove(key) ?: return
         if (pinned == key) pinned = null
-        if (activities.isEmpty()) expanded = false
+        if (expanded && current == null && visible().isEmpty()) expanded = false
         publish()
     }
 
@@ -74,12 +84,30 @@ class IslandState(var expandTimeoutMs: Long = 6000) {
 
     fun dismissAlert(now: Long) {
         if (current == null) return
+        expanded = false
         next(now)
         publish()
     }
 
+    /** Takes away an alert whose source is gone (a notification removed elsewhere). */
+    fun removeAlert(key: String, now: Long) {
+        if (current?.key == key) {
+            expanded = false
+            next(now)
+        } else {
+            queue.removeAll { it.key == key }
+        }
+        publish()
+    }
+
     fun expand(now: Long) {
-        if (activities.isEmpty()) return
+        if (current?.expandable == true) {
+            expanded = true
+            lastTouch = now
+            publish()
+            return
+        }
+        if (visible().isEmpty()) return
         current?.let { queue.addFirst(it) }
         current = null
         expanded = true
@@ -90,7 +118,7 @@ class IslandState(var expandTimeoutMs: Long = 6000) {
     fun collapse(now: Long) {
         if (!expanded) return
         expanded = false
-        if (current == null) next(now)
+        next(now) // an open peek is done once closed; otherwise the next alert in line
         publish()
     }
 
@@ -116,14 +144,14 @@ class IslandState(var expandTimeoutMs: Long = 6000) {
             collapse(now)
             return
         }
-        if (current != null && now >= alertEnds) {
+        if (current != null && !expanded && now >= alertEnds) {
             next(now)
             publish()
         }
     }
 
     fun nextDeadline(): Long? {
-        val alert = if (current != null) alertEnds else null
+        val alert = if (current != null && !expanded) alertEnds else null
         val collapse = if (expanded) lastTouch + expandTimeoutMs else null
         return listOfNotNull(alert, collapse).minOrNull()
     }
@@ -133,12 +161,17 @@ class IslandState(var expandTimeoutMs: Long = 6000) {
         current?.let { alertEnds = now + it.durationMs }
     }
 
+    private fun visible(): List<IslandActivity> {
+        val others = activities.values.filter { it.priority != IslandPriority.CHARGING }
+        return if (others.isNotEmpty() || !keepCharging) others else activities.values.toList()
+    }
+
     private fun ranked(): List<IslandActivity> =
-        activities.values.sortedWith(compareBy<IslandActivity> { it.priority }.thenByDescending { it.startedAt })
+        visible().sortedWith(compareBy<IslandActivity> { it.priority }.thenByDescending { it.startedAt })
 
     private fun publish() {
         val ranked = ranked()
-        val pin = pinned?.let { activities[it] }
+        val pin = pinned?.let { p -> ranked.firstOrNull { it.key == p } }
         val main = pin ?: ranked.firstOrNull()
         val second = ranked.firstOrNull { it.key != main?.key }
         view = View(main, second, current, expanded)
