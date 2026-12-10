@@ -240,4 +240,16 @@
     <string name="hud_auto_brightness_on">明るさの自動調節: オン</string>
     <string name="hud_auto_brightness_off">明るさの自動調節: オフ</string>
     <string name="hud_silent">サイレント</string>
+
+    <!-- Island: system events -->
+    <string name="island_charging">充電中</string>
+    <string name="island_not_charging">充電していません</string>
+    <string name="island_battery_low">バッテリー残量低下</string>
+    <string name="island_connected">接続済み</string>
+    <string name="island_disconnected">切断されました</string>
+    <string name="island_headphones">ヘッドホン</string>
+    <string name="island_torch_on">ライト オン</string>
+    <string name="island_torch_off">ライト オフ</string>
+    <string name="island_unlocked">ロック解除</string>
+    <string name="island_full_in">フル充電まで %1$s</string>
 </resources>

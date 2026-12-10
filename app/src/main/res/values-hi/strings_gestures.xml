@@ -241,4 +241,16 @@
     <string name="hud_auto_brightness_on">ऑटो ब्राइटनेस चालू</string>
     <string name="hud_auto_brightness_off">ऑटो ब्राइटनेस बंद</string>
     <string name="hud_silent">साइलेंट</string>
+
+    <!-- Island: system events -->
+    <string name="island_charging">चार्ज हो रहा है</string>
+    <string name="island_not_charging">चार्ज नहीं हो रहा</string>
+    <string name="island_battery_low">बैटरी कम है</string>
+    <string name="island_connected">कनेक्ट है</string>
+    <string name="island_disconnected">डिसकनेक्ट हो गया</string>
+    <string name="island_headphones">हेडफ़ोन</string>
+    <string name="island_torch_on">फ़्लैशलाइट चालू</string>
+    <string name="island_torch_off">फ़्लैशलाइट बंद</string>
+    <string name="island_unlocked">अनलॉक हो गया</string>
+    <string name="island_full_in">%1$s में पूरा चार्ज</string>
 </resources>

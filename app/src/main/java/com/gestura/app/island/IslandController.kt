@@ -3,6 +3,7 @@ package com.gestura.app.island
 import android.content.Intent
 import android.os.Handler
 import android.os.Looper
+import android.os.PowerManager
 import android.os.SystemClock
 import android.view.WindowInsets
 import android.view.WindowManager
@@ -50,11 +51,13 @@ class IslandController(private val service: GesturaService) {
     }
 
     private var allowed = false
-    private var screenOn = true
+    private var screenOn = service.getSystemService(PowerManager::class.java).isInteractive
     private var geo = geometry()
+    private val events = IslandEvents(service, this)
 
     init {
         current = this
+        syncEvents()
     }
 
     /** False in landscape, so the service can leave the island out entirely. */
@@ -68,13 +71,18 @@ class IslandController(private val service: GesturaService) {
 
     fun screenOn() {
         screenOn = true
+        syncEvents()
         render()
     }
+
+    /** Forwarded from the service's ACTION_USER_PRESENT. */
+    fun unlocked() = events.unlocked()
 
     fun screenOff() {
         screenOn = false
         state.screenOff()
         handler.removeCallbacks(tick)
+        syncEvents()
         overlay.hide()
     }
 
@@ -82,6 +90,11 @@ class IslandController(private val service: GesturaService) {
         if (!on()) return
         state.post(alert, SystemClock.uptimeMillis())
         changed()
+    }
+
+    /** Posts only if nothing with the same key is showing or waiting (keeps Gestura's own, richer message). */
+    fun postUnlessShowing(alert: IslandAlert) {
+        if (!state.has(alert.key)) post(alert)
     }
 
     fun upsert(a: IslandActivity) {
@@ -108,7 +121,14 @@ class IslandController(private val service: GesturaService) {
             state.screenOff()
             handler.removeCallbacks(tick)
         }
+        // Restart so a changed event switch takes effect (the sticky battery reading re-syncs charging).
+        events.stop()
+        syncEvents()
         render()
+    }
+
+    private fun syncEvents() {
+        if (screenOn && on()) events.start() else events.stop()
     }
 
     /** Puts the island's touch area back above the status bar strip. */
@@ -116,6 +136,7 @@ class IslandController(private val service: GesturaService) {
 
     fun destroy() {
         handler.removeCallbacksAndMessages(null)
+        events.stop()
         overlay.hide()
         if (current === this) current = null
     }

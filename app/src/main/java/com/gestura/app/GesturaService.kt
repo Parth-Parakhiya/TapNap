@@ -132,6 +132,7 @@ class GesturaService : AccessibilityService(), SharedPreferences.OnSharedPrefere
                 EdgeAdjust.active.value = false
             }
             if (intent.action == Intent.ACTION_SCREEN_ON) island?.screenOn()
+            if (intent.action == Intent.ACTION_USER_PRESENT) island?.unlocked()
             if (intent.action != Intent.ACTION_USER_PRESENT) motion?.update(power.isInteractive)
             refresh()
         }

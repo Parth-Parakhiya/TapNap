@@ -63,14 +63,15 @@ private fun <T> effects() = spring<T>(stiffness = 1500f)
 
 private sealed interface Mode {
     data object Idle : Mode
-    data class Compact(val content: IslandContent, val key: String) : Mode
+    /** [activity]: a live activity shows icon + text only; its detail is for the expanded card. */
+    data class Compact(val content: IslandContent, val key: String, val activity: Boolean) : Mode
     data class Expanded(val activity: IslandActivity) : Mode
 }
 
 private fun modeOf(view: IslandState.View): Mode = when {
     view.expanded && view.main != null -> Mode.Expanded(view.main)
-    view.alert != null -> Mode.Compact(view.alert.content, "alert:" + view.alert.key)
-    view.main != null -> Mode.Compact(view.main.content, "activity:" + view.main.key)
+    view.alert != null -> Mode.Compact(view.alert.content, "alert:" + view.alert.key, activity = false)
+    view.main != null -> Mode.Compact(view.main.content.copy(detail = null), "activity:" + view.main.key, activity = true)
     else -> Mode.Idle
 }
 

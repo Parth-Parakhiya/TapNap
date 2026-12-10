@@ -242,4 +242,16 @@
     <string name="hud_auto_brightness_on">Brilho automático ativado</string>
     <string name="hud_auto_brightness_off">Brilho automático desativado</string>
     <string name="hud_silent">Silencioso</string>
+
+    <!-- Island: system events -->
+    <string name="island_charging">Carregando</string>
+    <string name="island_not_charging">Não está carregando</string>
+    <string name="island_battery_low">Bateria fraca</string>
+    <string name="island_connected">Conectado</string>
+    <string name="island_disconnected">Desconectado</string>
+    <string name="island_headphones">Fones de ouvido</string>
+    <string name="island_torch_on">Lanterna ligada</string>
+    <string name="island_torch_off">Lanterna desligada</string>
+    <string name="island_unlocked">Desbloqueado</string>
+    <string name="island_full_in">Carga completa em %1$s</string>
 </resources>

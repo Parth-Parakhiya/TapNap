@@ -176,4 +176,16 @@ class IslandStateTest {
         assertNull(s.view.alert) // alerts belong to the moment; they don't replay later
         assertEquals("c", s.view.main?.key)
     }
+
+    @Test
+    fun hasSeesShowingAndQueuedAlertsOnly() {
+        val s = IslandState()
+        s.post(IslandAlert("a", IslandContent(null, "a"), 2000), 0)
+        s.post(IslandAlert("b", IslandContent(null, "b"), 2000), 0)
+        assertTrue(s.has("a"))
+        assertTrue(s.has("b"))
+        assertFalse(s.has("c"))
+        s.tick(4000)
+        assertFalse(s.has("a"))
+    }
 }

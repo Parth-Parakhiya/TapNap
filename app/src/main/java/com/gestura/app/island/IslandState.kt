@@ -69,6 +69,9 @@ class IslandState(var expandTimeoutMs: Long = 6000) {
         publish()
     }
 
+    /** Is an alert with this key showing or waiting? */
+    fun has(key: String): Boolean = current?.key == key || queue.any { it.key == key }
+
     fun dismissAlert(now: Long) {
         if (current == null) return
         next(now)
