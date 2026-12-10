@@ -181,7 +181,10 @@ class IslandEvents(private val context: Context, private val sink: IslandControl
         } else {
             context.getString(R.string.island_charging)
         }
-        return IslandContent(Icons.Rounded.Bolt, "$pct%", detail, progress = pct / 100f, accent = GREEN)
+        // The expanded card reads watts, volts and temperature itself while it's on screen, so they
+        // stay out of the content (which is compared to skip needless updates).
+        val live = LiveDetail.Charging(pct, null, null, null, if (left > 0) detail else null)
+        return IslandContent(Icons.Rounded.Bolt, "$pct%", detail, progress = pct / 100f, accent = GREEN, live = live)
     }
 
     private fun duration(ms: Long): String {
