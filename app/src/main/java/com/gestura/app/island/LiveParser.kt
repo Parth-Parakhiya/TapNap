@@ -126,3 +126,13 @@ fun peekDecision(
         else -> Peek.FULL
     }
 }
+
+/**
+ * Whether an updated notification peeks again: a new one always does; an update only when its
+ * text changed and the app didn't ask to alert once (progress updates, edits).
+ */
+fun peekAgain(previous: String?, current: String, onlyAlertOnce: Boolean): Boolean = when {
+    previous == null -> true
+    previous == current -> false
+    else -> !onlyAlertOnce
+}

@@ -110,6 +110,19 @@ object GesturePrefs {
     const val ISLAND_EV_TORCH = "island_ev_torch"
     /** Off by default: Pixel already animates the unlock itself. */
     const val ISLAND_EV_UNLOCK = "island_ev_unlock"
+    // Live activities read from notifications and media sessions (need notification access).
+    const val ISLAND_LIVE_MEDIA = "island_live_media"
+    const val ISLAND_LIVE_CALLS = "island_live_calls"
+    const val ISLAND_LIVE_TIMERS = "island_live_timers"
+    const val ISLAND_LIVE_NAV = "island_live_nav"
+    const val ISLAND_LIVE_UPDATES = "island_live_updates"
+    const val ISLAND_PEEKS = "island_peeks"
+    /** Off: only notifications that don't already pop up on their own. On: all of them. */
+    const val ISLAND_PEEK_ALL = "island_peek_all"
+    /** String set of package names that never peek. */
+    const val ISLAND_PEEK_EXCLUDED = "island_peek_excluded"
+    const val ISLAND_MEDIA_TIMEOUT_S = "island_media_timeout_s"
+    const val ISLAND_KEEP_CHARGING = "island_keep_charging"
 
     // ---- action slots -----------------------------------------------------------------
 
@@ -193,7 +206,9 @@ object GesturePrefs {
         BRIGHTNESS_ADAPTIVE_OFF, MOTION_LOCK_SCREEN,
         ISLAND_LOCK_SCREEN, ISLAND_ACTIONS, ISLAND_HAPTICS,
         ISLAND_EV_CHARGING, ISLAND_EV_BATTERY, ISLAND_EV_HEADPHONES,
-        ISLAND_EV_RINGER, ISLAND_EV_DND, ISLAND_EV_TORCH -> true
+        ISLAND_EV_RINGER, ISLAND_EV_DND, ISLAND_EV_TORCH,
+        ISLAND_LIVE_MEDIA, ISLAND_LIVE_CALLS, ISLAND_LIVE_TIMERS, ISLAND_LIVE_NAV, ISLAND_LIVE_UPDATES,
+        ISLAND_PEEKS, ISLAND_KEEP_CHARGING -> true
         else -> false
     }
 
@@ -214,6 +229,7 @@ object GesturePrefs {
         TORCH_LEVEL -> 100
         TORCH_AUTO_OFF_MIN -> 0
         ISLAND_COLLAPSE_S -> 6
+        ISLAND_MEDIA_TIMEOUT_S -> 30
         else -> 0
     }
 
@@ -235,6 +251,13 @@ object GesturePrefs {
 
     fun islandFit(context: Context): Fit =
         Fit(int(context, ISLAND_FIT_X), int(context, ISLAND_FIT_Y), int(context, ISLAND_FIT_GROW))
+
+    fun islandPeekExcluded(context: Context): Set<String> =
+        p(context).getStringSet(ISLAND_PEEK_EXCLUDED, null)?.toSet() ?: emptySet()
+
+    fun setIslandPeekExcluded(context: Context, pkgs: Set<String>) {
+        p(context).edit().putStringSet(ISLAND_PEEK_EXCLUDED, pkgs).apply()
+    }
 
     fun panelItems(context: Context): List<PanelItem> {
         val raw = p(context).getString(PANEL_ITEMS, null) ?: return DEFAULT_PANEL_ITEMS

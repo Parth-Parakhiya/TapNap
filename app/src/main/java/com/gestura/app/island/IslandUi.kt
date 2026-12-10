@@ -91,7 +91,7 @@ private fun IslandContent.trailing(): String = detail ?: text
  * on-screen bounds go to [onPillBounds] so the touch window can follow it (null when idle).
  */
 @Composable
-internal fun IslandUi(view: IslandState.View, geo: IslandGeometry, onPillBounds: (Box?) -> Unit) {
+internal fun IslandUi(view: IslandState.View, geo: IslandGeometry, input: IslandInput, onPillBounds: (Box?) -> Unit) {
     val density = LocalDensity.current
     fun Dp.px() = with(density) { roundToPx() }
     val mode = modeOf(view)

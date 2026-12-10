@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Island stage 2: live activities, peeks, cards. -->
+<resources>
+    <string name="island_media_previous">पिछला</string>
+    <string name="island_media_play">चलाएं</string>
+    <string name="island_media_pause">रोकें</string>
+    <string name="island_media_next">अगला</string>
+    <string name="island_call_answer">उठाएं</string>
+    <string name="island_call_decline">अस्वीकार करें</string>
+    <string name="island_call_hang_up">कॉल काटें</string>
+    <string name="island_call_incoming">इनकमिंग कॉल</string>
+    <string name="island_open">खोलें</string>
+    <string name="island_new_notification">नई सूचना</string>
+    <string name="island_listener_label">Gestura आइलैंड</string>
+</resources>

@@ -56,11 +56,32 @@ class IslandController(private val service: GesturaService) {
     private var screenOn = service.getSystemService(PowerManager::class.java).isInteractive
     private var geo = geometry()
     private val events = IslandEvents(service, this)
+    private val sources = IslandSources(service, this)
+
+    /** The app in front and whether the phone is locked, for peek rules. */
+    var frontPkg: String? = null
+        private set
+    var locked = false
+        private set
 
     init {
         current = this
+        state.keepCharging = GesturePrefs.on(service, GesturePrefs.ISLAND_KEEP_CHARGING)
         syncEvents()
+        sources.sync(on())
     }
+
+    fun setFront(pkg: String?, locked: Boolean) {
+        frontPkg = pkg
+        this.locked = locked
+    }
+
+    /** Notification access was granted, revoked or reconnected. */
+    fun listenerChanged() = sources.sync(on())
+
+    fun notificationPosted(n: IslandNotification, initial: Boolean) = sources.posted(n, initial)
+
+    fun notificationRemoved(key: String) = sources.removed(key)
 
     /** False in landscape, so the service can leave the island out entirely. */
     val geoVisible: Boolean get() = geo.visible
@@ -89,7 +110,8 @@ class IslandController(private val service: GesturaService) {
     }
 
     fun post(alert: IslandAlert) {
-        if (!on()) return
+        // Alerts belong to the moment: nothing queues up while the screen is off.
+        if (!on() || !screenOn) return
         state.post(alert, SystemClock.uptimeMillis())
         changed()
     }
@@ -109,6 +131,15 @@ class IslandController(private val service: GesturaService) {
         changed()
     }
 
+    /** An alert whose source went away (its notification was removed). */
+    fun removeAlert(key: String) {
+        state.removeAlert(key, SystemClock.uptimeMillis())
+        changed()
+    }
+
+    /** A peek's button ran: the peek is done. */
+    fun finishAlert(key: String) = removeAlert(key)
+
     fun acceptsHud(): Boolean = on() && GesturePrefs.on(service, GesturePrefs.ISLAND_ACTIONS) && overlay.isShown
 
     /** The HUD's routing hook: a sink while the island takes Gestura's own messages. */
@@ -117,6 +148,7 @@ class IslandController(private val service: GesturaService) {
     /** After a settings or configuration change: size, fit, timeout, rotation. */
     fun refreshSettings() {
         state.expandTimeoutMs = collapseMs()
+        state.keepCharging = GesturePrefs.on(service, GesturePrefs.ISLAND_KEEP_CHARGING)
         geo = geometry()
         if (!on()) {
             // Turning the island off forgets everything, so it starts clean next time.
@@ -126,6 +158,7 @@ class IslandController(private val service: GesturaService) {
         // Restart so a changed event switch takes effect (the sticky battery reading re-syncs charging).
         events.stop()
         syncEvents()
+        sources.sync(on())
         render()
     }
 
@@ -139,6 +172,7 @@ class IslandController(private val service: GesturaService) {
     fun destroy() {
         handler.removeCallbacksAndMessages(null)
         events.stop()
+        sources.stop()
         overlay.hide()
         if (current === this) current = null
     }
@@ -170,16 +204,25 @@ class IslandController(private val service: GesturaService) {
         if (v.expanded) state.touch(now)
         when (g) {
             IslandGesture.TAP -> when {
+                v.expanded && v.alert != null -> {
+                    v.alert.open?.sendFromIsland(service)
+                    state.dismissAlert(now)
+                }
                 v.expanded -> {
                     v.main?.let(::open)
                     state.collapse(now)
                 }
+                v.alert?.expandable == true -> state.expand(now) // a peek opens first, then a tap opens the app
                 v.alert != null -> state.dismissAlert(now)
                 v.main != null -> open(v.main)
             }
             IslandGesture.LONG_PRESS, IslandGesture.SWIPE_DOWN -> state.expand(now)
             IslandGesture.SWIPE_UP -> if (v.expanded) state.collapse(now) else state.dismissAlert(now)
-            IslandGesture.SWIPE_LEFT, IslandGesture.SWIPE_RIGHT -> state.dismissAlert(now)
+            IslandGesture.SWIPE_LEFT, IslandGesture.SWIPE_RIGHT -> {
+                // Swiping a peek away clears the notification too, like swiping it in the shade.
+                v.alert?.dismiss?.invoke()
+                state.dismissAlert(now)
+            }
             IslandGesture.NONE -> Unit
         }
         changed()
@@ -194,7 +237,7 @@ class IslandController(private val service: GesturaService) {
     private fun open(a: IslandActivity) {
         val intent = a.open
         if (intent != null) {
-            runCatching { intent.send() }
+            intent.sendFromIsland(service)
             return
         }
         if (a.priority == IslandPriority.CHARGING) {

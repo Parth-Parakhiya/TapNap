@@ -871,6 +871,7 @@ class GesturaService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         val i = island ?: return
         // An app shown over the lock screen (camera, call) counts as an app: fullscreen hides it.
         val locked = f != null && f.locked && !f.appOverLock
+        i.setFront(f?.pkg, f?.locked == true)
         i.setVisibleContext(
             f != null && islandAllowed(
                 on = GesturePrefs.on(this, GesturePrefs.ISLAND_ON),

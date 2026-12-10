@@ -12,6 +12,7 @@ import android.view.MotionEvent
 import android.view.View
 import android.view.ViewConfiguration
 import android.view.WindowManager
+import android.view.accessibility.AccessibilityNodeInfo
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.runtime.getValue
@@ -22,6 +23,15 @@ import androidx.compose.ui.platform.ViewCompositionStrategy
 import com.gestura.app.OverlayLifecycle
 import kotlin.math.hypot
 import kotlin.math.roundToInt
+
+/** Shared between the touch window and the cards: what can be touched and what is being touched. */
+class IslandInput {
+    val targets = HitTargets()
+    /** The button under the finger, drawn pressed. */
+    var pressed by mutableStateOf<String?>(null)
+    /** The seek bar being dragged and where to (0..1). */
+    var seeking by mutableStateOf<Pair<String, Float>?>(null)
+}
 
 /**
  * Two windows: a full-width one that only draws (never takes a touch), and a small invisible
@@ -40,6 +50,7 @@ class IslandOverlay(
     private var state by mutableStateOf(IslandState.View(null, null, null, false))
     private var geo by mutableStateOf<IslandGeometry?>(null)
     private var haptics = true
+    private val input = IslandInput()
 
     private var drawView: ComposeView? = null
     private var owner: OverlayLifecycle? = null
@@ -102,6 +113,9 @@ class IslandOverlay(
     fun hide() {
         mainHandler.removeCallbacksAndMessages(null)
         removeTouch()
+        input.targets.clear()
+        input.pressed = null
+        input.seeking = null
         val v = drawView ?: return
         runCatching { windowManager.removeViewImmediate(v) }
         owner?.destroy()
@@ -132,7 +146,7 @@ class IslandOverlay(
             setContent {
                 MaterialTheme(colorScheme = dynamicDarkColorScheme(service)) {
                     val g = geo
-                    if (g != null) IslandUi(state, g, ::onBounds)
+                    if (g != null) IslandUi(state, g, input, ::onBounds)
                 }
             }
         }
@@ -183,6 +197,10 @@ class IslandOverlay(
     @SuppressLint("ViewConstructor")
     private inner class TouchView(context: Context) : View(context) {
         private val slop = ViewConfiguration.get(context).scaledTouchSlop.toFloat()
+        private val targetSlop = (8 * context.resources.displayMetrics.density).roundToInt()
+        private var target: HitTargets.Target? = null
+        private var actions: List<IslandAction> = emptyList()
+        private val actionIds = IntArray(4) { generateViewId() }
         private val longPressMs = ViewConfiguration.getLongPressTimeout().toLong()
         private var downX = 0f
         private var downY = 0f
@@ -207,12 +225,66 @@ class IslandOverlay(
                 view.alert != null -> view.alert.content
                 else -> view.main?.content
             }
-            val text = c?.let { listOfNotNull(it.text, it.detail).joinToString(", ") }
+            val text = c?.let { listOfNotNull(it.app, it.text, it.detail).distinct().joinToString(", ") }
             if (contentDescription?.toString() != text) contentDescription = text
+            actions = c?.actions.orEmpty().take(actionIds.size)
         }
 
         fun cancel() {
             mainHandler.removeCallbacks(longPress)
+            target = null
+            input.pressed = null
+            input.seeking = null
+        }
+
+        // The card's buttons, for TalkBack and switch access (the card itself isn't in the tree).
+        override fun onInitializeAccessibilityNodeInfo(info: AccessibilityNodeInfo) {
+            super.onInitializeAccessibilityNodeInfo(info)
+            actions.forEachIndexed { i, a -> info.addAction(AccessibilityNodeInfo.AccessibilityAction(actionIds[i], a.label)) }
+        }
+
+        override fun performAccessibilityAction(action: Int, arguments: android.os.Bundle?): Boolean {
+            val i = actionIds.indexOf(action)
+            if (i in actions.indices) {
+                actions[i].run()
+                onGesture(IslandGesture.NONE)
+                return true
+            }
+            return super.performAccessibilityAction(action, arguments)
+        }
+
+        /** A touch that started on a card button or seek bar; true if it was one. */
+        private fun targetTouch(event: MotionEvent): Boolean {
+            val t = target ?: return false
+            when (event.actionMasked) {
+                MotionEvent.ACTION_MOVE -> when (t) {
+                    is HitTargets.Button ->
+                        if (hypot(event.rawX - downX, event.rawY - downY) > slop) input.pressed = null
+                    is HitTargets.Seek -> input.seeking = t.id to seekFraction(event.rawX, t.box)
+                }
+                MotionEvent.ACTION_UP -> {
+                    when (t) {
+                        is HitTargets.Button -> if (input.pressed == t.id) {
+                            haptic(HapticFeedbackConstants.CLOCK_TICK)
+                            t.run()
+                        }
+                        is HitTargets.Seek -> {
+                            haptic(HapticFeedbackConstants.GESTURE_END)
+                            t.onSeek(seekFraction(event.rawX, t.box))
+                        }
+                    }
+                    target = null
+                    input.pressed = null
+                    input.seeking = null
+                    onGesture(IslandGesture.NONE) // keeps an open card open
+                }
+                MotionEvent.ACTION_CANCEL -> {
+                    target = null
+                    input.pressed = null
+                    input.seeking = null
+                }
+            }
+            return true
         }
 
         // Accessibility services activate the island through these.
@@ -237,8 +309,16 @@ class IslandOverlay(
                     downAt = event.eventTime
                     maxTravel = 0f
                     longFired = false
-                    mainHandler.postDelayed(longPress, longPressMs)
+                    target = input.targets.hit(event.rawX, event.rawY, targetSlop)
+                    when (val t = target) {
+                        is HitTargets.Button -> input.pressed = t.id
+                        is HitTargets.Seek -> input.seeking = t.id to seekFraction(event.rawX, t.box)
+                        null -> mainHandler.postDelayed(longPress, longPressMs)
+                    }
                 }
+                else -> if (targetTouch(event)) return true
+            }
+            when (event.actionMasked) {
                 MotionEvent.ACTION_MOVE -> {
                     maxTravel = maxOf(maxTravel, hypot(event.rawX - downX, event.rawY - downY))
                     if (maxTravel > slop) mainHandler.removeCallbacks(longPress)

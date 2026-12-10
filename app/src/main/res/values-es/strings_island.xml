@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Island stage 2: live activities, peeks, cards. -->
+<resources>
+    <string name="island_media_previous">Anterior</string>
+    <string name="island_media_play">Reproducir</string>
+    <string name="island_media_pause">Pausar</string>
+    <string name="island_media_next">Siguiente</string>
+    <string name="island_call_answer">Contestar</string>
+    <string name="island_call_decline">Rechazar</string>
+    <string name="island_call_hang_up">Colgar</string>
+    <string name="island_call_incoming">Llamada entrante</string>
+    <string name="island_open">Abrir</string>
+    <string name="island_new_notification">Nueva notificación</string>
+    <string name="island_listener_label">Isla de Gestura</string>
+</resources>

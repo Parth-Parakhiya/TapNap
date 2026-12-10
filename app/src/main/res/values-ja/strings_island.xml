@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Island stage 2: live activities, peeks, cards. -->
+<resources>
+    <string name="island_media_previous">前へ</string>
+    <string name="island_media_play">再生</string>
+    <string name="island_media_pause">一時停止</string>
+    <string name="island_media_next">次へ</string>
+    <string name="island_call_answer">応答</string>
+    <string name="island_call_decline">拒否</string>
+    <string name="island_call_hang_up">通話を終了</string>
+    <string name="island_call_incoming">着信</string>
+    <string name="island_open">開く</string>
+    <string name="island_new_notification">新しい通知</string>
+    <string name="island_listener_label">Gestura アイランド</string>
+</resources>

@@ -99,6 +99,18 @@
             </intent-filter>
         </service>
 
+        <!-- Island (optional): reads notifications and media sessions for live activities and
+             peeks. Notification access is special access the user grants in Android settings. -->
+        <service
+            android:name=".island.IslandListener"
+            android:exported="true"
+            android:label="@string/island_listener_label"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
         <!-- Periodic check that the accessibility service is still on. -->
         <service
             android:name=".WatchdogJob"

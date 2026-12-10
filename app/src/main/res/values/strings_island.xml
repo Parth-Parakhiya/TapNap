@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Island stage 2: live activities, peeks, cards. -->
+<resources>
+    <string name="island_media_previous">Previous</string>
+    <string name="island_media_play">Play</string>
+    <string name="island_media_pause">Pause</string>
+    <string name="island_media_next">Next</string>
+    <string name="island_call_answer">Answer</string>
+    <string name="island_call_decline">Decline</string>
+    <string name="island_call_hang_up">Hang up</string>
+    <string name="island_call_incoming">Incoming call</string>
+    <string name="island_open">Open</string>
+    <string name="island_new_notification">New notification</string>
+    <string name="island_listener_label">Gestura island</string>
+</resources>
