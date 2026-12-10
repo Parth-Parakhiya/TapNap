@@ -42,6 +42,6 @@ class BatteryTracker {
     }
 
     private companion object {
-        val LOW = listOf(20, 10)
+        val LOW = listOf(20, 10, 5)
     }
 }

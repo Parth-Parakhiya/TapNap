@@ -54,6 +54,7 @@ class IslandEvents(private val context: Context, private val sink: IslandControl
     private var audioSince = 0L
     private var charging: IslandContent? = null
     private val torchSeen = mutableSetOf<String>()
+    private val system = SystemEvents(context, sink)
 
     private fun on(key: String) = GesturePrefs.on(context, key)
 
@@ -110,6 +111,7 @@ class IslandEvents(private val context: Context, private val sink: IslandControl
         }
         runCatching { audio.registerAudioDeviceCallback(devices, handler) }
         runCatching { camera.registerTorchCallback(torch, handler) }
+        system.start()
     }
 
     fun stop() {
@@ -118,6 +120,7 @@ class IslandEvents(private val context: Context, private val sink: IslandControl
         runCatching { context.unregisterReceiver(receiver) }
         runCatching { audio.unregisterAudioDeviceCallback(devices) }
         runCatching { camera.unregisterTorchCallback(torch) }
+        system.stop()
     }
 
     /** Forwarded from the service's ACTION_USER_PRESENT. */
@@ -227,7 +230,9 @@ class IslandEvents(private val context: Context, private val sink: IslandControl
         // Registering replays every device already connected: ignore that first burst.
         if (SystemClock.uptimeMillis() - audioSince < 1000) return
         if (!on(GesturePrefs.ISLAND_EV_HEADPHONES)) return
-        val d = list.firstOrNull { it.isSink && it.type in HEADPHONES } ?: return
+        // With Bluetooth devices on, those come from there (with their battery) instead.
+        val skip = if (system.bluetoothActive()) BLUETOOTH else emptySet()
+        val d = list.firstOrNull { it.isSink && it.type in HEADPHONES && it.type !in skip } ?: return
         // Wired headsets often report the phone's own model as their name, so they stay generic.
         val name = d.productName?.toString()?.trim()?.takeIf { it.isNotEmpty() && d.type !in WIRED }
             ?: context.getString(R.string.island_headphones)
@@ -251,5 +256,6 @@ class IslandEvents(private val context: Context, private val sink: IslandControl
             AudioDeviceInfo.TYPE_BLE_HEADSET,
             AudioDeviceInfo.TYPE_USB_HEADSET,
         )
+        val BLUETOOTH = setOf(AudioDeviceInfo.TYPE_BLUETOOTH_A2DP, AudioDeviceInfo.TYPE_BLE_HEADSET)
     }
 }

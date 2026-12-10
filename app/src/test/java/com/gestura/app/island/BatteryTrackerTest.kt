@@ -44,4 +44,12 @@ class BatteryTrackerTest {
         t.reset()
         assertEquals(emptyList<BatteryEvent>(), t.update(50, true, 1))
     }
+
+    @Test
+    fun lastWarningAtFivePercent() {
+        val t = BatteryTracker()
+        t.update(7, false, 0)
+        assertEquals(listOf(BatteryEvent.Low(5)), t.update(5, false, 1))
+        assertEquals(emptyList<BatteryEvent>(), t.update(4, false, 2))
+    }
 }

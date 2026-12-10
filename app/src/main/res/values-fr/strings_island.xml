@@ -12,4 +12,13 @@
     <string name="island_open">Ouvrir</string>
     <string name="island_new_notification">Nouvelle notification</string>
     <string name="island_listener_label">Île Gestura</string>
+    <string name="island_airplane_on">Mode Avion activé</string>
+    <string name="island_airplane_off">Mode Avion désactivé</string>
+    <string name="island_wifi_connected">Wi‑Fi connecté</string>
+    <string name="island_wifi_lost">Wi‑Fi déconnecté</string>
+    <string name="island_vpn_on">VPN connecté</string>
+    <string name="island_vpn_off">VPN déconnecté</string>
+    <string name="island_dark_on">Thème sombre activé</string>
+    <string name="island_dark_off">Thème sombre désactivé</string>
+    <string name="island_bluetooth_device">Appareil Bluetooth</string>
 </resources>

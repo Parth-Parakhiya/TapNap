@@ -6,6 +6,11 @@
     <uses-permission android:name="android.permission.VIBRATE" />
     <!-- Shows whether Wi-Fi is on in the shortcuts panel; can't change it. -->
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <!-- Island: shows when Wi-Fi or a VPN connects or drops (no network access is used). -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Island, optional: Bluetooth device names and battery. Asked for only when the user turns
+         that event on. -->
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
     <!-- "Gestura stopped" reminder: notification + periodic job that survives reboots. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />

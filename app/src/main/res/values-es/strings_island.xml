@@ -12,4 +12,13 @@
     <string name="island_open">Abrir</string>
     <string name="island_new_notification">Nueva notificación</string>
     <string name="island_listener_label">Isla de Gestura</string>
+    <string name="island_airplane_on">Modo avión activado</string>
+    <string name="island_airplane_off">Modo avión desactivado</string>
+    <string name="island_wifi_connected">Wi‑Fi conectado</string>
+    <string name="island_wifi_lost">Wi‑Fi desconectado</string>
+    <string name="island_vpn_on">VPN conectada</string>
+    <string name="island_vpn_off">VPN desconectada</string>
+    <string name="island_dark_on">Tema oscuro activado</string>
+    <string name="island_dark_off">Tema oscuro desactivado</string>
+    <string name="island_bluetooth_device">Dispositivo Bluetooth</string>
 </resources>

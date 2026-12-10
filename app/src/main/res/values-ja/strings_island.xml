@@ -12,4 +12,13 @@
     <string name="island_open">開く</string>
     <string name="island_new_notification">新しい通知</string>
     <string name="island_listener_label">Gestura アイランド</string>
+    <string name="island_airplane_on">機内モード ON</string>
+    <string name="island_airplane_off">機内モード OFF</string>
+    <string name="island_wifi_connected">Wi‑Fi に接続しました</string>
+    <string name="island_wifi_lost">Wi‑Fi の接続が切れました</string>
+    <string name="island_vpn_on">VPN に接続しました</string>
+    <string name="island_vpn_off">VPN の接続が切れました</string>
+    <string name="island_dark_on">ダークテーマ ON</string>
+    <string name="island_dark_off">ダークテーマ OFF</string>
+    <string name="island_bluetooth_device">Bluetooth デバイス</string>
 </resources>

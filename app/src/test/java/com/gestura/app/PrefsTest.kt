@@ -51,4 +51,15 @@ class PrefsTest {
         assertEquals(30, GesturePrefs.defaultInt(GesturePrefs.ISLAND_MEDIA_TIMEOUT_S))
         assertTrue(GesturePrefs.isGestureKey(GesturePrefs.ISLAND_PEEK_EXCLUDED))
     }
+
+    @Test
+    fun islandQuietEventsOnNoisyOnesOff() {
+        listOf(
+            GesturePrefs.ISLAND_EV_AIRPLANE, GesturePrefs.ISLAND_EV_VPN, GesturePrefs.ISLAND_EV_ROTATE,
+            GesturePrefs.ISLAND_EV_DARK,
+        ).forEach { assertTrue("$it should default on", GesturePrefs.defaultOn(it)) }
+        listOf(
+            GesturePrefs.ISLAND_EV_WIFI, GesturePrefs.ISLAND_EV_BRIGHTNESS, GesturePrefs.ISLAND_EV_BLUETOOTH,
+        ).forEach { assertFalse("$it should default off", GesturePrefs.defaultOn(it)) }
+    }
 }

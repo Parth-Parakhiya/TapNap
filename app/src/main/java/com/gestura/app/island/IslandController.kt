@@ -121,6 +121,11 @@ class IslandController(private val service: GesturaService) {
         if (!state.has(alert.key)) post(alert)
     }
 
+    /** Updates an alert in place, only while it is still showing or waiting. */
+    fun replaceIfShowing(alert: IslandAlert) {
+        if (state.has(alert.key)) post(alert)
+    }
+
     fun upsert(a: IslandActivity) {
         state.upsert(a)
         changed()

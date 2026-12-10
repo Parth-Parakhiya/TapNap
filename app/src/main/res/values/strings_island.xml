@@ -12,4 +12,13 @@
     <string name="island_open">Open</string>
     <string name="island_new_notification">New notification</string>
     <string name="island_listener_label">Gestura island</string>
+    <string name="island_airplane_on">Airplane mode on</string>
+    <string name="island_airplane_off">Airplane mode off</string>
+    <string name="island_wifi_connected">Wi‑Fi connected</string>
+    <string name="island_wifi_lost">Wi‑Fi disconnected</string>
+    <string name="island_vpn_on">VPN connected</string>
+    <string name="island_vpn_off">VPN disconnected</string>
+    <string name="island_dark_on">Dark theme on</string>
+    <string name="island_dark_off">Dark theme off</string>
+    <string name="island_bluetooth_device">Bluetooth device</string>
 </resources>

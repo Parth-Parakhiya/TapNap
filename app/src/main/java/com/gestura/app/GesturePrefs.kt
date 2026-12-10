@@ -110,6 +110,16 @@ object GesturePrefs {
     const val ISLAND_EV_TORCH = "island_ev_torch"
     /** Off by default: Pixel already animates the unlock itself. */
     const val ISLAND_EV_UNLOCK = "island_ev_unlock"
+    const val ISLAND_EV_AIRPLANE = "island_ev_airplane"
+    const val ISLAND_EV_VPN = "island_ev_vpn"
+    const val ISLAND_EV_ROTATE = "island_ev_rotate"
+    const val ISLAND_EV_DARK = "island_ev_dark"
+    /** Off by default: busy places connect and drop Wi-Fi often. */
+    const val ISLAND_EV_WIFI = "island_ev_wifi"
+    /** Off by default: adaptive brightness flips whenever the brightness slide is used. */
+    const val ISLAND_EV_BRIGHTNESS = "island_ev_brightness"
+    /** Off by default: needs the Nearby devices permission. */
+    const val ISLAND_EV_BLUETOOTH = "island_ev_bluetooth"
     // Live activities read from notifications and media sessions (need notification access).
     const val ISLAND_LIVE_MEDIA = "island_live_media"
     const val ISLAND_LIVE_CALLS = "island_live_calls"
@@ -208,7 +218,8 @@ object GesturePrefs {
         ISLAND_EV_CHARGING, ISLAND_EV_BATTERY, ISLAND_EV_HEADPHONES,
         ISLAND_EV_RINGER, ISLAND_EV_DND, ISLAND_EV_TORCH,
         ISLAND_LIVE_MEDIA, ISLAND_LIVE_CALLS, ISLAND_LIVE_TIMERS, ISLAND_LIVE_NAV, ISLAND_LIVE_UPDATES,
-        ISLAND_PEEKS, ISLAND_KEEP_CHARGING -> true
+        ISLAND_PEEKS, ISLAND_KEEP_CHARGING,
+        ISLAND_EV_AIRPLANE, ISLAND_EV_VPN, ISLAND_EV_ROTATE, ISLAND_EV_DARK -> true
         else -> false
     }
 

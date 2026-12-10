@@ -12,4 +12,13 @@
     <string name="island_open">खोलें</string>
     <string name="island_new_notification">नई सूचना</string>
     <string name="island_listener_label">Gestura आइलैंड</string>
+    <string name="island_airplane_on">हवाई जहाज़ मोड चालू</string>
+    <string name="island_airplane_off">हवाई जहाज़ मोड बंद</string>
+    <string name="island_wifi_connected">वाई-फ़ाई कनेक्ट हो गया</string>
+    <string name="island_wifi_lost">वाई-फ़ाई डिसकनेक्ट हो गया</string>
+    <string name="island_vpn_on">VPN कनेक्ट हो गया</string>
+    <string name="island_vpn_off">VPN डिसकनेक्ट हो गया</string>
+    <string name="island_dark_on">गहरे रंग वाली थीम चालू</string>
+    <string name="island_dark_off">गहरे रंग वाली थीम बंद</string>
+    <string name="island_bluetooth_device">ब्लूटूथ डिवाइस</string>
 </resources>

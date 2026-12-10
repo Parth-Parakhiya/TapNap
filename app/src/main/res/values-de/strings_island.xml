@@ -12,4 +12,13 @@
     <string name="island_open">Öffnen</string>
     <string name="island_new_notification">Neue Benachrichtigung</string>
     <string name="island_listener_label">Gestura-Insel</string>
+    <string name="island_airplane_on">Flugmodus an</string>
+    <string name="island_airplane_off">Flugmodus aus</string>
+    <string name="island_wifi_connected">WLAN verbunden</string>
+    <string name="island_wifi_lost">WLAN getrennt</string>
+    <string name="island_vpn_on">VPN verbunden</string>
+    <string name="island_vpn_off">VPN getrennt</string>
+    <string name="island_dark_on">Dunkles Design an</string>
+    <string name="island_dark_off">Dunkles Design aus</string>
+    <string name="island_bluetooth_device">Bluetooth-Gerät</string>
 </resources>

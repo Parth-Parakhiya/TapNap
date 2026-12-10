@@ -191,7 +191,7 @@ class ActionRunner(
         }.getOrDefault(false)
         if (ok) {
             service.buzz()
-            hud()?.show(TapAction.AUTO_ROTATE.icon, service.getString(if (on) R.string.hud_rotate_off else R.string.hud_rotate_on))
+            hud()?.show(TapAction.AUTO_ROTATE.icon, service.getString(if (on) R.string.hud_rotate_off else R.string.hud_rotate_on), key = "rotate")
         }
         return ok
     }
