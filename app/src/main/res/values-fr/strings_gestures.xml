@@ -254,4 +254,38 @@
     <string name="island_torch_off">Lampe éteinte</string>
     <string name="island_unlocked">Déverrouillé</string>
     <string name="island_full_in">Chargé dans %1$s</string>
+
+    <!-- Island: settings page -->
+    <string name="island_title">Île</string>
+    <string name="island_desc">Alertes en direct autour de la caméra</string>
+    <string name="island_how">Une pilule noire sort du trou de la caméra pour afficher la charge, les écouteurs, le mode sonnerie et ce que vos gestes ont fait. Appuyez pour ouvrir, maintenez ou balayez vers le bas pour agrandir, et balayez vers le haut pour fermer.</string>
+    <string name="island_alerts">Afficher dans l\'île</string>
+    <string name="island_ev_ringer">Sonnerie, vibreur et silencieux</string>
+    <string name="island_ev_dnd">Ne pas déranger</string>
+    <string name="island_ev_torch">Lampe de poche</string>
+    <string name="island_ev_unlock">Déverrouillage</string>
+    <string name="island_ev_unlock_sub">Votre téléphone affiche déjà sa propre animation de déverrouillage</string>
+    <string name="island_ev_actions">Actions Gestura</string>
+    <string name="island_ev_actions_sub">Ce qu\'un geste a fait, au lieu d\'une fenêtre séparée</string>
+    <string name="island_behavior">Comportement</string>
+    <string name="island_collapse">Refermer la vue agrandie après</string>
+    <string name="island_look">Apparence</string>
+    <string name="island_size">Taille</string>
+    <string name="island_size_small">Petite</string>
+    <string name="island_size_medium">Moyenne</string>
+    <string name="island_size_large">Grande</string>
+    <string name="island_fit">Ajuster à la caméra</string>
+    <string name="island_fit_sub">Déplacez l\'île jusqu\'à ce qu\'elle couvre exactement la caméra</string>
+    <string name="island_fit_go">Ajuster</string>
+    <string name="island_fit_x">Gauche ou droite</string>
+    <string name="island_fit_y">Haut ou bas</string>
+    <string name="island_fit_reset">Réinitialiser</string>
+    <string name="island_less">Moins</string>
+    <string name="island_more">Plus</string>
+    <string name="island_haptics_sub">Une courte vibration quand vous touchez l\'île</string>
+    <string name="island_test">Envoyer une alerte test</string>
+    <string name="island_test_sub">Affiche un exemple d\'alerte dans l\'île</string>
+    <string name="island_test_go">Envoyer</string>
+    <string name="island_test_alert">Bonjour de Gestura</string>
+    <string name="island_coming">La musique, les appels et les notifications arrivent bientôt.</string>
 </resources>

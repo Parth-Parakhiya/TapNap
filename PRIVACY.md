@@ -25,6 +25,8 @@ Gestura uses Android's Accessibility Service API. This is the only way Android l
 
 **Only if you turn on edge gestures, the floating button or the shortcuts panel**, Gestura also checks which app is in front, for the same reason: to hide them in apps you exclude. It shows its handles, button and panel on top of other apps. If you choose "Open an app" as an action, or add apps to the shortcuts panel, Gestura lists your installed apps so you can pick one.
 
+**Only if you turn on the island** (it's off until you do), Gestura draws a small black shape around the camera at the top of the screen and listens for a few system events so it can show them there: charging and battery level, headphones connecting or disconnecting (with the device's name), ring, vibrate or silent, Do Not Disturb, the flashlight, and unlocking. These are used only at that moment to draw the alert. They are never stored, logged or sent anywhere. The island also checks which app is in front, to hide in fullscreen apps and apps you exclude.
+
 **Only if you turn on "Show recent apps" in the shortcuts panel's settings** (it's off until you do), Gestura also remembers the names (package names) of the last 12 apps you opened, so the panel can show them. This list is kept only on your phone, in Gestura's private storage. It is not included in Android backups, is never sent anywhere, and is deleted when you turn the setting off or uninstall Gestura.
 
 Apart from that list, the name of the app in front is used only at that moment, on your phone. It is never logged, stored or sent anywhere.

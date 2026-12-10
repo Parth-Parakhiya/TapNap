@@ -7,6 +7,7 @@ import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.Adjust
 import androidx.compose.material.icons.rounded.AdsClick
 import androidx.compose.material.icons.rounded.Apps
+import androidx.compose.material.icons.rounded.Circle
 import androidx.compose.material.icons.rounded.Autorenew
 import androidx.compose.material.icons.rounded.BatterySaver
 import androidx.compose.material.icons.rounded.Block
@@ -97,5 +98,6 @@ val Feature.icon: ImageVector
         Feature.BUBBLE -> Icons.Rounded.Adjust
         Feature.PANEL -> Icons.Rounded.Dashboard
         Feature.BRIGHTNESS -> Icons.Rounded.BrightnessMedium
+        Feature.ISLAND -> Icons.Rounded.Circle
         Feature.POCKET -> Icons.Rounded.Security
     }

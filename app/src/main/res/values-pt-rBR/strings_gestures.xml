@@ -254,4 +254,38 @@
     <string name="island_torch_off">Lanterna desligada</string>
     <string name="island_unlocked">Desbloqueado</string>
     <string name="island_full_in">Carga completa em %1$s</string>
+
+    <!-- Island: settings page -->
+    <string name="island_title">Ilha</string>
+    <string name="island_desc">Alertas ao vivo em volta da câmera</string>
+    <string name="island_how">Uma pílula preta sai do furo da câmera para mostrar o carregamento, os fones, o modo de toque e o que seus gestos fizeram. Toque para abrir, mantenha pressionado ou deslize para baixo para expandir e deslize para cima para fechar.</string>
+    <string name="island_alerts">Mostrar na ilha</string>
+    <string name="island_ev_ringer">Tocar, vibrar e silencioso</string>
+    <string name="island_ev_dnd">Não perturbe</string>
+    <string name="island_ev_torch">Lanterna</string>
+    <string name="island_ev_unlock">Desbloqueio</string>
+    <string name="island_ev_unlock_sub">Seu smartphone já mostra a própria animação ao desbloquear</string>
+    <string name="island_ev_actions">Ações do Gestura</string>
+    <string name="island_ev_actions_sub">O que um gesto fez, em vez de um pop-up separado</string>
+    <string name="island_behavior">Comportamento</string>
+    <string name="island_collapse">Fechar a visualização expandida após</string>
+    <string name="island_look">Aparência</string>
+    <string name="island_size">Tamanho</string>
+    <string name="island_size_small">Pequena</string>
+    <string name="island_size_medium">Média</string>
+    <string name="island_size_large">Grande</string>
+    <string name="island_fit">Ajustar à câmera</string>
+    <string name="island_fit_sub">Mova a ilha até ela ficar exatamente sobre a câmera</string>
+    <string name="island_fit_go">Ajustar</string>
+    <string name="island_fit_x">Esquerda ou direita</string>
+    <string name="island_fit_y">Para cima ou para baixo</string>
+    <string name="island_fit_reset">Redefinir</string>
+    <string name="island_less">Menos</string>
+    <string name="island_more">Mais</string>
+    <string name="island_haptics_sub">Uma vibração curta ao tocar na ilha</string>
+    <string name="island_test">Enviar alerta de teste</string>
+    <string name="island_test_sub">Mostra um alerta de exemplo na ilha</string>
+    <string name="island_test_go">Enviar</string>
+    <string name="island_test_alert">Olá do Gestura</string>
+    <string name="island_coming">Música, chamadas e notificações chegam em breve.</string>
 </resources>

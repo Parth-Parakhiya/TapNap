@@ -11,6 +11,7 @@ import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -32,6 +33,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -48,6 +50,11 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import kotlin.math.max
 import kotlin.math.roundToInt
+
+/** True while the "Fit to camera" sheet is open: the island outlines where it thinks the camera is. */
+object IslandFitPreview {
+    val active = mutableStateOf(false)
+}
 
 /** How tall the expanded card is below the compact pill's band. */
 internal val EXPANDED_BODY = 96.dp
@@ -173,6 +180,15 @@ internal fun IslandUi(view: IslandState.View, geo: IslandGeometry, onPillBounds:
             }
         }
 
+        if (IslandFitPreview.active.value && geo.hasCutout) {
+            Box(
+                Modifier
+                    .offset { IntOffset(geo.centerX - geo.idleWidth / 2, geo.centerY - geo.idleHeight / 2) }
+                    .size(with(density) { geo.idleWidth.toDp() }, with(density) { geo.idleHeight.toDp() })
+                    .border(2.dp, dark.primary, RoundedCornerShape(50)),
+            )
+        }
+
         // The second activity, as a detached circle beside the pill.
         val second = view.second?.takeIf { mode is Mode.Compact && view.alert == null }
         AnimatedVisibility(
@@ -232,7 +248,8 @@ private fun CompactContent(c: IslandContent, pad: Dp, trailingStart: Dp) {
             color = if (c.detail != null) c.accentColor(MaterialTheme.colorScheme.primary) else MaterialTheme.colorScheme.onSurface,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.align(Alignment.CenterStart).padding(start = trailingStart + INNER_GAP, end = pad),
+            // Hugs the right edge, like the icon hugs the left.
+            modifier = Modifier.align(Alignment.CenterEnd).padding(start = trailingStart + INNER_GAP, end = pad),
         )
     }
 }

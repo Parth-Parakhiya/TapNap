@@ -31,6 +31,10 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
 import android.widget.Toast
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.WavingHand
+import com.gestura.app.island.IslandAlert
+import com.gestura.app.island.IslandContent
 import com.gestura.app.island.IslandController
 import com.gestura.app.island.islandAllowed
 import kotlinx.coroutines.CoroutineScope
@@ -616,6 +620,11 @@ class GesturaService : AccessibilityService(), SharedPreferences.OnSharedPrefere
     }
 
     /** Opens Gestura's settings on [feature]'s page (the panel's Edit button). */
+    /** The island page's "Send a test alert". */
+    fun islandTest() {
+        island?.post(IslandAlert("test", IslandContent(Icons.Rounded.WavingHand, getString(R.string.island_test_alert)), 3000))
+    }
+
     fun openSettings(feature: Feature) {
         runCatching { startActivity(MainActivity.intentFor(this, feature)) }
     }

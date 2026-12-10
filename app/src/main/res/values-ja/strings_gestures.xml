@@ -252,4 +252,38 @@
     <string name="island_torch_off">ライト オフ</string>
     <string name="island_unlocked">ロック解除</string>
     <string name="island_full_in">フル充電まで %1$s</string>
+
+    <!-- Island: settings page -->
+    <string name="island_title">アイランド</string>
+    <string name="island_desc">カメラの周りにライブ通知</string>
+    <string name="island_how">カメラの穴から黒いピルが広がり、充電、ヘッドホン、着信モード、ジェスチャーの結果を表示します。タップで開く、長押しか下にスワイプで展開、上にスワイプで閉じます。</string>
+    <string name="island_alerts">アイランドに表示</string>
+    <string name="island_ev_ringer">着信音、バイブ、サイレント</string>
+    <string name="island_ev_dnd">サイレント モード</string>
+    <string name="island_ev_torch">ライト</string>
+    <string name="island_ev_unlock">ロック解除</string>
+    <string name="island_ev_unlock_sub">スマートフォンにはすでに独自のロック解除アニメーションがあります</string>
+    <string name="island_ev_actions">Gestura の操作</string>
+    <string name="island_ev_actions_sub">ジェスチャーの結果を別のポップアップではなくここに表示</string>
+    <string name="island_behavior">動作</string>
+    <string name="island_collapse">展開表示を閉じるまで</string>
+    <string name="island_look">外観</string>
+    <string name="island_size">サイズ</string>
+    <string name="island_size_small">小</string>
+    <string name="island_size_medium">中</string>
+    <string name="island_size_large">大</string>
+    <string name="island_fit">カメラに合わせる</string>
+    <string name="island_fit_sub">カメラにぴったり重なるまでアイランドを調整します</string>
+    <string name="island_fit_go">調整</string>
+    <string name="island_fit_x">左右</string>
+    <string name="island_fit_y">上下</string>
+    <string name="island_fit_reset">リセット</string>
+    <string name="island_less">減らす</string>
+    <string name="island_more">増やす</string>
+    <string name="island_haptics_sub">アイランドに触れたときに短く振動</string>
+    <string name="island_test">テスト通知を送信</string>
+    <string name="island_test_sub">アイランドにサンプル通知を表示します</string>
+    <string name="island_test_go">送信</string>
+    <string name="island_test_alert">Gestura からこんにちは</string>
+    <string name="island_coming">音楽、通話、通知は次のアップデートで対応予定です。</string>
 </resources>

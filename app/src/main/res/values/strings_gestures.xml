@@ -286,4 +286,38 @@
     <string name="island_torch_off">Flashlight off</string>
     <string name="island_unlocked">Unlocked</string>
     <string name="island_full_in">Full in %1$s</string>
+
+    <!-- Island: settings page -->
+    <string name="island_title">Island</string>
+    <string name="island_desc">Live alerts around the camera</string>
+    <string name="island_how">A black pill grows out of the camera hole to show charging, headphones, ring mode and what your gestures did. Tap it to open, hold or swipe down to expand, and swipe up to dismiss.</string>
+    <string name="island_alerts">Show in the island</string>
+    <string name="island_ev_ringer">Ring, vibrate and silent</string>
+    <string name="island_ev_dnd">Do Not Disturb</string>
+    <string name="island_ev_torch">Flashlight</string>
+    <string name="island_ev_unlock">Unlock</string>
+    <string name="island_ev_unlock_sub">Your phone already shows its own unlock animation</string>
+    <string name="island_ev_actions">Gestura actions</string>
+    <string name="island_ev_actions_sub">What a gesture did, instead of a separate pop-up</string>
+    <string name="island_behavior">Behavior</string>
+    <string name="island_collapse">Close the expanded island after</string>
+    <string name="island_look">Look</string>
+    <string name="island_size">Size</string>
+    <string name="island_size_small">Small</string>
+    <string name="island_size_medium">Medium</string>
+    <string name="island_size_large">Large</string>
+    <string name="island_fit">Fit to camera</string>
+    <string name="island_fit_sub">Nudge the island until it sits exactly over your camera</string>
+    <string name="island_fit_go">Adjust</string>
+    <string name="island_fit_x">Left or right</string>
+    <string name="island_fit_y">Up or down</string>
+    <string name="island_fit_reset">Reset</string>
+    <string name="island_less">Less</string>
+    <string name="island_more">More</string>
+    <string name="island_haptics_sub">A short tick when you touch the island</string>
+    <string name="island_test">Send a test alert</string>
+    <string name="island_test_sub">Shows a sample alert in the island</string>
+    <string name="island_test_go">Send</string>
+    <string name="island_test_alert">Hello from Gestura</string>
+    <string name="island_coming">Music, calls and notifications are coming next.</string>
 </resources>

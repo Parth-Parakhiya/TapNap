@@ -253,4 +253,38 @@
     <string name="island_torch_off">फ़्लैशलाइट बंद</string>
     <string name="island_unlocked">अनलॉक हो गया</string>
     <string name="island_full_in">%1$s में पूरा चार्ज</string>
+
+    <!-- Island: settings page -->
+    <string name="island_title">आइलैंड</string>
+    <string name="island_desc">कैमरे के आसपास लाइव अलर्ट</string>
+    <string name="island_how">कैमरे के छेद से एक काली पिल निकलती है जो चार्जिंग, हेडफ़ोन, रिंग मोड और आपके जेस्चर ने क्या किया, यह दिखाती है। खोलने के लिए टैप करें, बड़ा करने के लिए दबाकर रखें या नीचे स्वाइप करें, और हटाने के लिए ऊपर स्वाइप करें।</string>
+    <string name="island_alerts">आइलैंड में दिखाएं</string>
+    <string name="island_ev_ringer">रिंग, वाइब्रेट और साइलेंट</string>
+    <string name="island_ev_dnd">परेशान न करें</string>
+    <string name="island_ev_torch">फ़्लैशलाइट</string>
+    <string name="island_ev_unlock">अनलॉक</string>
+    <string name="island_ev_unlock_sub">आपका फ़ोन अनलॉक होने पर पहले से अपना ऐनिमेशन दिखाता है</string>
+    <string name="island_ev_actions">Gestura कार्रवाइयां</string>
+    <string name="island_ev_actions_sub">अलग पॉप-अप के बजाय, जेस्चर ने क्या किया</string>
+    <string name="island_behavior">व्यवहार</string>
+    <string name="island_collapse">बड़ा आइलैंड इतने समय बाद बंद करें</string>
+    <string name="island_look">रूप</string>
+    <string name="island_size">आकार</string>
+    <string name="island_size_small">छोटा</string>
+    <string name="island_size_medium">मध्यम</string>
+    <string name="island_size_large">बड़ा</string>
+    <string name="island_fit">कैमरे पर फ़िट करें</string>
+    <string name="island_fit_sub">आइलैंड को तब तक खिसकाएं जब तक वह कैमरे के ठीक ऊपर न आ जाए</string>
+    <string name="island_fit_go">बदलें</string>
+    <string name="island_fit_x">बाएं या दाएं</string>
+    <string name="island_fit_y">ऊपर या नीचे</string>
+    <string name="island_fit_reset">रीसेट करें</string>
+    <string name="island_less">कम</string>
+    <string name="island_more">ज़्यादा</string>
+    <string name="island_haptics_sub">आइलैंड छूने पर हल्का वाइब्रेशन</string>
+    <string name="island_test">टेस्ट अलर्ट भेजें</string>
+    <string name="island_test_sub">आइलैंड में एक नमूना अलर्ट दिखाता है</string>
+    <string name="island_test_go">भेजें</string>
+    <string name="island_test_alert">Gestura की ओर से नमस्ते</string>
+    <string name="island_coming">संगीत, कॉल और सूचनाएं जल्द आ रही हैं।</string>
 </resources>

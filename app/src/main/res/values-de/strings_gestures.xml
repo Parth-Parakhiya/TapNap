@@ -253,4 +253,38 @@
     <string name="island_torch_off">Taschenlampe aus</string>
     <string name="island_unlocked">Entsperrt</string>
     <string name="island_full_in">Voll in %1$s</string>
+
+    <!-- Island: settings page -->
+    <string name="island_title">Insel</string>
+    <string name="island_desc">Live-Hinweise rund um die Kamera</string>
+    <string name="island_how">Eine schwarze Pille wächst aus dem Kameraloch und zeigt Laden, Kopfhörer, Klingelmodus und was deine Gesten getan haben. Tippen öffnet, Halten oder nach unten Wischen vergrößert, nach oben Wischen schließt.</string>
+    <string name="island_alerts">In der Insel anzeigen</string>
+    <string name="island_ev_ringer">Klingeln, Vibration und lautlos</string>
+    <string name="island_ev_dnd">Bitte nicht stören</string>
+    <string name="island_ev_torch">Taschenlampe</string>
+    <string name="island_ev_unlock">Entsperren</string>
+    <string name="island_ev_unlock_sub">Dein Smartphone zeigt beim Entsperren schon eine eigene Animation</string>
+    <string name="island_ev_actions">Gestura-Aktionen</string>
+    <string name="island_ev_actions_sub">Was eine Geste getan hat, statt eines eigenen Pop-ups</string>
+    <string name="island_behavior">Verhalten</string>
+    <string name="island_collapse">Große Ansicht schließen nach</string>
+    <string name="island_look">Aussehen</string>
+    <string name="island_size">Größe</string>
+    <string name="island_size_small">Klein</string>
+    <string name="island_size_medium">Mittel</string>
+    <string name="island_size_large">Groß</string>
+    <string name="island_fit">An Kamera anpassen</string>
+    <string name="island_fit_sub">Verschiebe die Insel, bis sie genau über der Kamera sitzt</string>
+    <string name="island_fit_go">Anpassen</string>
+    <string name="island_fit_x">Links oder rechts</string>
+    <string name="island_fit_y">Hoch oder runter</string>
+    <string name="island_fit_reset">Zurücksetzen</string>
+    <string name="island_less">Weniger</string>
+    <string name="island_more">Mehr</string>
+    <string name="island_haptics_sub">Kurzes Ticken, wenn du die Insel berührst</string>
+    <string name="island_test">Test-Hinweis senden</string>
+    <string name="island_test_sub">Zeigt einen Beispiel-Hinweis in der Insel</string>
+    <string name="island_test_go">Senden</string>
+    <string name="island_test_alert">Hallo von Gestura</string>
+    <string name="island_coming">Musik, Anrufe und Benachrichtigungen folgen als Nächstes.</string>
 </resources>

@@ -1,6 +1,8 @@
 package com.gestura.app.island
 
 import android.content.Intent
+import android.graphics.Rect
+import android.graphics.RectF
 import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
@@ -206,7 +208,13 @@ class IslandController(private val service: GesturaService) {
         val metrics = service.getSystemService(WindowManager::class.java).currentWindowMetrics
         val insets = metrics.windowInsets
         val bounds = metrics.bounds
-        val top = insets.displayCutout?.boundingRectTop?.takeUnless { it.isEmpty }
+        val cutout = insets.displayCutout
+        val top = cutout?.boundingRectTop?.takeUnless { it.isEmpty }?.let { rect ->
+            // The bounding rect can be much larger than the hole (a whole corner on some phones);
+            // the cutout's path is the hole itself.
+            val path = cutout.cutoutPath?.let { p -> RectF().also { p.computeBounds(it, true) } }
+            if (path != null && !path.isEmpty && rect.contains(path.toPixels())) path.toPixels() else rect
+        }
         return islandGeometry(
             cutoutTop = top?.let { Box(it.left, it.top, it.right, it.bottom) },
             rotationIsPortrait = bounds.height() >= bounds.width(),
@@ -224,3 +232,5 @@ class IslandController(private val service: GesturaService) {
         var current: IslandController? = null
     }
 }
+
+private fun RectF.toPixels(): Rect = Rect().also { round(it) }

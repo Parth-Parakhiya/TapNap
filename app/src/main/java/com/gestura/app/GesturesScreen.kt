@@ -38,9 +38,11 @@ import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.KeyboardArrowUp
+import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LargeTopAppBar
@@ -48,6 +50,7 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
@@ -87,6 +90,8 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
+import com.gestura.app.island.IslandFitPreview
+import com.gestura.app.island.IslandSize
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
@@ -274,6 +279,7 @@ fun GestureScreen(feature: Feature, status: AppStatus, onOpenExclusions: () -> U
                 Feature.BUBBLE -> BubbleOptions()
                 Feature.PANEL -> PanelOptions(status)
                 Feature.BRIGHTNESS -> BrightnessOptions()
+                Feature.ISLAND -> IslandOptions(status)
                 Feature.POCKET -> Unit
             }
         }
@@ -312,7 +318,7 @@ private fun HowCard(feature: Feature) {
         Feature.FLIP -> TapAction.DO_NOT_DISTURB.icon
         Feature.POCKET, Feature.BRIGHTNESS -> feature.icon
         Feature.EDGE -> prefAction(GesturePrefs.edge(Side.RIGHT, EdgeMove.SWIPE_IN)).action.icon
-        Feature.PANEL -> null
+        Feature.PANEL, Feature.ISLAND -> null
         else -> feature.primarySlot()?.let { prefAction(it) }?.takeIf { !it.isNone }?.action?.icon
     }
     Column(
@@ -865,6 +871,124 @@ private fun BubbleOptions() {
         PrefSwitch(stringResource(R.string.edge_hide_keyboard), null, GesturePrefs.BUBBLE_HIDE_KEYBOARD)
         PrefSwitch(stringResource(R.string.bubble_lock_screen), null, GesturePrefs.BUBBLE_LOCK_SCREEN)
     }
+}
+
+@Composable
+private fun IslandOptions(status: AppStatus) {
+    val context = LocalContext.current
+    val on = prefOn(GesturePrefs.ISLAND_ON)
+    val running = status.serviceOn && !status.serviceStopped
+    var fitting by remember { mutableStateOf(false) }
+    Section(stringResource(R.string.island_alerts)) {
+        PrefSwitch(stringResource(R.string.island_charging), null, GesturePrefs.ISLAND_EV_CHARGING)
+        PrefSwitch(stringResource(R.string.island_battery_low), null, GesturePrefs.ISLAND_EV_BATTERY)
+        PrefSwitch(stringResource(R.string.island_headphones), null, GesturePrefs.ISLAND_EV_HEADPHONES)
+        PrefSwitch(stringResource(R.string.island_ev_ringer), null, GesturePrefs.ISLAND_EV_RINGER)
+        PrefSwitch(stringResource(R.string.island_ev_dnd), null, GesturePrefs.ISLAND_EV_DND)
+        PrefSwitch(stringResource(R.string.island_ev_torch), null, GesturePrefs.ISLAND_EV_TORCH)
+        PrefSwitch(stringResource(R.string.island_ev_unlock), stringResource(R.string.island_ev_unlock_sub), GesturePrefs.ISLAND_EV_UNLOCK)
+        PrefSwitch(stringResource(R.string.island_ev_actions), stringResource(R.string.island_ev_actions_sub), GesturePrefs.ISLAND_ACTIONS)
+    }
+    Section(stringResource(R.string.island_behavior)) {
+        PrefSwitch(stringResource(R.string.bubble_lock_screen), null, GesturePrefs.ISLAND_LOCK_SCREEN)
+        PrefSlider(
+            stringResource(R.string.island_collapse), GesturePrefs.ISLAND_COLLAPSE_S, 3..15, 1,
+            valueText = { stringResource(R.string.g_seconds, it.toString()) },
+        )
+    }
+    Section(stringResource(R.string.island_look)) {
+        val size = rememberPref(GesturePrefs.ISLAND_SIZE) { GesturePrefs.islandSize(it) }
+        Text(
+            stringResource(R.string.island_size),
+            style = MaterialTheme.typography.bodyLarge,
+            modifier = Modifier.padding(start = 16.dp, top = 12.dp),
+        )
+        Segmented(
+            listOf(
+                IslandSize.SMALL to stringResource(R.string.island_size_small),
+                IslandSize.MEDIUM to stringResource(R.string.island_size_medium),
+                IslandSize.LARGE to stringResource(R.string.island_size_large),
+            ),
+            size,
+        ) { context.put(GesturePrefs.ISLAND_SIZE, it.name) }
+        ActionRow(
+            title = stringResource(R.string.island_fit),
+            subtitle = stringResource(R.string.island_fit_sub),
+            action = stringResource(R.string.island_fit_go),
+            enabled = on && running,
+            onClick = { fitting = true },
+        )
+        PrefSwitch(stringResource(R.string.setting_haptics), stringResource(R.string.island_haptics_sub), GesturePrefs.ISLAND_HAPTICS)
+    }
+    Section(stringResource(R.string.g_try)) {
+        ActionRow(
+            title = stringResource(R.string.island_test),
+            subtitle = stringResource(R.string.island_test_sub),
+            action = stringResource(R.string.island_test_go),
+            enabled = on && running,
+            onClick = { GesturaService.instance?.islandTest() },
+        )
+        NoteText(stringResource(R.string.island_coming))
+    }
+    if (fitting) IslandFitSheet { fitting = false }
+}
+
+/** Steppers for the island's position and size, with an outline drawn on the real island meanwhile. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun IslandFitSheet(onDone: () -> Unit) {
+    val context = LocalContext.current
+    DisposableEffect(Unit) {
+        IslandFitPreview.active.value = true
+        onDispose { IslandFitPreview.active.value = false }
+    }
+    ModalBottomSheet(onDismissRequest = onDone, scrimColor = Color.Transparent) {
+        Column(Modifier.padding(bottom = 24.dp)) {
+            Text(
+                stringResource(R.string.island_fit),
+                style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp),
+            )
+            NoteText(stringResource(R.string.island_fit_sub))
+            Stepper(stringResource(R.string.island_fit_x), GesturePrefs.ISLAND_FIT_X, -40..40)
+            Stepper(stringResource(R.string.island_fit_y), GesturePrefs.ISLAND_FIT_Y, -40..40)
+            Stepper(stringResource(R.string.island_size), GesturePrefs.ISLAND_FIT_GROW, -10..30)
+            TextButton(
+                onClick = {
+                    Prefs.of(context).edit()
+                        .remove(GesturePrefs.ISLAND_FIT_X).remove(GesturePrefs.ISLAND_FIT_Y).remove(GesturePrefs.ISLAND_FIT_GROW)
+                        .apply()
+                },
+                modifier = Modifier.padding(horizontal = 12.dp),
+            ) { Text(stringResource(R.string.island_fit_reset)) }
+        }
+    }
+}
+
+@Composable
+private fun Stepper(title: String, key: String, range: IntRange) {
+    val context = LocalContext.current
+    val value = prefInt(key).coerceIn(range)
+    ListItem(
+        content = { Text(title) },
+        trailingContent = {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                FilledTonalIconButton(onClick = { context.put(key, value - 1) }, enabled = value > range.first) {
+                    Icon(Icons.Rounded.Remove, contentDescription = stringResource(R.string.island_less))
+                }
+                Text(
+                    stringResource(R.string.g_dp, value),
+                    style = MaterialTheme.typography.labelLarge,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.width(64.dp),
+                )
+                FilledTonalIconButton(onClick = { context.put(key, value + 1) }, enabled = value < range.last) {
+                    Icon(Icons.Rounded.Add, contentDescription = stringResource(R.string.island_more))
+                }
+            }
+        },
+        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+    )
 }
 
 @Composable

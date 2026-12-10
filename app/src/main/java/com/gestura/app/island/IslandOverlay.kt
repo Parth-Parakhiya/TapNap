@@ -34,7 +34,8 @@ class IslandOverlay(
     private val onOutside: () -> Unit,
 ) {
     private val windowManager = service.getSystemService(WindowManager::class.java)
-    private val handler = Handler(Looper.getMainLooper())
+    // Not "handler": inside TouchView that name would mean View.getHandler(), which is null while detached.
+    private val mainHandler = Handler(Looper.getMainLooper())
 
     private var state by mutableStateOf(IslandState.View(null, null, null, false))
     private var geo by mutableStateOf<IslandGeometry?>(null)
@@ -99,7 +100,7 @@ class IslandOverlay(
     }
 
     fun hide() {
-        handler.removeCallbacksAndMessages(null)
+        mainHandler.removeCallbacksAndMessages(null)
         removeTouch()
         val v = drawView ?: return
         runCatching { windowManager.removeViewImmediate(v) }
@@ -211,7 +212,7 @@ class IslandOverlay(
         }
 
         fun cancel() {
-            handler.removeCallbacks(longPress)
+            mainHandler.removeCallbacks(longPress)
         }
 
         // Accessibility services activate the island through these.
@@ -236,14 +237,14 @@ class IslandOverlay(
                     downAt = event.eventTime
                     maxTravel = 0f
                     longFired = false
-                    handler.postDelayed(longPress, longPressMs)
+                    mainHandler.postDelayed(longPress, longPressMs)
                 }
                 MotionEvent.ACTION_MOVE -> {
                     maxTravel = maxOf(maxTravel, hypot(event.rawX - downX, event.rawY - downY))
-                    if (maxTravel > slop) handler.removeCallbacks(longPress)
+                    if (maxTravel > slop) mainHandler.removeCallbacks(longPress)
                 }
                 MotionEvent.ACTION_UP -> {
-                    handler.removeCallbacks(longPress)
+                    mainHandler.removeCallbacks(longPress)
                     if (!longFired) {
                         val dx = event.rawX - downX
                         val dy = event.rawY - downY
@@ -262,7 +263,7 @@ class IslandOverlay(
                         }
                     }
                 }
-                MotionEvent.ACTION_CANCEL -> handler.removeCallbacks(longPress)
+                MotionEvent.ACTION_CANCEL -> mainHandler.removeCallbacks(longPress)
             }
             return true
         }

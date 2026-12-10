@@ -29,6 +29,7 @@ enum class Feature(
     EDGE(GesturePrefs.EDGE_ON, Section.TOUCH, R.string.edge_title, R.string.edge_desc, R.string.edge_how),
     BUBBLE(GesturePrefs.BUBBLE_ON, Section.TOUCH, R.string.bubble_title, R.string.bubble_desc, R.string.bubble_how),
     BRIGHTNESS(GesturePrefs.BRIGHTNESS_ON, Section.TOUCH, R.string.brightness_title, R.string.brightness_desc, R.string.brightness_how),
+    ISLAND(GesturePrefs.ISLAND_ON, Section.TOUCH, R.string.island_title, R.string.island_desc, R.string.island_how),
     PANEL("", Section.TOUCH, R.string.panel_title, R.string.panel_desc, R.string.panel_how),
     VOLUME(GesturePrefs.VOLUME_ON, Section.BUTTONS, R.string.volume_title, R.string.volume_desc, R.string.volume_how),
     WAVE(GesturePrefs.WAVE_ON, Section.BUTTONS, R.string.wave_title, R.string.wave_desc, R.string.wave_how, testable = true),

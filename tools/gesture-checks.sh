@@ -250,8 +250,72 @@ fire CHOP; [[ $(ran FLASHLIGHT) = 0 ]] && r=ok || r=no
 result "motion gestures stay off on the lock screen unless allowed" $r "$(glog | grep action | tail -1)"
 pref motion_lock_screen
 
+# ---- island around the camera -------------------------------------------------------
+# A centred punch-hole like a Pixel's, so the island has a camera to grow from.
+A shell cmd overlay enable com.android.internal.display.cutout.emulation.emu01; sleep 3
+# Emulators run on AC power, which the island rightly shows as a live charging pill: unplug for these checks.
+A shell dumpsys battery unplug
+islands() { A shell dumpsys window windows | grep "Window #" | grep -c "GesturaIsland}"; }
+itouch()  { A shell dumpsys input | grep "GesturaIslandTouch" | grep -oE "frame=\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]" | head -1 | tr -c '0-9\n' ' '; }
+ibr()     { A shell am broadcast -n com.gestura.app/.DebugPrefsReceiver "$@" >/dev/null; sleep 0.8; }
+on island_on; home; sleep 1
+[[ "$(islands)" = 1 && -z "$(itouch)" ]] && r=ok || r=no
+result "island idle on home: drawn, nothing touchable" $r "$(islands) windows, touch '$(itouch)'"
+ibr --es island_alert Test
+[ -n "$(itouch)" ] && r=ok || r=no
+result "island shows an alert" $r "touch '$(itouch)'"
+sleep 3.5
+[ -z "$(itouch)" ] && r=ok || r=no
+result "island alert goes away by itself" $r "touch '$(itouch)'"
+
+ibr --ez island_charging true
+read -r IL IT IR IB < <(itouch)
+if [ -z "${IL:-}" ]; then
+  result "island shows charging" no "no touch window"
+else
+  IX=$(((IL + IR) / 2)); IY=$(((IT + IB) / 2))
+  A shell input swipe $IX $IY $IX $IY 700; sleep 1
+  read -r EL ET ER EB < <(itouch)
+  [[ -n "${EL:-}" && $((EB - ET)) -gt $(((IB - IT) * 2)) ]] && r=ok || r=no
+  result "holding the island expands it" $r "$IL,$IT,$IR,$IB -> ${EL:-?},${ET:-?},${ER:-?},${EB:-?}"
+  A shell input tap $CX $((H * 60 / 100)); sleep 1
+  read -r CL CT CR CB < <(itouch)
+  [[ -n "${CT:-}" && $((CB - CT)) = $((IB - IT)) ]] && r=ok || r=no
+  result "tapping outside collapses the island" $r "${CL:-?},${CT:-?},${CR:-?},${CB:-?}"
+
+  # The island's touch area sits above the status-bar strip: double-tapping it never locks.
+  pref status_bar_in_apps --ez value true
+  awake; A shell am start -n com.android.settings/.Settings >/dev/null; sleep 2.5
+  read -r IL IT IR IB < <(itouch); IX=$(((IL + IR) / 2)); IY=$(((IT + IB) / 2))
+  A shell "input tap $IX $IY; input tap $IX $IY"; sleep 2
+  [ "$(wake)" = Awake ] && r=ok || r=no
+  result "double-tap on the island doesn't lock" $r "$(wake)"
+  A shell "input tap 150 $SB; input tap 150 $SB"; sleep 2
+  [ "$(wake)" != Awake ] && r=ok || r=no
+  result "double-tap on the status bar beside the island still locks" $r "$(wake)"
+  awake; pref status_bar_in_apps
+fi
+
+home; A shell input keyevent KEYCODE_SLEEP; sleep 2
+[ "$(islands)" = 0 ] && r=ok || r=no
+result "island windows gone with the screen off" $r "$(islands) windows"
+awake; home; ibr --ez island_charging false; sleep 1
+
+# Do Not Disturb from a gesture: the action's message and the system event are one alert, not two.
+A shell cmd notification allow_dnd com.gestura.app
+A shell cmd notification set_dnd off; sleep 1   # through NotificationManager, so the action sees it off
+pref chop_action --es value DO_NOT_DISTURB
+fire CHOP; sleep 1.4
+Z=$(A shell settings get global zen_mode | tr -d '\r')
+[[ "$Z" != 0 && -z "$(itouch)" ]] && r=ok || r=no
+result "Do Not Disturb from a gesture shows one island alert" $r "zen $Z, touch '$(itouch)'"
+A shell cmd notification set_dnd off; pref chop_action
+off island_on
+A shell cmd overlay disable com.android.internal.display.cutout.emulation.emu01; sleep 2
+A shell dumpsys battery reset
+
 # Put back what these checks changed, so later runs start from defaults.
-for k in pocket_guard edge_on edge_left_on edge_right_on edge_right_position edge_right_length_dp   bubble_on brightness_slide_on volume_on flip_on put_away_on wave_on motion_lock_screen; do pref $k; done
+for k in pocket_guard edge_on edge_left_on edge_right_on edge_right_position edge_right_length_dp   bubble_on brightness_slide_on volume_on flip_on put_away_on wave_on motion_lock_screen island_on; do pref $k; done
 A shell settings put global zen_mode 0
 
 C=$(A logcat -d -b crash | grep -c "com.gestura.app")

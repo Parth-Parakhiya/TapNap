@@ -93,6 +93,7 @@ fun GestureIllustration(feature: Feature, result: ImageVector?, modifier: Modifi
             Feature.BUBBLE -> s.bubble()
             Feature.PANEL -> s.panel()
             Feature.BRIGHTNESS -> s.brightness()
+            Feature.ISLAND -> s.island()
         }
     }
 }
@@ -399,6 +400,27 @@ private class Scene(
         }
         finger(Offset(x, top), bump(seg(t, 0.06f, 0.66f)))
         outcome()
+    }
+
+    /** The camera hole grows into a pill with an icon and a level, then shrinks back. */
+    fun island() {
+        phone()
+        val grow = easeOut(seg(t, 0.1f, 0.35f)) * (1 - easeOut(seg(t, 0.75f, 0.95f)))
+        val hole = 7 * dp
+        val y = cy - phoneH / 2 + 12 * dp
+        val w = hole + (phoneW - 22 * dp - hole) * grow
+        val h = hole + 4 * dp * grow
+        with(d) {
+            drawRoundRect(Color.Black, Offset(cx - w / 2, y - h / 2), Size(w, h), CornerRadius(h / 2))
+            val a = seg(t, 0.3f, 0.4f) * (1 - seg(t, 0.72f, 0.78f))
+            if (a > 0f) {
+                drawCircle(c.accent.copy(alpha = a), 2.6f * dp, Offset(cx - w / 2 + h / 2, y))
+                drawLine(
+                    c.accent.copy(alpha = a), Offset(cx + hole, y), Offset(cx + w / 2 - h / 2, y),
+                    2.2f * dp, cap = StrokeCap.Round,
+                )
+            }
+        }
     }
 }
 
