@@ -3,10 +3,12 @@ package com.gestura.app.island
 import android.content.Intent
 import android.graphics.Rect
 import android.graphics.RectF
+import android.hardware.display.DisplayManager
 import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
 import android.os.SystemClock
+import android.view.Display
 import android.view.WindowInsets
 import android.view.WindowManager
 import com.gestura.app.GesturaService
@@ -58,6 +60,23 @@ class IslandController(private val service: GesturaService) {
     private val events = IslandEvents(service, this)
     private val sources = IslandSources(service, this)
 
+    /**
+     * Folding, unfolding or a resolution change can move the camera without a configuration
+     * change reaching the service. Pixels also report every refresh-rate switch here, so only a
+     * real change in where the island sits re-renders.
+     */
+    private val displays = object : DisplayManager.DisplayListener {
+        override fun onDisplayAdded(displayId: Int) = Unit
+        override fun onDisplayRemoved(displayId: Int) = Unit
+        override fun onDisplayChanged(displayId: Int) {
+            if (displayId != Display.DEFAULT_DISPLAY) return
+            val next = runCatching { geometry() }.getOrNull() ?: return
+            if (next == geo) return
+            geo = next
+            render()
+        }
+    }
+
     /** The app in front and whether the phone is locked, for peek rules. */
     var frontPkg: String? = null
         private set
@@ -69,6 +88,7 @@ class IslandController(private val service: GesturaService) {
         state.keepCharging = GesturePrefs.on(service, GesturePrefs.ISLAND_KEEP_CHARGING)
         syncEvents()
         sources.sync(on())
+        runCatching { service.getSystemService(DisplayManager::class.java).registerDisplayListener(displays, handler) }
     }
 
     fun setFront(pkg: String?, locked: Boolean) {
@@ -176,6 +196,7 @@ class IslandController(private val service: GesturaService) {
 
     fun destroy() {
         handler.removeCallbacksAndMessages(null)
+        runCatching { service.getSystemService(DisplayManager::class.java).unregisterDisplayListener(displays) }
         events.stop()
         sources.stop()
         overlay.hide()

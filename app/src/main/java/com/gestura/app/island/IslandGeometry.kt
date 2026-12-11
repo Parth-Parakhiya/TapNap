@@ -1,5 +1,6 @@
 package com.gestura.app.island
 
+import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -39,9 +40,14 @@ data class IslandGeometry(
 /** Kept clear of each screen edge when the island is at its widest. */
 private const val EDGE_MARGIN_DP = 16
 
+/** A camera further than this share of the screen width from the middle isn't one to wrap. */
+private const val OFF_CENTRE = 0.1f
+
 /**
  * Fits the island to the top camera cutout. Only portrait shows it: in landscape the camera is
- * at a side, and an island floating over content there would look wrong.
+ * at a side, and an island floating over content there would look wrong. A camera in a corner
+ * (some phones, many foldables' inner screens) gets a centred pill at the camera's height that
+ * floats with nothing drawn while idle.
  */
 fun islandGeometry(
     cutoutTop: Box?,
@@ -54,10 +60,11 @@ fun islandGeometry(
 ): IslandGeometry {
     fun px(dp: Int) = (dp * density).roundToInt()
     val grow = px(fit.growDp)
-    val centerX = (cutoutTop?.let { (it.left + it.right) / 2 } ?: (screenWidth / 2)) + px(fit.dxDp)
+    val centred = cutoutTop?.takeIf { abs((it.left + it.right) / 2 - screenWidth / 2) <= screenWidth * OFF_CENTRE }
+    val centerX = (centred?.let { (it.left + it.right) / 2 } ?: (screenWidth / 2)) + px(fit.dxDp)
     val centerY = (cutoutTop?.let { (it.top + it.bottom) / 2 } ?: (statusBarHeight / 2)) + px(fit.dyDp)
-    val idleWidth = cutoutTop?.let { it.width + grow } ?: 0
-    val idleHeight = cutoutTop?.let { it.height + grow } ?: 0
+    val idleWidth = centred?.let { it.width + grow } ?: 0
+    val idleHeight = centred?.let { it.height + grow } ?: 0
     return IslandGeometry(
         visible = rotationIsPortrait,
         centerX = centerX,
@@ -67,6 +74,6 @@ fun islandGeometry(
         compactHeight = max(px(size.heightDp), idleHeight),
         slot = px(size.slotDp),
         maxWidth = min(px(size.maxWidthDp), screenWidth - 2 * px(EDGE_MARGIN_DP)),
-        hasCutout = cutoutTop != null,
+        hasCutout = centred != null,
     )
 }

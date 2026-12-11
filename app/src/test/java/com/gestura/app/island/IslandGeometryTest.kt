@@ -64,4 +64,24 @@ class IslandGeometryTest {
     fun compactNeverSmallerThanTheHole() {
         assertEquals(123, geo(size = IslandSize.SMALL, fit = Fit(0, 0, 9)).compactHeight)
     }
+
+    @Test
+    fun cornerCameraGetsCentredFloatingPill() {
+        // A hole in the top-left corner (some phones, and many foldables' inner screens).
+        val g = geo(cutout = Box(60, 30, 150, 120))
+        assertTrue(g.visible)
+        assertFalse(g.hasCutout)
+        assertEquals(540, g.centerX)
+        assertEquals(75, g.centerY)
+        assertEquals(0, g.idleWidth)
+        assertEquals(0, g.idleHeight)
+    }
+
+    @Test
+    fun slightlyOffCentreCameraIsStillFitted() {
+        val g = geo(cutout = Box(552, 30, 648, 126))
+        assertTrue(g.hasCutout)
+        assertEquals(600, g.centerX)
+        assertEquals(96, g.idleWidth)
+    }
 }
