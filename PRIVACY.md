@@ -35,6 +35,8 @@ Gestura uses Android's Accessibility Service API. This is the only way Android l
 
 **Only if you turn on "USB"** in the island's settings, Gestura shows when the phone is connected to a computer and the product name of a USB device (a keyboard, a drive) you plug in. It doesn't open or read the device.
 
+**Only if you put a widget in the island**, Android asks you to allow Gestura to create widgets, and the widget's own app draws it inside the island, just as on a home screen. Gestura only shows it; it doesn't read, keep or send what the widget displays. Removing the widget in Gestura's settings gives it back.
+
 **Only if you turn on "Show recent apps" in the shortcuts panel's settings** (it's off until you do), Gestura also remembers the names (package names) of the last 12 apps you opened, so the panel can show them. This list is kept only on your phone, in Gestura's private storage. It is not included in Android backups, is never sent anywhere, and is deleted when you turn the setting off or uninstall Gestura.
 
 Apart from that list, the name of the app in front is used only at that moment, on your phone. It is never logged, stored or sent anywhere.

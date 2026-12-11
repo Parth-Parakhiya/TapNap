@@ -1,10 +1,16 @@
 package com.gestura.app.island
 
+import android.appwidget.AppWidgetHostView
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.os.BatteryManager
+import android.os.Bundle
 import android.os.SystemClock
+import android.util.SizeF
+import android.view.MotionEvent
+import android.view.View
+import android.view.ViewGroup
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterExitState
@@ -88,11 +94,12 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.delay
+import androidx.compose.ui.viewinterop.AndroidView
 import kotlin.math.PI
 import kotlin.math.max
 import kotlin.math.roundToInt
 import kotlin.math.sin
+import kotlinx.coroutines.delay
 
 /** True while the "Fit to camera" sheet is open: the island outlines where it thinks the camera is. */
 object IslandFitPreview {
@@ -101,6 +108,9 @@ object IslandFitPreview {
 
 /** The tallest expanded card body below the compact pill's band; the window is sized for it. */
 internal val EXPANDED_BODY = MAX_CARD_BODY_DP.dp
+
+/** The widget card's body: as tall as any card gets. */
+private val WIDGET_BODY = EXPANDED_BODY
 
 private val ICON_BOX = 24.dp
 private val INNER_GAP = 8.dp
@@ -120,9 +130,11 @@ private sealed interface Mode {
     /** [activity]: a live activity shows its short form only; the rest is for the expanded card. */
     data class Compact(val content: IslandContent, val key: String, val activity: Boolean) : Mode
     data class Expanded(val content: IslandContent, val key: String) : Mode
+    data object Widget : Mode
 }
 
 private fun modeOf(view: IslandState.View): Mode = when {
+    view.expanded && view.widgetOpen -> Mode.Widget
     view.expanded && view.alert?.expandable == true -> Mode.Expanded(view.alert.content, "peek:" + view.alert.key)
     view.expanded && view.main != null -> Mode.Expanded(view.main.content, "activity:" + view.main.key)
     view.alert != null -> Mode.Compact(view.alert.content, "alert:" + view.alert.key, activity = false)
@@ -223,6 +235,15 @@ internal fun IslandUi(view: IslandState.View, geo: IslandGeometry, input: Island
                 top = geo.centerY - h / 2
                 radius = h / 2
             }
+            Mode.Widget -> {
+                width = geo.maxWidth
+                height = h + WIDGET_BODY.px()
+                val edge = 16.dp.px()
+                left = (geo.centerX - width / 2).coerceIn(edge, max(edge, screenW - width - edge))
+                top = geo.centerY - h / 2
+                radius = 32.dp.px()
+                card = MaterialTheme.colorScheme.surfaceContainer
+            }
             is Mode.Expanded -> {
                 width = geo.maxWidth
                 height = h + cardBodyDp(mode.content).dp.px()
@@ -240,7 +261,16 @@ internal fun IslandUi(view: IslandState.View, geo: IslandGeometry, input: Island
         val aRadius by animateIntAsState(radius, spatial, label = "radius")
         val aCard by animateColorAsState(card, spring(stiffness = 380f), label = "card")
 
-        LaunchedEffect(mode is Mode.Idle) { if (mode is Mode.Idle) onPillBounds(null) }
+        // Idle, the island takes touches only when a widget is set (a tap opens it), over the
+        // camera's shape or, with no cutout to wrap, a small area around where the pill grows.
+        val idleTouch = if (view.widget) {
+            val w = max(geo.idleWidth, 72.dp.px())
+            val ih = max(geo.idleHeight, h)
+            Box(geo.centerX - w / 2, max(0, geo.centerY - ih / 2), geo.centerX + w / 2, max(0, geo.centerY - ih / 2) + ih)
+        } else {
+            null
+        }
+        LaunchedEffect(mode is Mode.Idle, idleTouch) { if (mode is Mode.Idle) onPillBounds(idleTouch) }
 
         val scheme = MaterialTheme.colorScheme
         Box(
@@ -260,6 +290,7 @@ internal fun IslandUi(view: IslandState.View, geo: IslandGeometry, input: Island
                 contentKey = {
                     when (it) {
                         Mode.Idle -> "idle"
+                        Mode.Widget -> "widget"
                         is Mode.Compact -> it.key
                         is Mode.Expanded -> "expanded:" + it.key
                     }
@@ -272,6 +303,7 @@ internal fun IslandUi(view: IslandState.View, geo: IslandGeometry, input: Island
                 Box(Modifier.fillMaxSize().blur(blur)) {
                     when (m) {
                         Mode.Idle -> Unit
+                        Mode.Widget -> WidgetCard(input, with(density) { h.toDp() })
                         is Mode.Compact -> CompactContent(
                             m.content, compactOf(m.content, m.activity),
                             with(density) { pad.toDp() }, with(density) { (leadW + gap).toDp() },
@@ -489,6 +521,44 @@ private fun ExpandedContent(c: IslandContent, key: String, band: Dp, input: Isla
 }
 
 // ---- cards ----------------------------------------------------------------------------
+
+/** The user's app widget under the band; touches on it are passed to its view. */
+@Composable
+private fun WidgetCard(input: IslandInput, band: Dp) {
+    val v = input.widget ?: return
+    val id = "widget"
+    DisposableEffect(id) { onDispose { input.targets.remove(id) } }
+    val density = LocalDensity.current
+    Box(
+        Modifier
+            .fillMaxSize()
+            .padding(top = band, start = 12.dp, end = 12.dp, bottom = 12.dp)
+            .clip(RoundedCornerShape(20.dp))
+            .onGloballyPositioned { coords ->
+                input.targets.set(HitTargets.Forward(id, coords.box()) { e -> forwardTouch(v, e) })
+                val wDp = with(density) { coords.size.width.toDp().value }
+                val hDp = with(density) { coords.size.height.toDp().value }
+                (v as? AppWidgetHostView)?.let { host ->
+                    runCatching { host.updateAppWidgetSize(Bundle(), listOf(SizeF(wDp, hDp))) }
+                }
+            },
+    ) {
+        AndroidView(
+            factory = { (v.parent as? ViewGroup)?.removeView(v); v },
+            modifier = Modifier.fillMaxSize(),
+        )
+    }
+}
+
+/** Replays a touch from the island's touch window on [v], in its own coordinates. */
+private fun forwardTouch(v: View, event: MotionEvent) {
+    val at = IntArray(2)
+    v.getLocationOnScreen(at)
+    val local = MotionEvent.obtain(event)
+    local.setLocation(event.rawX - at[0], event.rawY - at[1])
+    v.dispatchTouchEvent(local)
+    local.recycle()
+}
 
 @Composable
 private fun ColumnScope.GeneralCard(c: IslandContent, l: LiveDetail?, key: String, input: IslandInput) {

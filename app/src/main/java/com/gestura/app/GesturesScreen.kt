@@ -1,6 +1,8 @@
 package com.gestura.app
 
 import android.Manifest
+import android.app.Activity
+import android.appwidget.AppWidgetProviderInfo
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
@@ -77,6 +79,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -86,6 +89,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
@@ -99,14 +103,15 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.core.graphics.drawable.toBitmap
 import com.gestura.app.island.IslandFitPreview
 import com.gestura.app.island.IslandListener
 import com.gestura.app.island.IslandSize
-import androidx.compose.ui.unit.dp
+import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
-import kotlin.math.roundToInt
 
 // ---- reading settings live -------------------------------------------------------------
 
@@ -934,6 +939,9 @@ private fun IslandOptions(status: AppStatus) {
         ) { if (access && peeks) picking = true }
         if (picking) PeekAppsDialog(excluded) { picking = false }
     }
+    Section(stringResource(R.string.island_widget_title)) {
+        IslandWidgetRow()
+    }
     Section(stringResource(R.string.island_alerts)) {
         PrefSwitch(stringResource(R.string.island_charging), null, GesturePrefs.ISLAND_EV_CHARGING)
         PrefSwitch(stringResource(R.string.island_battery_low), null, GesturePrefs.ISLAND_EV_BATTERY)
@@ -1023,6 +1031,92 @@ private fun BluetoothSwitch(granted: Boolean) {
 }
 
 /** Picks apps whose notifications never peek; lists apps with a launcher icon. */
+/** The app widget in the island: pick one (Android may ask to allow it), or take it out. */
+@Composable
+private fun IslandWidgetRow() {
+    val context = LocalContext.current
+    val activity = context as? Activity
+    val id = prefInt(GesturePrefs.ISLAND_WIDGET_ID)
+    val label = remember(id) { IslandWidgetSetup.label(context) }
+    var picking by remember { mutableStateOf(false) }
+    var binding by remember { mutableIntStateOf(-1) }
+    val bind = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { r ->
+        val pending = binding
+        binding = -1
+        if (pending < 0) return@rememberLauncherForActivityResult
+        if (r.resultCode == Activity.RESULT_OK && activity != null) IslandWidgetSetup.bound(activity, pending) else IslandWidgetSetup.cancel(context, pending)
+    }
+    PickerRow(
+        title = stringResource(R.string.island_widget),
+        value = label ?: stringResource(R.string.island_none),
+        hint = stringResource(R.string.island_widget_sub),
+    ) { picking = true }
+    if (label != null) {
+        TextButton(onClick = { IslandWidgetSetup.remove(context) }, modifier = Modifier.padding(start = 8.dp)) {
+            Text(stringResource(R.string.island_widget_remove))
+        }
+    }
+    if (picking) {
+        WidgetPickerDialog(onDismiss = { picking = false }) { info ->
+            picking = false
+            val (newId, ask) = IslandWidgetSetup.start(context, info)
+            when {
+                ask != null -> {
+                    binding = newId
+                    runCatching { bind.launch(ask) }.onFailure { binding = -1; IslandWidgetSetup.cancel(context, newId) }
+                }
+                activity != null -> IslandWidgetSetup.bound(activity, newId)
+                else -> IslandWidgetSetup.cancel(context, newId)
+            }
+        }
+    }
+}
+
+@Composable
+private fun WidgetPickerDialog(onDismiss: () -> Unit, onPick: (AppWidgetProviderInfo) -> Unit) {
+    val context = LocalContext.current
+    val density = LocalDensity.current
+    val widgets by produceState<List<Triple<AppWidgetProviderInfo, String, ImageBitmap?>>?>(null) {
+        value = withContext(Dispatchers.IO) {
+            val pm = context.packageManager
+            IslandWidgetSetup.providers(context).map { info ->
+                val app = runCatching { pm.getApplicationLabel(pm.getApplicationInfo(info.provider.packageName, 0)).toString() }.getOrNull()
+                val name = info.loadLabel(pm)
+                val icon = runCatching { info.loadIcon(context, density.density.let { (it * 160).toInt() })?.toBitmap(96, 96)?.asImageBitmap() }.getOrNull()
+                Triple(info, if (app != null && app != name) "$app · $name" else name, icon)
+            }
+        }
+    }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.island_widget_pick)) },
+        text = {
+            val list = widgets
+            if (list == null) {
+                Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+            } else {
+                LazyColumn(Modifier.heightIn(max = 420.dp)) {
+                    items(list, key = { it.first.provider.flattenToString() }) { (info, name, icon) ->
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(12.dp))
+                                .clickable(role = Role.Button) { onPick(info) }
+                                .padding(vertical = 8.dp),
+                        ) {
+                            if (icon != null) Image(icon, null, Modifier.size(32.dp)) else Spacer(Modifier.size(32.dp))
+                            Spacer(Modifier.width(12.dp))
+                            Text(name, style = MaterialTheme.typography.bodyLarge, maxLines = 2)
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.dialog_close)) } },
+    )
+}
+
 @Composable
 private fun PeekAppsDialog(excluded: Set<String>, onDone: () -> Unit) {
     val context = LocalContext.current

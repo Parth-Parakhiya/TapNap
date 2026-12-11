@@ -60,4 +60,9 @@
     <string name="island_send">Send</string>
     <string name="island_reply">Reply from the island</string>
     <string name="island_reply_sub">A Reply button on a notification opens a text box under it</string>
+    <string name="island_widget_title">Widget</string>
+    <string name="island_widget">Widget in the island</string>
+    <string name="island_widget_sub">Tap the island when nothing is showing to open it</string>
+    <string name="island_widget_pick">Choose a widget</string>
+    <string name="island_widget_remove">Remove widget</string>
 </resources>

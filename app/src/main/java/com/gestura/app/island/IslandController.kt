@@ -71,6 +71,7 @@ class IslandController(private val service: GesturaService) {
     private val events = IslandEvents(service, this)
     private val sources = IslandSources(service, this)
     private val reply = ReplyWindow(service) { replyClosed() }
+    private val widget = IslandWidget(service)
     /** The open card the reply box belongs to. */
     private var replyKey: String? = null
 
@@ -102,6 +103,7 @@ class IslandController(private val service: GesturaService) {
         state.keepCharging = GesturePrefs.on(service, GesturePrefs.ISLAND_KEEP_CHARGING)
         syncEvents()
         sources.sync(on())
+        syncWidget()
         runCatching { service.getSystemService(DisplayManager::class.java).registerDisplayListener(displays, handler) }
     }
 
@@ -267,7 +269,14 @@ class IslandController(private val service: GesturaService) {
         events.stop()
         syncEvents()
         sources.sync(on())
+        syncWidget()
         render()
+    }
+
+    /** Loads (or drops) the widget the user put in the island. */
+    private fun syncWidget() {
+        state.widget = widget.sync(on())
+        overlay.setWidget(widget.view)
     }
 
     private fun syncEvents() {
@@ -280,6 +289,7 @@ class IslandController(private val service: GesturaService) {
     fun destroy() {
         handler.removeCallbacksAndMessages(null)
         reply.hide()
+        widget.stop()
         runCatching { service.getSystemService(DisplayManager::class.java).unregisterDisplayListener(displays) }
         events.stop()
         sources.stop()

@@ -39,4 +39,18 @@ class IslandMoveTest {
     }
 
     @Test fun nothingToDoWhenIdle() = assertEquals(IslandMove.NONE, islandMove(IslandGesture.TAP, v()))
+
+    @Test
+    fun idleTapOpensTheWidgetOnlyWhenOneIsSet() {
+        assertEquals(IslandMove.NONE, islandMove(IslandGesture.TAP, v()))
+        assertEquals(IslandMove.EXPAND, islandMove(IslandGesture.TAP, IslandState.View(null, null, null, false, widget = true)))
+        assertEquals(IslandMove.EXPAND, islandMove(IslandGesture.SWIPE_DOWN, IslandState.View(null, null, null, false, widget = true)))
+    }
+
+    @Test
+    fun tapOnTheOpenWidgetClosesIt() {
+        val open = IslandState.View(act, null, null, true, widget = true, widgetOpen = true)
+        assertEquals(IslandMove.COLLAPSE, islandMove(IslandGesture.TAP, open))
+        assertEquals(IslandMove.NONE, islandMove(IslandGesture.LONG_PRESS, open))
+    }
 }

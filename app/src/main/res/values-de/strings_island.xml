@@ -60,4 +60,9 @@
     <string name="island_send">Senden</string>
     <string name="island_reply">Auf der Insel antworten</string>
     <string name="island_reply_sub">Eine Antworten-Schaltfläche öffnet ein Textfeld unter der Benachrichtigung</string>
+    <string name="island_widget_title">Widget</string>
+    <string name="island_widget">Widget auf der Insel</string>
+    <string name="island_widget_sub">Tippe auf die Insel, wenn nichts angezeigt wird, um es zu öffnen</string>
+    <string name="island_widget_pick">Widget auswählen</string>
+    <string name="island_widget_remove">Widget entfernen</string>
 </resources>

@@ -31,6 +31,8 @@ class IslandInput {
     var pressed by mutableStateOf<String?>(null)
     /** The seek bar being dragged and where to (0..1). */
     var seeking by mutableStateOf<Pair<String, Float>?>(null)
+    /** The widget's view, drawn in the widget card. */
+    var widget by mutableStateOf<View?>(null)
 }
 
 /**
@@ -108,6 +110,10 @@ class IslandOverlay(
             drawParams.height = height
             runCatching { windowManager.updateViewLayout(v, drawParams) }
         }
+    }
+
+    fun setWidget(v: View?) {
+        input.widget = v
     }
 
     fun hide() {
@@ -226,6 +232,7 @@ class IslandOverlay(
                 else -> view.main?.content
             }
             val text = c?.let { listOfNotNull(it.app, it.text, it.detail).distinct().joinToString(", ") }
+                ?: if (view.widget) context.getString(com.gestura.app.R.string.island_widget) else null
             if (contentDescription?.toString() != text) contentDescription = text
             actions = c?.actions.orEmpty().take(actionIds.size)
         }
@@ -265,6 +272,7 @@ class IslandOverlay(
                         input.seeking = t.id to f
                         if (t.live) t.onSeek(f)
                     }
+                    is HitTargets.Forward -> t.onEvent(event)
                 }
                 MotionEvent.ACTION_UP -> {
                     when (t) {
@@ -276,6 +284,7 @@ class IslandOverlay(
                             haptic(HapticFeedbackConstants.GESTURE_END)
                             t.onSeek(seekFraction(event.rawX, t.box))
                         }
+                        is HitTargets.Forward -> t.onEvent(event)
                     }
                     target = null
                     input.pressed = null
@@ -283,6 +292,7 @@ class IslandOverlay(
                     onGesture(IslandGesture.NONE) // keeps an open card open
                 }
                 MotionEvent.ACTION_CANCEL -> {
+                    (t as? HitTargets.Forward)?.onEvent?.invoke(event)
                     target = null
                     input.pressed = null
                     input.seeking = null
@@ -317,6 +327,7 @@ class IslandOverlay(
                     when (val t = target) {
                         is HitTargets.Button -> input.pressed = t.id
                         is HitTargets.Seek -> input.seeking = t.id to seekFraction(event.rawX, t.box)
+                        is HitTargets.Forward -> t.onEvent(event)
                         null -> mainHandler.postDelayed(longPress, longPressMs)
                     }
                 }

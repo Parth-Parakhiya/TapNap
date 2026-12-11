@@ -60,4 +60,9 @@
     <string name="island_send">送信</string>
     <string name="island_reply">アイランドから返信</string>
     <string name="island_reply_sub">通知の返信ボタンで下にテキスト欄が開きます</string>
+    <string name="island_widget_title">ウィジェット</string>
+    <string name="island_widget">アイランドのウィジェット</string>
+    <string name="island_widget_sub">何も表示されていないときにアイランドをタップすると開きます</string>
+    <string name="island_widget_pick">ウィジェットを選択</string>
+    <string name="island_widget_remove">ウィジェットを削除</string>
 </resources>

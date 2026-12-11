@@ -14,7 +14,9 @@ package com.gestura.app.island
  *  - expanded needs an activity or an expandable alert (a peek), and collapses
  *    [expandTimeoutMs] after the last touch; an open peek doesn't time out on its own, and
  *    closing it finishes it;
- *  - charging is quiet: it shows only when nothing else is active and [keepCharging] is on.
+ *  - charging is quiet: it shows only when nothing else is active and [keepCharging] is on;
+ *  - with a [widget] set, expanding with nothing else to show opens the widget card, which stays
+ *    until it is closed, whatever activities come and go.
  */
 class IslandState(var expandTimeoutMs: Long = 6000) {
 
@@ -26,6 +28,10 @@ class IslandState(var expandTimeoutMs: Long = 6000) {
         val second: IslandActivity?,
         val alert: IslandAlert?,
         val expanded: Boolean,
+        /** A widget is set, so the idle island can open it. */
+        val widget: Boolean = false,
+        /** The open card is the widget's. */
+        val widgetOpen: Boolean = false,
     )
 
     private val activities = LinkedHashMap<String, IslandActivity>()
@@ -35,6 +41,17 @@ class IslandState(var expandTimeoutMs: Long = 6000) {
     private var alertEnds = 0L
     private var expanded = false
     private var lastTouch = 0L
+    private var widgetOpen = false
+
+    var widget = false
+        set(value) {
+            field = value
+            if (!value && widgetOpen) {
+                widgetOpen = false
+                expanded = false
+            }
+            publish()
+        }
 
     var view: View = View(null, null, null, false)
         private set
@@ -42,7 +59,7 @@ class IslandState(var expandTimeoutMs: Long = 6000) {
     var keepCharging = true
         set(value) {
             field = value
-            if (expanded && current == null && visible().isEmpty()) expanded = false
+            if (expanded && !widgetOpen && current == null && visible().isEmpty()) expanded = false
             publish()
         }
 
@@ -57,7 +74,7 @@ class IslandState(var expandTimeoutMs: Long = 6000) {
     fun remove(key: String) {
         activities.remove(key) ?: return
         if (pinned == key) pinned = null
-        if (expanded && current == null && visible().isEmpty()) expanded = false
+        if (expanded && !widgetOpen && current == null && visible().isEmpty()) expanded = false
         publish()
     }
 
@@ -110,7 +127,14 @@ class IslandState(var expandTimeoutMs: Long = 6000) {
             publish()
             return
         }
-        if (visible().isEmpty()) return
+        if (visible().isEmpty()) {
+            if (!widget || current != null) return
+            widgetOpen = true
+            expanded = true
+            lastTouch = now
+            publish()
+            return
+        }
         current?.let { queue.addFirst(it) }
         current = null
         expanded = true
@@ -121,6 +145,7 @@ class IslandState(var expandTimeoutMs: Long = 6000) {
     fun collapse(now: Long) {
         if (!expanded) return
         expanded = false
+        widgetOpen = false
         next(now) // an open peek is done once closed; otherwise the next alert in line
         publish()
     }
@@ -137,6 +162,7 @@ class IslandState(var expandTimeoutMs: Long = 6000) {
 
     fun screenOff() {
         expanded = false
+        widgetOpen = false
         current = null
         queue.clear()
         publish()
@@ -177,7 +203,7 @@ class IslandState(var expandTimeoutMs: Long = 6000) {
         val pin = pinned?.let { p -> ranked.firstOrNull { it.key == p } }
         val main = pin ?: ranked.firstOrNull()
         val second = ranked.firstOrNull { it.key != main?.key }
-        view = View(main, second, current, expanded)
+        view = View(main, second, current, expanded, widget, widgetOpen)
     }
 
     companion object {

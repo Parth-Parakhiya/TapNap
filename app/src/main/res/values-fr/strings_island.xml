@@ -60,4 +60,9 @@
     <string name="island_send">Envoyer</string>
     <string name="island_reply">Répondre depuis l\'île</string>
     <string name="island_reply_sub">Le bouton Répondre d\'une notification ouvre une zone de texte en dessous</string>
+    <string name="island_widget_title">Widget</string>
+    <string name="island_widget">Widget dans l\'île</string>
+    <string name="island_widget_sub">Appuyez sur l\'île quand rien n\'est affiché pour l\'ouvrir</string>
+    <string name="island_widget_pick">Choisir un widget</string>
+    <string name="island_widget_remove">Retirer le widget</string>
 </resources>

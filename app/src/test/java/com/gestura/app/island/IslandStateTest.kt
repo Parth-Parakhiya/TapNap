@@ -272,4 +272,51 @@ class IslandStateTest {
         s.touch(60_000)
         assertEquals(66_000L, s.nextDeadline())
     }
+
+    @Test
+    fun expandWithNothingOpensTheWidget() {
+        val s = IslandState(expandTimeoutMs = 6000)
+        s.expand(0)
+        assertFalse(s.view.expanded)
+        s.widget = true
+        assertTrue(s.view.widget)
+        s.expand(0)
+        assertTrue(s.view.expanded)
+        assertTrue(s.view.widgetOpen)
+        s.tick(6000)
+        assertFalse(s.view.expanded)
+        assertFalse(s.view.widgetOpen)
+    }
+
+    @Test
+    fun widgetCardStaysWhenActivitiesComeAndGo() {
+        val s = IslandState(expandTimeoutMs = 6000)
+        s.widget = true
+        s.expand(0)
+        s.upsert(act("m", IslandPriority.MEDIA, 1))
+        assertTrue(s.view.widgetOpen)
+        s.remove("m")
+        assertTrue(s.view.expanded)
+        assertTrue(s.view.widgetOpen)
+    }
+
+    @Test
+    fun expandWithAnActivityOpensItsCardNotTheWidget() {
+        val s = IslandState(expandTimeoutMs = 6000)
+        s.widget = true
+        s.upsert(act("m", IslandPriority.MEDIA, 0))
+        s.expand(0)
+        assertTrue(s.view.expanded)
+        assertFalse(s.view.widgetOpen)
+    }
+
+    @Test
+    fun removingTheWidgetClosesItsCard() {
+        val s = IslandState(expandTimeoutMs = 6000)
+        s.widget = true
+        s.expand(0)
+        s.widget = false
+        assertFalse(s.view.expanded)
+        assertFalse(s.view.widgetOpen)
+    }
 }

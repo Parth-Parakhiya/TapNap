@@ -17,6 +17,9 @@ class HitTargets {
     /** [live]: [onSeek] runs while dragging too, not only when the finger lifts. */
     class Seek(override val id: String, override val box: Box, val live: Boolean = false, val onSeek: (Float) -> Unit) : Target
 
+    /** An area whose touches go to a view drawn there (the island's widget), whole gestures at a time. */
+    class Forward(override val id: String, override val box: Box, val onEvent: (android.view.MotionEvent) -> Unit) : Target
+
     private val targets = LinkedHashMap<String, Target>()
 
     fun set(target: Target) {

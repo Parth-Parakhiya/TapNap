@@ -214,6 +214,12 @@ class MainActivity : ComponentActivity() {
         outState.putString(KEY_FEATURE, feature.name)
     }
 
+    @Deprecated("AppWidgetHost only reports a widget's setup screen through onActivityResult")
+    @Suppress("DEPRECATION")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (!IslandWidgetSetup.onResult(this, requestCode, resultCode)) super.onActivityResult(requestCode, resultCode, data)
+    }
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         openFeatureFrom(intent)

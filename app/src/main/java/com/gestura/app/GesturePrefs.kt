@@ -126,6 +126,8 @@ object GesturePrefs {
     const val ISLAND_VOLUME = "island_volume"
     /** Off by default: typing goes through a Gestura window. */
     const val ISLAND_REPLY = "island_reply"
+    /** The app widget shown in the island (an id under IslandWidget.HOST_ID); -1 for none. */
+    const val ISLAND_WIDGET_ID = "island_widget_id"
     // Live activities read from notifications and media sessions (need notification access).
     const val ISLAND_LIVE_MEDIA = "island_live_media"
     const val ISLAND_LIVE_CALLS = "island_live_calls"
@@ -232,6 +234,7 @@ object GesturePrefs {
     fun int(context: Context, key: String): Int = p(context).getInt(key, defaultInt(key))
 
     fun defaultInt(key: String): Int = when (key) {
+        ISLAND_WIDGET_ID -> -1
         CHOP_SENS, TWIST_SENS, BACK_TAP_SENS, SHAKE_SENS -> DEFAULT_SENS
         FLIP_HOLD_MS -> DEFAULT_FLIP_HOLD_MS
         PUT_AWAY_DELAY_MS -> DEFAULT_PUT_AWAY_DELAY_MS

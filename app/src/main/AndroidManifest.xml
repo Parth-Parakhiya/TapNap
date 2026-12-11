@@ -28,6 +28,10 @@
     <!-- Package visibility (Android 11+): find the home app, and list launchable
          apps for the per-app exclusion picker. -->
     <queries>
+        <!-- App widgets, for the island's widget picker. -->
+        <intent>
+            <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+        </intent>
         <intent>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.HOME" />

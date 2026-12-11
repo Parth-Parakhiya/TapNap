@@ -29,11 +29,13 @@ fun islandMove(g: IslandGesture, v: IslandState.View): IslandMove {
     val peek = v.alert?.expandable == true
     return when (g) {
         IslandGesture.TAP -> when {
+            v.widgetOpen -> IslandMove.COLLAPSE // the widget takes taps on its own body
             v.expanded && v.alert != null -> IslandMove.OPEN_ALERT
             v.expanded -> IslandMove.OPEN_MAIN
             peek -> IslandMove.EXPAND
             v.alert != null -> IslandMove.DISMISS
             v.main != null -> IslandMove.EXPAND
+            v.widget -> IslandMove.EXPAND
             else -> IslandMove.NONE
         }
         IslandGesture.LONG_PRESS -> when {

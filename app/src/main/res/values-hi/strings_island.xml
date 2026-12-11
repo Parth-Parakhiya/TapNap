@@ -60,4 +60,9 @@
     <string name="island_send">भेजें</string>
     <string name="island_reply">आइलैंड से जवाब दें</string>
     <string name="island_reply_sub">सूचना पर जवाब बटन उसके नीचे एक टेक्स्ट बॉक्स खोलता है</string>
+    <string name="island_widget_title">विजेट</string>
+    <string name="island_widget">आइलैंड में विजेट</string>
+    <string name="island_widget_sub">जब कुछ न दिख रहा हो, तब इसे खोलने के लिए आइलैंड पर टैप करें</string>
+    <string name="island_widget_pick">विजेट चुनें</string>
+    <string name="island_widget_remove">विजेट हटाएं</string>
 </resources>
