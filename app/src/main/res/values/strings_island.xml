@@ -57,4 +57,7 @@
     <string name="island_volume_level">Volume %1$d%%</string>
     <string name="island_volume">Volume in the island</string>
     <string name="island_volume_sub">Volume keys change media volume and the island shows a level you can drag. Calls, ringing and camera apps keep Android\'s panel.</string>
+    <string name="island_send">Send</string>
+    <string name="island_reply">Reply from the island</string>
+    <string name="island_reply_sub">A Reply button on a notification opens a text box under it</string>
 </resources>

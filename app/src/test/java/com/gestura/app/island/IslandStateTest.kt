@@ -258,4 +258,18 @@ class IslandStateTest {
         assertNull(s.view.alert)
         assertFalse(s.view.expanded)
     }
+
+    @Test
+    fun holdOpenKeepsTheCardWhileReplying() {
+        val s = IslandState(expandTimeoutMs = 6000)
+        s.post(peek("p"), 0)
+        s.expand(0)
+        s.holdOpen = true
+        assertEquals(null, s.nextDeadline())
+        s.tick(60_000)
+        assertTrue(s.view.expanded)
+        s.holdOpen = false
+        s.touch(60_000)
+        assertEquals(66_000L, s.nextDeadline())
+    }
 }

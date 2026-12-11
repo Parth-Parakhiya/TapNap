@@ -29,6 +29,8 @@ Gestura uses Android's Accessibility Service API. This is the only way Android l
 
 **Only if you also give the island notification access** (Android asks you in its own settings), Gestura reads your notifications and media sessions on the phone to show music (title, artist, album art and playback controls), calls, timers, the stopwatch and recorder, navigation, live progress updates, and short previews of new notifications with their buttons. Notification text and pictures are held in memory only while the island shows them, never written to storage, logged or sent anywhere. Swiping a preview away clears that notification, just as it would in the notification shade. Album-art colours are worked out on the phone.
 
+**Only if you turn on "Reply from the island"**, a notification's Reply button opens a text box under the preview. What you type is handed straight to that notification's app, exactly as the notification shade's reply box does; Gestura doesn't keep it, log it or send it anywhere else.
+
 **Only if you turn on "Bluetooth devices"** in the island's settings (and allow Android's Nearby devices permission), Gestura shows a Bluetooth device's name and battery level when it connects or disconnects. It doesn't scan for devices.
 
 **Only if you turn on "USB"** in the island's settings, Gestura shows when the phone is connected to a computer and the product name of a USB device (a keyboard, a drive) you plug in. It doesn't open or read the device.

@@ -124,6 +124,8 @@ object GesturePrefs {
     const val ISLAND_EV_USB = "island_ev_usb"
     /** Off by default: takes over the volume keys (media volume, no Android panel). */
     const val ISLAND_VOLUME = "island_volume"
+    /** Off by default: typing goes through a Gestura window. */
+    const val ISLAND_REPLY = "island_reply"
     // Live activities read from notifications and media sessions (need notification access).
     const val ISLAND_LIVE_MEDIA = "island_live_media"
     const val ISLAND_LIVE_CALLS = "island_live_calls"

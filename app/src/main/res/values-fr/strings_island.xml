@@ -57,4 +57,7 @@
     <string name="island_volume_level">Volume %1$d %%</string>
     <string name="island_volume">Volume dans l\'île</string>
     <string name="island_volume_sub">Les boutons de volume règlent le volume des médias et l\'île affiche un niveau à faire glisser. Les appels, la sonnerie et les applis photo gardent le panneau d\'Android.</string>
+    <string name="island_send">Envoyer</string>
+    <string name="island_reply">Répondre depuis l\'île</string>
+    <string name="island_reply_sub">Le bouton Répondre d\'une notification ouvre une zone de texte en dessous</string>
 </resources>

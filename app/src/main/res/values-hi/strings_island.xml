@@ -57,4 +57,7 @@
     <string name="island_volume_level">वॉल्यूम %1$d%%</string>
     <string name="island_volume">आइलैंड में वॉल्यूम</string>
     <string name="island_volume_sub">वॉल्यूम बटन मीडिया वॉल्यूम बदलते हैं और आइलैंड एक लेवल दिखाता है जिसे आप खींच सकते हैं। कॉल, रिंग और कैमरा ऐप्स में Android का पैनल ही रहता है।</string>
+    <string name="island_send">भेजें</string>
+    <string name="island_reply">आइलैंड से जवाब दें</string>
+    <string name="island_reply_sub">सूचना पर जवाब बटन उसके नीचे एक टेक्स्ट बॉक्स खोलता है</string>
 </resources>

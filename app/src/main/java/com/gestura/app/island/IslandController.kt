@@ -9,6 +9,7 @@ import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
 import android.os.SystemClock
+import android.util.Log
 import android.view.Display
 import android.view.WindowInsets
 import android.view.WindowManager
@@ -16,6 +17,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.VolumeDown
 import androidx.compose.material.icons.automirrored.rounded.VolumeOff
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
+import com.gestura.app.BuildConfig
 import com.gestura.app.GesturaService
 import com.gestura.app.GesturePrefs
 import com.gestura.app.R
@@ -68,6 +70,9 @@ class IslandController(private val service: GesturaService) {
     private var geo = geometry()
     private val events = IslandEvents(service, this)
     private val sources = IslandSources(service, this)
+    private val reply = ReplyWindow(service) { replyClosed() }
+    /** The open card the reply box belongs to. */
+    private var replyKey: String? = null
 
     /**
      * Folding, unfolding or a resolution change can move the camera without a configuration
@@ -179,6 +184,36 @@ class IslandController(private val service: GesturaService) {
     /** The HUD's routing hook: a sink while the island takes Gestura's own messages. */
     fun hudSink(): ((IslandAlert) -> Boolean)? = if (acceptsHud()) { a -> post(a); true } else null
 
+    /** True while the reply box is open (it holds focus, so the service looks past it). */
+    val replyOpen: Boolean get() = reply.isShown
+
+    /** Opens a text box under the open notification card [alertKey]. */
+    fun openReply(alertKey: String, hint: String, send: (String) -> Boolean) {
+        val v = state.view
+        if (BuildConfig.DEBUG) Log.d("Gestura", "island reply for $alertKey (showing ${v.alert?.key}, expanded ${v.expanded})")
+        val alert = v.alert?.takeIf { it.key == alertKey && v.expanded } ?: return
+        val d = service.resources.displayMetrics.density
+        val top = geo.centerY + geo.compactHeight / 2 + (cardBodyDp(alert.content) * d).roundToInt() + (8 * d).roundToInt()
+        replyKey = alertKey
+        state.holdOpen = true
+        changed()
+        reply.show(top, hint) { text ->
+            val sent = send(text)
+            if (sent) {
+                replyKey = null
+                finishAlert(alertKey)
+            }
+            sent
+        }
+    }
+
+    private fun replyClosed() {
+        replyKey = null
+        state.holdOpen = false
+        state.touch(SystemClock.uptimeMillis())
+        changed()
+    }
+
     /** Can the island show the volume level right now (instead of Android's panel)? */
     fun volumeReady(): Boolean =
         GesturePrefs.on(service, GesturePrefs.ISLAND_VOLUME) && on() && screenOn && allowed && geo.visible && overlay.isShown &&
@@ -244,6 +279,7 @@ class IslandController(private val service: GesturaService) {
 
     fun destroy() {
         handler.removeCallbacksAndMessages(null)
+        reply.hide()
         runCatching { service.getSystemService(DisplayManager::class.java).unregisterDisplayListener(displays) }
         events.stop()
         sources.stop()
@@ -265,6 +301,9 @@ class IslandController(private val service: GesturaService) {
     }
 
     private fun render() {
+        // The box goes with its card: closed, replaced or hidden.
+        val key = replyKey
+        if (key != null && (state.view.alert?.key != key || !state.view.expanded || !screenOn || !allowed)) reply.hide()
         if (allowed && screenOn && geo.visible) {
             overlay.show(state.view, geo, GesturePrefs.on(service, GesturePrefs.ISLAND_HAPTICS))
         } else {
@@ -276,7 +315,9 @@ class IslandController(private val service: GesturaService) {
         val now = SystemClock.uptimeMillis()
         val v = state.view
         if (v.expanded) state.touch(now)
-        when (islandMove(g, v)) {
+        val move = islandMove(g, v)
+        if (BuildConfig.DEBUG) Log.d("Gestura", "island $g -> $move")
+        when (move) {
             IslandMove.EXPAND -> state.expand(now)
             IslandMove.COLLAPSE -> state.collapse(now)
             IslandMove.OPEN_MAIN -> {
@@ -299,7 +340,8 @@ class IslandController(private val service: GesturaService) {
     }
 
     private fun outside() {
-        if (!state.view.expanded) return
+        // Touches in the reply box land outside the card; the box closes itself on real outside taps.
+        if (!state.view.expanded || reply.isShown) return
         state.collapse(SystemClock.uptimeMillis())
         changed()
     }

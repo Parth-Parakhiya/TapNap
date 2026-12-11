@@ -57,4 +57,7 @@
     <string name="island_volume_level">Lautstärke %1$d %%</string>
     <string name="island_volume">Lautstärke auf der Insel</string>
     <string name="island_volume_sub">Lautstärketasten ändern die Medienlautstärke und die Insel zeigt einen Regler zum Ziehen. Anrufe, Klingeln und Kamera-Apps behalten das Android-Feld.</string>
+    <string name="island_send">Senden</string>
+    <string name="island_reply">Auf der Insel antworten</string>
+    <string name="island_reply_sub">Eine Antworten-Schaltfläche öffnet ein Textfeld unter der Benachrichtigung</string>
 </resources>

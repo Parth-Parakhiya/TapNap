@@ -14,6 +14,7 @@ import android.util.Log
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material.icons.rounded.Info
+import com.gestura.app.island.IslandAction
 import com.gestura.app.island.IslandActivity
 import com.gestura.app.island.IslandAlert
 import com.gestura.app.island.IslandContent
@@ -35,6 +36,7 @@ import com.gestura.app.island.IslandPriority
  *   --es island_gesture TAP|LONG_PRESS|SWIPE_UP|…   act as if the island was touched
  *   --ez island_timer true|false        post/remove an ongoing 5-minute count-down notification
  *   --ez island_media true|false        start/stop a fake playing media session ("Test song")
+ *   --es island_reply_peek "text"       a notification peek with a Reply button; sent text is logged
  */
 class DebugPrefsReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
@@ -64,6 +66,18 @@ class DebugPrefsReceiver : BroadcastReceiver() {
         intent.getStringExtra("island_alert")?.let { text ->
             c?.post(IslandAlert("debug", IslandContent(Icons.Rounded.Info, text), 3000))
             Log.d("Gestura", "debug island alert (controller=${c != null})")
+            return true
+        }
+        intent.getStringExtra("island_reply_peek")?.let { text ->
+            val key = "peek:debug-reply"
+            val reply = IslandAction("Reply", null) {
+                c?.openReply(key, "Reply") { typed ->
+                    Log.d("Gestura", "debug reply sent: $typed")
+                    true
+                }
+            }
+            c?.post(IslandAlert(key, IslandContent(Icons.Rounded.Info, text, "Can you reply?", actions = listOf(reply)), 8000, expandable = true))
+            Log.d("Gestura", "debug island reply peek (controller=${c != null})")
             return true
         }
         if (intent.hasExtra("island_charging")) {

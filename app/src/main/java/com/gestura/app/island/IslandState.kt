@@ -18,6 +18,9 @@ package com.gestura.app.island
  */
 class IslandState(var expandTimeoutMs: Long = 6000) {
 
+    /** While the user types a reply under the card, the card doesn't time out. */
+    var holdOpen = false
+
     data class View(
         val main: IslandActivity?,
         val second: IslandActivity?,
@@ -140,7 +143,7 @@ class IslandState(var expandTimeoutMs: Long = 6000) {
     }
 
     fun tick(now: Long) {
-        if (expanded && now >= lastTouch + expandTimeoutMs) {
+        if (expanded && !holdOpen && now >= lastTouch + expandTimeoutMs) {
             collapse(now)
             return
         }
@@ -152,7 +155,7 @@ class IslandState(var expandTimeoutMs: Long = 6000) {
 
     fun nextDeadline(): Long? {
         val alert = if (current != null && !expanded) alertEnds else null
-        val collapse = if (expanded) lastTouch + expandTimeoutMs else null
+        val collapse = if (expanded && !holdOpen) lastTouch + expandTimeoutMs else null
         return listOfNotNull(alert, collapse).minOrNull()
     }
 

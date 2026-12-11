@@ -3,8 +3,11 @@ package com.gestura.app.island
 import android.app.ActivityOptions
 import android.app.Notification
 import android.app.PendingIntent
+import android.app.RemoteInput
 import android.content.Context
+import android.content.Intent
 import android.os.Build
+import android.os.Bundle
 import android.os.SystemClock
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Call
@@ -18,7 +21,8 @@ import com.gestura.app.R
 import com.gestura.app.island.IslandImages.image
 
 /** Sends a notification's intent as the island; the island is on screen, so it may open an activity. */
-fun PendingIntent.sendFromIsland(context: Context) {
+/** [fillIn] adds extras to the intent (a typed reply's results). */
+fun PendingIntent.sendFromIsland(context: Context, fillIn: Intent? = null) {
     runCatching {
         val options = ActivityOptions.makeBasic()
         if (Build.VERSION.SDK_INT >= 36) {
@@ -27,7 +31,7 @@ fun PendingIntent.sendFromIsland(context: Context) {
             @Suppress("DEPRECATION")
             options.setPendingIntentBackgroundActivityStartMode(ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED)
         }
-        send(context, 0, null, null, null, null, options.toBundle())
+        send(context, 0, fillIn, null, null, null, options.toBundle())
     }
 }
 
@@ -181,7 +185,7 @@ class IslandSources(private val context: Context, private val island: IslandCont
                 accent = accent,
                 image = (large ?: appIcon)?.image(),
                 app = app,
-                actions = actions(notif, after = { island.finishAlert(key) }),
+                actions = actions(notif, key, after = { island.finishAlert(key) }),
             )
         }
         return IslandAlert(
@@ -190,17 +194,48 @@ class IslandSources(private val context: Context, private val island: IslandCont
         )
     }
 
-    /** The notification's own buttons; one that needs typed input (Reply) opens the notification instead. */
-    private fun actions(notif: Notification, after: () -> Unit = {}): List<IslandAction> =
-        notif.actions.orEmpty().take(3).mapNotNull { a ->
-            val label = a.title?.toString()?.takeIf { it.isNotBlank() } ?: return@mapNotNull null
+    /**
+     * The notification's own buttons. With "Reply from the island" on, the one that takes typing
+     * opens a text box under the card ([peekKey] is the card's alert); other buttons that need
+     * typed input open the notification instead.
+     */
+    private fun actions(notif: Notification, peekKey: String? = null, after: () -> Unit = {}): List<IslandAction> {
+        val shown = notif.actions.orEmpty().take(3)
+        val replyAt = if (peekKey != null && GesturePrefs.on(context, GesturePrefs.ISLAND_REPLY)) {
+            replyAction(
+                shown.map { a -> ReplySpec(a.semanticAction, a.remoteInputs.orEmpty().any { it.allowFreeFormInput }) },
+                Notification.Action.SEMANTIC_ACTION_REPLY,
+            )
+        } else {
+            null
+        }
+        return shown.mapIndexedNotNull { i, a ->
+            val label = a.title?.toString()?.takeIf { it.isNotBlank() } ?: return@mapIndexedNotNull null
+            if (i == replyAt && peekKey != null && a.actionIntent != null) {
+                return@mapIndexedNotNull IslandAction(label, null) {
+                    island.openReply(peekKey, label) { text -> sendReply(a, text) }
+                }
+            }
             val intent = if (a.remoteInputs.isNullOrEmpty()) a.actionIntent else notif.contentIntent
-            intent ?: return@mapNotNull null
+            intent ?: return@mapIndexedNotNull null
             IslandAction(label, null) {
                 intent.sendFromIsland(context)
                 after()
             }
         }
+    }
+
+    /** Fills the action's typed input with [text] and sends it, as the notification shade would. */
+    private fun sendReply(a: Notification.Action, text: String): Boolean = runCatching {
+        val inputs = a.remoteInputs ?: return false
+        val results = Bundle()
+        inputs.filter { it.allowFreeFormInput }.forEach { results.putCharSequence(it.resultKey, text) }
+        val fill = Intent().addFlags(Intent.FLAG_RECEIVER_FOREGROUND)
+        RemoteInput.addResultsToIntent(inputs, fill, results)
+        RemoteInput.setResultsSource(fill, RemoteInput.SOURCE_FREE_FORM_INPUT)
+        a.actionIntent.sendFromIsland(context, fill)
+        true
+    }.getOrDefault(false)
 
     private fun callActions(notif: Notification, ringing: Boolean): List<IslandAction> {
         val e = notif.extras

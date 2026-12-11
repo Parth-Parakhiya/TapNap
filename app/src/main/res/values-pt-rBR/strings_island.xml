@@ -57,4 +57,7 @@
     <string name="island_volume_level">Volume %1$d%%</string>
     <string name="island_volume">Volume na ilha</string>
     <string name="island_volume_sub">Os botões de volume mudam o volume de mídia e a ilha mostra um nível que você pode arrastar. Chamadas, toque e apps de câmera mantêm o painel do Android.</string>
+    <string name="island_send">Enviar</string>
+    <string name="island_reply">Responder pela ilha</string>
+    <string name="island_reply_sub">O botão Responder de uma notificação abre uma caixa de texto abaixo dela</string>
 </resources>

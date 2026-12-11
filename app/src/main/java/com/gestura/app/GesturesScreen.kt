@@ -925,6 +925,7 @@ private fun IslandOptions(status: AppStatus) {
         val peeks = prefOn(GesturePrefs.ISLAND_PEEKS)
         PrefSwitch(stringResource(R.string.island_peeks), stringResource(R.string.island_peeks_sub), GesturePrefs.ISLAND_PEEKS, enabled = access)
         PrefSwitch(stringResource(R.string.island_peek_all), stringResource(R.string.island_peek_all_sub), GesturePrefs.ISLAND_PEEK_ALL, enabled = access && peeks)
+        PrefSwitch(stringResource(R.string.island_reply), stringResource(R.string.island_reply_sub), GesturePrefs.ISLAND_REPLY, enabled = access && peeks)
         var picking by remember { mutableStateOf(false) }
         val excluded = rememberPref(GesturePrefs.ISLAND_PEEK_EXCLUDED) { GesturePrefs.islandPeekExcluded(it) }
         PickerRow(

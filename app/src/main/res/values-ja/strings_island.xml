@@ -57,4 +57,7 @@
     <string name="island_volume_level">音量 %1$d%%</string>
     <string name="island_volume">アイランドで音量を表示</string>
     <string name="island_volume_sub">音量ボタンでメディアの音量を変え、アイランドにドラッグできるレベルを表示します。通話、着信、カメラアプリでは Android のパネルのままです。</string>
+    <string name="island_send">送信</string>
+    <string name="island_reply">アイランドから返信</string>
+    <string name="island_reply_sub">通知の返信ボタンで下にテキスト欄が開きます</string>
 </resources>

@@ -922,7 +922,15 @@ class GesturaService : AccessibilityService(), SharedPreferences.OnSharedPrefere
     private fun front(): Front? {
         if (!power.isInteractive) return null
         val all = windows
-        val active = all.firstOrNull { it.isActive }
+        val focused = all.firstOrNull { it.isActive }
+        // Gestura's own reply box takes focus while typing (with a moment of no focus on the way);
+        // the app under it is still in front.
+        val replying = island?.replyOpen == true
+        val active = if (replying && (focused == null || focused.type == AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY)) {
+            all.firstOrNull { it.type == AccessibilityWindowInfo.TYPE_APPLICATION } ?: focused
+        } else {
+            focused
+        }
         val keyboard = all.any { it.type == AccessibilityWindowInfo.TYPE_INPUT_METHOD }
 
         if (keyguard.isKeyguardLocked) {
