@@ -256,7 +256,7 @@
     <!-- Island: settings page -->
     <string name="island_title">アイランド</string>
     <string name="island_desc">カメラの周りにライブ アクティビティ</string>
-    <string name="island_how">カメラから黒いピルが現れ、音楽、通話、タイマー、ナビ、充電、新しい通知を表示します。タップで開き、長押しか下にスワイプで展開、上にスワイプで閉じ、通知を横にスワイプすると消去します。</string>
+    <string name="island_how">カメラから黒いピルが現れ、音楽、通話、タイマー、ナビ、充電、新しい通知を表示します。タップでカードを開き、カードをタップでアプリを開き、長押しでアプリを直接開き、上にスワイプで閉じ、通知を横にスワイプすると消去します。</string>
     <string name="island_alerts">アイランドに表示</string>
     <string name="island_ev_ringer">着信音、バイブ、サイレント</string>
     <string name="island_ev_dnd">サイレント モード</string>

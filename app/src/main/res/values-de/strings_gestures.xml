@@ -257,7 +257,7 @@
     <!-- Island: settings page -->
     <string name="island_title">Insel</string>
     <string name="island_desc">Live-Aktivitäten rund um die Kamera</string>
-    <string name="island_how">Eine schwarze Pille wächst aus der Kamera und zeigt Musik, Anrufe, Timer, Navigation, Laden und neue Benachrichtigungen. Tippen zum Öffnen, halten oder nach unten wischen zum Erweitern, nach oben wischen zum Ausblenden und eine Benachrichtigung zur Seite wischen, um sie zu löschen.</string>
+    <string name="island_how">Eine schwarze Pille wächst aus der Kamera und zeigt Musik, Anrufe, Timer, Navigation, Laden und neue Benachrichtigungen. Tippen öffnet die Karte, Tippen auf die Karte öffnet die App, Halten öffnet die App direkt, nach oben wischen blendet sie aus und eine Benachrichtigung zur Seite wischen löscht sie.</string>
     <string name="island_alerts">In der Insel anzeigen</string>
     <string name="island_ev_ringer">Klingeln, Vibration und lautlos</string>
     <string name="island_ev_dnd">Bitte nicht stören</string>

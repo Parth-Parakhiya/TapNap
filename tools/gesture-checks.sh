@@ -274,10 +274,10 @@ if [ -z "${IL:-}" ]; then
   result "island shows charging" no "no touch window"
 else
   IX=$(((IL + IR) / 2)); IY=$(((IT + IB) / 2))
-  A shell input swipe $IX $IY $IX $IY 700; sleep 1
+  A shell input tap $IX $IY; sleep 1
   read -r EL ET ER EB < <(itouch)
   [[ -n "${EL:-}" && $((EB - ET)) -gt $(((IB - IT) * 2)) ]] && r=ok || r=no
-  result "holding the island expands it" $r "$IL,$IT,$IR,$IB -> ${EL:-?},${ET:-?},${ER:-?},${EB:-?}"
+  result "tapping the island opens its card" $r "$IL,$IT,$IR,$IB -> ${EL:-?},${ET:-?},${ER:-?},${EB:-?}"
   A shell input tap $CX $((H * 60 / 100)); sleep 1
   read -r CL CT CR CB < <(itouch)
   [[ -n "${CT:-}" && $((CB - CT)) = $((IB - IT)) ]] && r=ok || r=no
@@ -330,7 +330,7 @@ else
   result "playing music shows in the island" ok ""
   A shell logcat -c
   IX=$(((IL + IR) / 2)); IY=$(((IT + IB) / 2))
-  A shell input swipe $IX $IY $IX $IY 700; sleep 1
+  A shell input tap $IX $IY; sleep 1
   read -r EL ET ER EB < <(itouch)
   [[ -n "${EB:-}" && $((EB - ET)) -gt $(dp 170) ]] && r=ok || r=no
   result "holding music opens the player card" $r "${EL:-?},${ET:-?},${ER:-?},${EB:-?}"

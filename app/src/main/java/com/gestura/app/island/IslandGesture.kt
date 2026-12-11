@@ -16,3 +16,36 @@ fun classify(dx: Float, dy: Float, durationMs: Long, maxTravel: Float, slop: Flo
     if (maxTravel <= slop) return if (durationMs < longPressMs) IslandGesture.TAP else IslandGesture.LONG_PRESS
     return IslandGesture.NONE
 }
+
+/** What a gesture on the island does, given what it shows. */
+enum class IslandMove { EXPAND, COLLAPSE, OPEN_MAIN, OPEN_ALERT, DISMISS, CLEAR, NONE }
+
+/**
+ * Like the shade's own surfaces: a tap opens the card, a tap on the card opens the app, a hold
+ * opens the app straight away, a swipe down opens the card and a swipe up puts it away. A plain
+ * alert (no card) goes away on tap; swiping a peek sideways clears its notification too.
+ */
+fun islandMove(g: IslandGesture, v: IslandState.View): IslandMove {
+    val peek = v.alert?.expandable == true
+    return when (g) {
+        IslandGesture.TAP -> when {
+            v.expanded && v.alert != null -> IslandMove.OPEN_ALERT
+            v.expanded -> IslandMove.OPEN_MAIN
+            peek -> IslandMove.EXPAND
+            v.alert != null -> IslandMove.DISMISS
+            v.main != null -> IslandMove.EXPAND
+            else -> IslandMove.NONE
+        }
+        IslandGesture.LONG_PRESS -> when {
+            v.expanded -> IslandMove.NONE
+            peek -> IslandMove.OPEN_ALERT
+            v.alert != null -> IslandMove.DISMISS
+            v.main != null -> IslandMove.OPEN_MAIN
+            else -> IslandMove.NONE
+        }
+        IslandGesture.SWIPE_DOWN -> IslandMove.EXPAND
+        IslandGesture.SWIPE_UP -> if (v.expanded) IslandMove.COLLAPSE else IslandMove.DISMISS
+        IslandGesture.SWIPE_LEFT, IslandGesture.SWIPE_RIGHT -> IslandMove.CLEAR
+        IslandGesture.NONE -> IslandMove.NONE
+    }
+}

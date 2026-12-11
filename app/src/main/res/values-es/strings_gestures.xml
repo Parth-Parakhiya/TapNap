@@ -258,7 +258,7 @@
     <!-- Island: settings page -->
     <string name="island_title">Isla</string>
     <string name="island_desc">Actividades en vivo alrededor de la cámara</string>
-    <string name="island_how">Una píldora negra sale de la cámara para mostrar música, llamadas, temporizadores, navegación, la carga y notificaciones nuevas. Tócala para abrir, mantenla pulsada o desliza hacia abajo para ampliarla, desliza hacia arriba para ocultarla y desliza una notificación hacia un lado para borrarla.</string>
+    <string name="island_how">Una píldora negra sale de la cámara para mostrar música, llamadas, temporizadores, navegación, la carga y notificaciones nuevas. Tócala para abrir su tarjeta, toca la tarjeta para abrir la app, mantenla pulsada para abrir la app directamente, desliza hacia arriba para ocultarla y desliza una notificación hacia un lado para borrarla.</string>
     <string name="island_alerts">Mostrar en la isla</string>
     <string name="island_ev_ringer">Sonido, vibración y silencio</string>
     <string name="island_ev_dnd">No molestar</string>

@@ -290,7 +290,7 @@
     <!-- Island: settings page -->
     <string name="island_title">Island</string>
     <string name="island_desc">Live activities around the camera</string>
-    <string name="island_how">A black pill grows out of the camera to show music, calls, timers, navigation, charging and new notifications. Tap it to open, hold or swipe down to expand, swipe up to put it away, and swipe a notification sideways to clear it.</string>
+    <string name="island_how">A black pill grows out of the camera to show music, calls, timers, navigation, charging and new notifications. Tap it to open its card, tap the card to open the app, hold it to open the app straight away, swipe up to put it away, and swipe a notification sideways to clear it.</string>
     <string name="island_alerts">Show in the island</string>
     <string name="island_ev_ringer">Ring, vibrate and silent</string>
     <string name="island_ev_dnd">Do Not Disturb</string>

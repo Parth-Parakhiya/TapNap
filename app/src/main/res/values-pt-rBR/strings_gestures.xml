@@ -258,7 +258,7 @@
     <!-- Island: settings page -->
     <string name="island_title">Ilha</string>
     <string name="island_desc">Atividades ao vivo ao redor da câmera</string>
-    <string name="island_how">Uma pílula preta sai da câmera para mostrar música, chamadas, timers, navegação, carregamento e novas notificações. Toque para abrir, mantenha pressionado ou deslize para baixo para expandir, deslize para cima para ocultar e deslize uma notificação para o lado para limpá-la.</string>
+    <string name="island_how">Uma pílula preta sai da câmera para mostrar música, chamadas, timers, navegação, carregamento e novas notificações. Toque para abrir o cartão, toque no cartão para abrir o app, mantenha pressionado para abrir o app direto, deslize para cima para ocultar e deslize uma notificação para o lado para limpá-la.</string>
     <string name="island_alerts">Mostrar na ilha</string>
     <string name="island_ev_ringer">Tocar, vibrar e silencioso</string>
     <string name="island_ev_dnd">Não perturbe</string>

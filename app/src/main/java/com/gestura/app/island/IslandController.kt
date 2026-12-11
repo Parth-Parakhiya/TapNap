@@ -207,28 +207,24 @@ class IslandController(private val service: GesturaService) {
         val now = SystemClock.uptimeMillis()
         val v = state.view
         if (v.expanded) state.touch(now)
-        when (g) {
-            IslandGesture.TAP -> when {
-                v.expanded && v.alert != null -> {
-                    v.alert.open?.sendFromIsland(service)
-                    state.dismissAlert(now)
-                }
-                v.expanded -> {
-                    v.main?.let(::open)
-                    state.collapse(now)
-                }
-                v.alert?.expandable == true -> state.expand(now) // a peek opens first, then a tap opens the app
-                v.alert != null -> state.dismissAlert(now)
-                v.main != null -> open(v.main)
+        when (islandMove(g, v)) {
+            IslandMove.EXPAND -> state.expand(now)
+            IslandMove.COLLAPSE -> state.collapse(now)
+            IslandMove.OPEN_MAIN -> {
+                v.main?.let(::open)
+                state.collapse(now)
             }
-            IslandGesture.LONG_PRESS, IslandGesture.SWIPE_DOWN -> state.expand(now)
-            IslandGesture.SWIPE_UP -> if (v.expanded) state.collapse(now) else state.dismissAlert(now)
-            IslandGesture.SWIPE_LEFT, IslandGesture.SWIPE_RIGHT -> {
+            IslandMove.OPEN_ALERT -> {
+                v.alert?.open?.sendFromIsland(service)
+                state.dismissAlert(now)
+            }
+            IslandMove.DISMISS -> state.dismissAlert(now)
+            IslandMove.CLEAR -> {
                 // Swiping a peek away clears the notification too, like swiping it in the shade.
                 v.alert?.dismiss?.invoke()
                 state.dismissAlert(now)
             }
-            IslandGesture.NONE -> Unit
+            IslandMove.NONE -> Unit
         }
         changed()
     }

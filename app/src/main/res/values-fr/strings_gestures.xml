@@ -258,7 +258,7 @@
     <!-- Island: settings page -->
     <string name="island_title">Île</string>
     <string name="island_desc">Activités en direct autour de la caméra</string>
-    <string name="island_how">Une pastille noire sort de la caméra pour afficher la musique, les appels, les minuteurs, la navigation, la charge et les nouvelles notifications. Appuyez pour ouvrir, maintenez ou balayez vers le bas pour agrandir, balayez vers le haut pour la ranger, et balayez une notification sur le côté pour l\'effacer.</string>
+    <string name="island_how">Une pastille noire sort de la caméra pour afficher la musique, les appels, les minuteurs, la navigation, la charge et les nouvelles notifications. Appuyez pour ouvrir sa carte, appuyez sur la carte pour ouvrir l\'appli, maintenez pour ouvrir l\'appli directement, balayez vers le haut pour la ranger, et balayez une notification sur le côté pour l\'effacer.</string>
     <string name="island_alerts">Afficher dans l\'île</string>
     <string name="island_ev_ringer">Sonnerie, vibreur et silencieux</string>
     <string name="island_ev_dnd">Ne pas déranger</string>
