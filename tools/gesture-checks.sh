@@ -375,6 +375,28 @@ P=$(A shell dumpsys notification --noredact | grep -c "$TAG")
 [[ -z "$(itouch)" && "$P" = 0 ]] && r=ok || r=no
 result "swiping a peek away clears the notification" $r "touch '$(itouch)', still posted $P"
 pref island_peek_all
+
+# Reply from the island. The debug hook posts a peek with a Reply action and logs what is sent,
+# so this needs neither the island_reply setting nor a real messaging app.
+home; sleep 6
+A logcat -c
+ibr --es island_reply_peek "Lunch?"
+read -r IL IT IR IB < <(itouch)
+A shell input tap $(((IL + IR) / 2)) $(((IT + IB) / 2)); sleep 1
+read -r EL ET ER EB < <(itouch)
+A shell input tap $((ER - 142)) $((EB - 90)); sleep 1.5   # Reply sits at the card's bottom right
+RF=$(A shell dumpsys window windows | grep -A30 "GesturaReply}" | grep -oE "frame=\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]" | head -1 | tr -c '0-9\n' ' ')
+[[ -n "$RF" ]] && r=ok || r=no
+result "Reply on a card opens a box to type in" $r "card ${EL:-?},${ET:-?},${ER:-?},${EB:-?}"
+if [[ -n "$RF" ]]; then
+  read -r RL RT RR RB <<<"$RF"
+  A shell input text "see%syou"; sleep 0.5
+  A shell input tap $((RR - 122)) $(((RT + RB) / 2)); sleep 1   # Send sits at the box's right end
+  S=$(A logcat -d | grep -c "debug reply sent: see you")
+  B=$(A shell dumpsys window windows | grep -c "GesturaReply}")
+  [[ "$S" -gt 0 && "$B" = 0 ]] && r=ok || r=no
+  result "Send delivers the reply and closes the box" $r "sent $S, box windows $B"
+fi
 A shell cmd notification disallow_listener com.gestura.app/com.gestura.app.island.IslandListener
 off island_on
 A shell cmd overlay disable com.android.internal.display.cutout.emulation.emu01; sleep 2

@@ -62,3 +62,15 @@ private fun hsl(h: Float, s: Float, l: Float): Int {
 /** What a chronometer shows at [now]: time since [base], or left until it when counting down. */
 fun clockMs(base: Long, countDown: Boolean, now: Long): Long =
     if (countDown) max(0, base - now) else max(0, now - base)
+
+/** One music bar's height (0.25..1) at [tMs]: up for [halfMs], then down again. */
+fun barLevel(tMs: Long, halfMs: Int): Float {
+    val phase = (tMs % (2L * halfMs)).toFloat() / halfMs // 0..2
+    val up = if (phase <= 1f) phase else 2f - phase
+    return 0.25f + 0.75f * up
+}
+
+private val BAR_HALVES = intArrayOf(520, 380, 610, 450)
+
+/** All four bars at [tMs]; each bounces at its own pace so they never line up. */
+fun barLevels(tMs: Long): List<Float> = BAR_HALVES.map { barLevel(tMs, it) }

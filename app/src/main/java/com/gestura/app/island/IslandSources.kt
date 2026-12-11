@@ -6,10 +6,12 @@ import android.app.PendingIntent
 import android.app.RemoteInput
 import android.content.Context
 import android.content.Intent
+import android.graphics.drawable.Icon
 import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
 import androidx.compose.material.icons.Icons
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.material.icons.rounded.Call
 import androidx.compose.material.icons.rounded.CallEnd
 import androidx.compose.material.icons.rounded.Mic
@@ -74,6 +76,8 @@ class IslandSources(private val context: Context, private val island: IslandCont
         liveKeys.toList().forEach { remove(it) }
         firstSeen.clear()
         peekSeen.clear()
+        images.clear()
+        labels.clear()
     }
 
     fun posted(n: IslandNotification, initial: Boolean) {
@@ -121,22 +125,37 @@ class IslandSources(private val context: Context, private val island: IslandCont
         },
     )
 
+    // Live notifications update often (a download every second); their pictures rarely change.
+    private val images = PrintCache<String, ImageBitmap?>(48)
+    private val labels = PrintCache<String, String>(48)
+
+    private fun label(pkg: String): String = labels.get(pkg, 0) { IslandImages.appLabel(context, pkg) }
+
+    private fun appImage(pkg: String, size: Int): ImageBitmap? =
+        images.get("app:$pkg", size.toLong()) { IslandImages.appIcon(context, pkg, size)?.image() }
+
+    private fun largeImage(key: String, icon: Icon?, size: Int): ImageBitmap? {
+        icon ?: return null
+        val print = IslandImages.print(context, icon) ?: return IslandImages.of(context, icon, size)?.image()
+        return images.get("large:$key", print) { IslandImages.of(context, icon, size)?.image() }
+    }
+
     private fun activity(l: LiveItem, n: IslandNotification, key: String): IslandActivity {
         val notif = n.sbn.notification
         val size = IslandImages.px(context, 48)
-        val large = IslandImages.of(context, notif.getLargeIcon(), size)
+        val large by lazy { largeImage(key, notif.getLargeIcon(), size) }
         val accent = notif.color.takeIf { it != 0 && it != Notification.COLOR_DEFAULT }?.toLong()?.and(0xFFFFFFFFL)
         val title = l.title?.takeIf { it.isNotBlank() }
         val text = l.text?.takeIf { it.isNotBlank() }
-        val app = IslandImages.appLabel(context, l.pkg)
+        val app = label(l.pkg)
         val content = when (l.kind) {
             LiveKind.CALL_INCOMING -> IslandContent(
                 Icons.Rounded.Call, title ?: context.getString(R.string.island_call_incoming),
-                context.getString(R.string.island_call_incoming), image = large?.image(), app = app,
+                context.getString(R.string.island_call_incoming), image = large, app = app,
                 live = LiveDetail.Call(incoming = true, base = null), actions = callActions(notif, ringing = true),
             )
             LiveKind.CALL -> IslandContent(
-                Icons.Rounded.Call, title ?: app, text, image = large?.image(), app = app,
+                Icons.Rounded.Call, title ?: app, text, image = large, app = app,
                 live = LiveDetail.Call(incoming = false, base = l.chronoBase), actions = callActions(notif, ringing = false),
             )
             LiveKind.TIMER, LiveKind.STOPWATCH, LiveKind.RECORDER -> IslandContent(
@@ -145,12 +164,12 @@ class IslandSources(private val context: Context, private val island: IslandCont
                 live = LiveDetail.Clock(l.kind, l.chronoBase, l.countDown), actions = actions(notif),
             )
             LiveKind.NAVIGATION -> IslandContent(
-                Icons.Rounded.Navigation, title ?: app, text, image = large?.image(), app = app,
-                live = LiveDetail.Navigation(large?.image()), actions = actions(notif),
+                Icons.Rounded.Navigation, title ?: app, text, image = large, app = app,
+                live = LiveDetail.Navigation(large), actions = actions(notif),
             )
             LiveKind.LIVE -> IslandContent(
                 Icons.Rounded.Update, title ?: app, text, progress = l.progress, accent = accent,
-                image = (large ?: IslandImages.appIcon(context, l.pkg, size))?.image(), app = app,
+                image = large ?: appImage(l.pkg, size), app = app,
                 live = LiveDetail.Progress(l.progress), actions = actions(notif),
             )
         }
@@ -170,20 +189,20 @@ class IslandSources(private val context: Context, private val island: IslandCont
         val s = n.snap
         val notif = n.sbn.notification
         val size = IslandImages.px(context, 48)
-        val app = IslandImages.appLabel(context, s.pkg)
-        val appIcon = IslandImages.appIcon(context, s.pkg, size)
+        val app = label(s.pkg)
+        val appIcon = appImage(s.pkg, size)
         val key = peekKey(s.key)
         val accent = notif.color.takeIf { it != 0 && it != Notification.COLOR_DEFAULT }?.toLong()?.and(0xFFFFFFFFL)
         val content = if (decision == Peek.APP_ONLY) {
-            IslandContent(null, app, context.getString(R.string.island_new_notification), image = appIcon?.image(), app = app)
+            IslandContent(null, app, context.getString(R.string.island_new_notification), image = appIcon, app = app)
         } else {
-            val large = IslandImages.of(context, notif.getLargeIcon(), size)
+            val large = largeImage(key, notif.getLargeIcon(), size)
             IslandContent(
                 icon = null,
                 text = s.title?.takeIf { it.isNotBlank() } ?: app,
                 detail = s.text?.takeIf { it.isNotBlank() },
                 accent = accent,
-                image = (large ?: appIcon)?.image(),
+                image = large ?: appIcon,
                 app = app,
                 actions = actions(notif, key, after = { island.finishAlert(key) }),
             )

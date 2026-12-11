@@ -48,4 +48,14 @@ class CardMathTest {
         assertTrue(cardBodyDp(withButtons) > cardBodyDp(plain))
         assertTrue(cardBodyDp(media) > cardBodyDp(plain))
     }
+
+    @Test
+    fun barLevelsBounceBetweenAQuarterAndFull() {
+        assertEquals(0.25f, barLevel(0, 500), 1e-6f)
+        assertEquals(1f, barLevel(500, 500), 1e-6f)
+        assertEquals(0.625f, barLevel(250, 500), 1e-6f)
+        assertEquals(0.625f, barLevel(750, 500), 1e-6f)
+        assertEquals(0.25f, barLevel(1000, 500), 1e-6f)
+        assertEquals(4, barLevels(1234).size)
+    }
 }

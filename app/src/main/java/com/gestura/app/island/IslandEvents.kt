@@ -136,7 +136,7 @@ class IslandEvents(private val context: Context, private val sink: IslandControl
         val pct = level * 100 / scale
         val plugged = intent.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) != 0
         val wanted = on(GesturePrefs.ISLAND_EV_CHARGING)
-        for (e in battery.update(pct, plugged, SystemClock.uptimeMillis())) when (e) {
+        for (e in battery.update(pct, plugged)) when (e) {
             is BatteryEvent.Plugged -> if (wanted) {
                 sink.post(
                     IslandAlert(

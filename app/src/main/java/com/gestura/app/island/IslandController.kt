@@ -255,8 +255,8 @@ class IslandController(private val service: GesturaService) {
         )
     }
 
-    /** After a settings or configuration change: size, fit, timeout, rotation. */
-    fun refreshSettings() {
+    /** After a settings change ([key]) or a configuration change (null): size, fit, timeout, rotation. */
+    fun refreshSettings(key: String? = null) {
         state.expandTimeoutMs = collapseMs()
         state.keepCharging = GesturePrefs.on(service, GesturePrefs.ISLAND_KEEP_CHARGING)
         geo = geometry()
@@ -266,8 +266,10 @@ class IslandController(private val service: GesturaService) {
             handler.removeCallbacks(tick)
         }
         // Restart so a changed event switch takes effect (the sticky battery reading re-syncs charging).
-        events.stop()
-        syncEvents()
+        if (restartsEvents(key)) {
+            events.stop()
+            syncEvents()
+        }
         sources.sync(on())
         syncWidget()
         render()
@@ -399,5 +401,13 @@ class IslandController(private val service: GesturaService) {
         var current: IslandController? = null
     }
 }
+
+/**
+ * Does this change need the system event listeners restarted? Event switches and the island
+ * itself do, and so does a configuration change (null: the dark theme is read on start); the
+ * look-and-feel settings (fit, size, volume, widget…) don't.
+ */
+fun restartsEvents(key: String?): Boolean =
+    key == null || key == GesturePrefs.ISLAND_ON || key.startsWith("island_ev_")
 
 private fun RectF.toPixels(): Rect = Rect().also { round(it) }

@@ -15,7 +15,6 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterExitState
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDp
 import androidx.compose.animation.core.animateDpAsState
@@ -427,14 +426,20 @@ private fun Bars(playing: Boolean, color: Color, modifier: Modifier = Modifier) 
     if (playing) DancingBars(color, modifier) else DrawBars(List(4) { 0.2f }, color, modifier)
 }
 
+/** Steps about 12 times a second rather than every frame: it reads the same, for far fewer frames. */
 @Composable
 private fun DancingBars(color: Color, modifier: Modifier) {
-    val t = rememberInfiniteTransition(label = "bars")
-    val phases = listOf(520, 380, 610, 450).mapIndexed { i, ms ->
-        t.animateFloat(0.25f, 1f, infiniteRepeatable(tween(ms), RepeatMode.Reverse), label = "bar$i")
+    val levels by produceState(barLevels(0)) {
+        val start = SystemClock.uptimeMillis()
+        while (true) {
+            value = barLevels(SystemClock.uptimeMillis() - start)
+            delay(BAR_STEP_MS)
+        }
     }
-    DrawBars(phases.map { it.value }, color, modifier)
+    DrawBars(levels, color, modifier)
 }
+
+private const val BAR_STEP_MS = 83L
 
 @Composable
 private fun DrawBars(levels: List<Float>, color: Color, modifier: Modifier) {

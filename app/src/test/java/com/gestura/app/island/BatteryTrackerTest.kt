@@ -9,47 +9,47 @@ class BatteryTrackerTest {
 
     @Test
     fun firstReadingIsSilent() {
-        assertEquals(emptyList<BatteryEvent>(), t.update(5, false, 0))
+        assertEquals(emptyList<BatteryEvent>(), t.update(5, false))
     }
 
     @Test
     fun plugAndUnplug() {
-        t.update(50, false, 0)
-        assertEquals(listOf(BatteryEvent.Plugged(50)), t.update(50, true, 1))
-        assertEquals(listOf(BatteryEvent.Unplugged), t.update(50, false, 2))
+        t.update(50, false)
+        assertEquals(listOf(BatteryEvent.Plugged(50)), t.update(50, true))
+        assertEquals(listOf(BatteryEvent.Unplugged), t.update(50, false))
     }
 
     @Test
     fun lowFiresOncePerThreshold() {
-        t.update(21, false, 0)
-        assertEquals(listOf(BatteryEvent.Low(20)), t.update(20, false, 1))
-        assertEquals(emptyList<BatteryEvent>(), t.update(19, false, 2))
-        assertEquals(listOf(BatteryEvent.Low(10)), t.update(10, false, 3))
-        assertEquals(emptyList<BatteryEvent>(), t.update(9, false, 4))
-        t.update(25, true, 5)
-        t.update(25, false, 6)
-        assertEquals(listOf(BatteryEvent.Low(20)), t.update(20, false, 7))
+        t.update(21, false)
+        assertEquals(listOf(BatteryEvent.Low(20)), t.update(20, false))
+        assertEquals(emptyList<BatteryEvent>(), t.update(19, false))
+        assertEquals(listOf(BatteryEvent.Low(10)), t.update(10, false))
+        assertEquals(emptyList<BatteryEvent>(), t.update(9, false))
+        t.update(25, true)
+        t.update(25, false)
+        assertEquals(listOf(BatteryEvent.Low(20)), t.update(20, false))
     }
 
     @Test
     fun noLowWhileCharging() {
-        t.update(21, true, 0)
-        assertEquals(emptyList<BatteryEvent>(), t.update(20, true, 1))
-        assertEquals(emptyList<BatteryEvent>(), t.update(10, true, 2))
+        t.update(21, true)
+        assertEquals(emptyList<BatteryEvent>(), t.update(20, true))
+        assertEquals(emptyList<BatteryEvent>(), t.update(10, true))
     }
 
     @Test
     fun resetMakesTheNextReadingSilent() {
-        t.update(50, false, 0)
+        t.update(50, false)
         t.reset()
-        assertEquals(emptyList<BatteryEvent>(), t.update(50, true, 1))
+        assertEquals(emptyList<BatteryEvent>(), t.update(50, true))
     }
 
     @Test
     fun lastWarningAtFivePercent() {
         val t = BatteryTracker()
-        t.update(7, false, 0)
-        assertEquals(listOf(BatteryEvent.Low(5)), t.update(5, false, 1))
-        assertEquals(emptyList<BatteryEvent>(), t.update(4, false, 2))
+        t.update(7, false)
+        assertEquals(listOf(BatteryEvent.Low(5)), t.update(5, false))
+        assertEquals(emptyList<BatteryEvent>(), t.update(4, false))
     }
 }

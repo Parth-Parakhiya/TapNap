@@ -48,4 +48,25 @@ internal object IslandImages {
     }.getOrNull()
 
     fun Bitmap.image(): ImageBitmap = asImageBitmap()
+
+    /**
+     * A cheap fingerprint of what [icon] shows, so an unchanged picture isn't scaled again on
+     * every update; null when it can't be told cheaply (then it's simply made again).
+     */
+    fun print(context: Context, icon: Icon): Long? = runCatching {
+        when (icon.type) {
+            Icon.TYPE_RESOURCE -> icon.resPackage.hashCode().toLong() * 31 + icon.resId
+            Icon.TYPE_URI, Icon.TYPE_URI_ADAPTIVE_BITMAP -> icon.uri.toString().hashCode().toLong()
+            else -> (icon.loadDrawable(context) as? BitmapDrawable)?.bitmap?.let { bitmapPrint(it) }
+        }
+    }.getOrNull()
+
+    /** Size plus a 5 x 5 grid of pixels: different pictures differ somewhere in it. */
+    private fun bitmapPrint(b: Bitmap): Long {
+        var h = (b.width.toLong() shl 20) xor b.height.toLong()
+        for (i in 0 until 5) for (j in 0 until 5) {
+            h = h * 31 + b.getPixel(b.width * (2 * i + 1) / 10, b.height * (2 * j + 1) / 10)
+        }
+        return h
+    }
 }

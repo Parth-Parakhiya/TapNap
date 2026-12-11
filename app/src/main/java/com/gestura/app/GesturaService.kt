@@ -246,7 +246,7 @@ class GesturaService : AccessibilityService(), SharedPreferences.OnSharedPrefere
             key == Prefs.KEY_HOME || key == Prefs.KEY_LOCK_SCREEN || key == Prefs.KEY_STATUS_BAR ||
                 key == Prefs.KEY_IGNORE_GAMES || key == Prefs.KEY_EXCLUDED_APPS -> refresh()
             GesturePrefs.isGestureKey(key) -> {
-                if (key!!.startsWith("island_")) island?.refreshSettings()
+                if (key!!.startsWith("island_")) island?.refreshSettings(key)
                 updateKeyFilter()
                 motion?.update(power.isInteractive)
                 refresh()

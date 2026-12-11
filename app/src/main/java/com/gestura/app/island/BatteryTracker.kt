@@ -21,8 +21,7 @@ class BatteryTracker {
         last = null
     }
 
-    @Suppress("UNUSED_PARAMETER")
-    fun update(level: Int, plugged: Boolean, now: Long): List<BatteryEvent> {
+    fun update(level: Int, plugged: Boolean): List<BatteryEvent> {
         val before = last
         last = level to plugged
         LOW.forEach { if (level > it) armed += it }
