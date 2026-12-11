@@ -50,4 +50,8 @@
     <string name="island_ev_bluetooth">Bluetooth デバイス</string>
     <string name="island_ev_bluetooth_sub">名前と電池残量。付近のデバイスの権限が必要です</string>
     <string name="island_minutes_short">%1$d 分</string>
+    <string name="island_ev_usb">USB</string>
+    <string name="island_ev_usb_sub">パソコンや USB デバイスの接続と取り外し</string>
+    <string name="island_usb_computer">パソコン</string>
+    <string name="island_usb_device">USB デバイス</string>
 </resources>

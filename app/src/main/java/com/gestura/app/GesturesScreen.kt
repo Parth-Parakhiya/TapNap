@@ -948,6 +948,7 @@ private fun IslandOptions(status: AppStatus) {
         PrefSwitch(stringResource(R.string.island_ev_brightness), null, GesturePrefs.ISLAND_EV_BRIGHTNESS)
         PrefSwitch(stringResource(R.string.island_ev_dark), null, GesturePrefs.ISLAND_EV_DARK)
         BluetoothSwitch(status.bluetooth)
+        PrefSwitch(stringResource(R.string.island_ev_usb), stringResource(R.string.island_ev_usb_sub), GesturePrefs.ISLAND_EV_USB)
         PrefSwitch(stringResource(R.string.island_ev_actions), stringResource(R.string.island_ev_actions_sub), GesturePrefs.ISLAND_ACTIONS)
     }
     Section(stringResource(R.string.island_behavior)) {

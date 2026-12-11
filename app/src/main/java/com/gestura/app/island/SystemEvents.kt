@@ -10,6 +10,8 @@ import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.database.ContentObserver
+import android.hardware.usb.UsbDevice
+import android.hardware.usb.UsbManager
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
@@ -32,6 +34,8 @@ import androidx.compose.material.icons.rounded.Keyboard
 import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.ScreenLockRotation
 import androidx.compose.material.icons.rounded.ScreenRotation
+import androidx.compose.material.icons.rounded.Usb
+import androidx.compose.material.icons.rounded.UsbOff
 import androidx.compose.material.icons.rounded.VpnKey
 import androidx.compose.material.icons.rounded.VpnKeyOff
 import androidx.compose.material.icons.rounded.Watch
@@ -43,7 +47,7 @@ import com.gestura.app.R
 
 /**
  * The quieter system moments: airplane mode, Wi-Fi, VPN, auto-rotate, adaptive brightness,
- * dark theme and Bluetooth devices. Same rules as [IslandEvents]: only while the screen is on and
+ * dark theme, Bluetooth and USB devices. Same rules as [IslandEvents]: only while the screen is on and
  * the island is on, and nothing that merely reports the current state when listening starts.
  */
 class SystemEvents(private val context: Context, private val sink: IslandController) {
@@ -54,6 +58,7 @@ class SystemEvents(private val context: Context, private val sink: IslandControl
 
     private val wifi = Edge<Boolean>(QUIET_MS)
     private val vpn = Edge<Boolean>(QUIET_MS)
+    private val computer = Edge<Boolean>(QUIET_MS)
     private val rotate = Edge<Boolean>()
     private val adaptive = Edge<Boolean>()
     // Kept across restarts: the dark theme changes through a configuration change, which restarts events.
@@ -74,6 +79,9 @@ class SystemEvents(private val context: Context, private val sink: IslandControl
                 BluetoothDevice.ACTION_ACL_CONNECTED -> onBluetooth(intent, connected = true)
                 BluetoothDevice.ACTION_ACL_DISCONNECTED -> onBluetooth(intent, connected = false)
                 ACTION_BATTERY_LEVEL -> onBluetoothBattery(intent)
+                ACTION_USB_STATE -> onComputer(intent.getBooleanExtra("connected", false) && intent.getBooleanExtra("configured", false))
+                UsbManager.ACTION_USB_DEVICE_ATTACHED -> onUsbDevice(intent, attached = true)
+                UsbManager.ACTION_USB_DEVICE_DETACHED -> onUsbDevice(intent, attached = false)
             }
         }
     }
@@ -106,6 +114,7 @@ class SystemEvents(private val context: Context, private val sink: IslandControl
         val now = SystemClock.uptimeMillis()
         wifi.start(now)
         vpn.start(now)
+        computer.start(now)
         rotate.start(now)
         adaptive.start(now)
         wifiNets.clear()
@@ -120,6 +129,12 @@ class SystemEvents(private val context: Context, private val sink: IslandControl
             filter.addAction(BluetoothDevice.ACTION_ACL_CONNECTED)
             filter.addAction(BluetoothDevice.ACTION_ACL_DISCONNECTED)
             filter.addAction(ACTION_BATTERY_LEVEL)
+        }
+        if (on(GesturePrefs.ISLAND_EV_USB)) {
+            // USB_STATE is sticky: its first delivery is the current state, which the quiet start skips.
+            filter.addAction(ACTION_USB_STATE)
+            filter.addAction(UsbManager.ACTION_USB_DEVICE_ATTACHED)
+            filter.addAction(UsbManager.ACTION_USB_DEVICE_DETACHED)
         }
         runCatching {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -277,8 +292,38 @@ class SystemEvents(private val context: Context, private val sink: IslandControl
         sink.replaceIfShowing(deviceAlert(d, true, level))
     }
 
+    private fun usbAlert(name: String, attached: Boolean) = IslandAlert(
+        "usb",
+        IslandContent(
+            if (attached) Icons.Rounded.Usb else Icons.Rounded.UsbOff,
+            name,
+            context.getString(if (attached) R.string.island_connected else R.string.island_disconnected),
+        ),
+        2500,
+    )
+
+    /** A computer took the phone as a USB device (data, not just a charger). */
+    private fun onComputer(connected: Boolean) {
+        val changed = computer.update(connected, SystemClock.uptimeMillis()) ?: return
+        sink.post(usbAlert(context.getString(R.string.island_usb_computer), changed))
+    }
+
+    /** A keyboard, drive, DAC or similar plugged into the phone. */
+    private fun onUsbDevice(intent: Intent, attached: Boolean) {
+        val d: UsbDevice? = if (Build.VERSION.SDK_INT >= 33) {
+            intent.getParcelableExtra(UsbManager.EXTRA_DEVICE, UsbDevice::class.java)
+        } else {
+            @Suppress("DEPRECATION") intent.getParcelableExtra(UsbManager.EXTRA_DEVICE)
+        }
+        val name = usbName(runCatching { d?.productName }.getOrNull(), runCatching { d?.manufacturerName }.getOrNull())
+            ?: context.getString(R.string.island_usb_device)
+        sink.post(usbAlert(name, attached))
+    }
+
     companion object {
         private const val QUIET_MS = 1500L
+        // Hidden UsbManager.ACTION_USB_STATE; sticky, sent by the system.
+        private const val ACTION_USB_STATE = "android.hardware.usb.action.USB_STATE"
         // Public broadcast with a hidden constant; sent with BLUETOOTH_CONNECT.
         private const val ACTION_BATTERY_LEVEL = "android.bluetooth.device.action.BATTERY_LEVEL_CHANGED"
         private const val EXTRA_BATTERY_LEVEL = "android.bluetooth.device.extra.BATTERY_LEVEL"

@@ -49,4 +49,11 @@ class IslandMathTest {
         assertEquals("12:05", formatClock(725_000))
         assertEquals("1:00:01", formatClock(3_601_000))
     }
+
+    @Test
+    fun usbNamePrefersProductThenMaker() {
+        assertEquals("USB Keyboard", usbName(" USB Keyboard ", "Logi"))
+        assertEquals("Logi", usbName("  ", "Logi"))
+        assertEquals(null, usbName(null, null))
+    }
 }

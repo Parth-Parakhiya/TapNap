@@ -50,4 +50,8 @@
     <string name="island_ev_bluetooth">ब्लूटूथ डिवाइस</string>
     <string name="island_ev_bluetooth_sub">नाम और बैटरी; आस-पास के डिवाइस की अनुमति मांगता है</string>
     <string name="island_minutes_short">%1$d मिनट</string>
+    <string name="island_ev_usb">USB</string>
+    <string name="island_ev_usb_sub">कंप्यूटर और USB डिवाइस लगाए या निकाले जाने पर</string>
+    <string name="island_usb_computer">कंप्यूटर</string>
+    <string name="island_usb_device">USB डिवाइस</string>
 </resources>

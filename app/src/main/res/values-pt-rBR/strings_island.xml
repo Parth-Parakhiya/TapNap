@@ -50,4 +50,8 @@
     <string name="island_ev_bluetooth">Dispositivos Bluetooth</string>
     <string name="island_ev_bluetooth_sub">Nome e bateria; pede a permissão de dispositivos por perto</string>
     <string name="island_minutes_short">%1$d min</string>
+    <string name="island_ev_usb">USB</string>
+    <string name="island_ev_usb_sub">Computadores e dispositivos USB conectados ou desconectados</string>
+    <string name="island_usb_computer">Computador</string>
+    <string name="island_usb_device">Dispositivo USB</string>
 </resources>

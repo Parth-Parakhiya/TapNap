@@ -120,6 +120,8 @@ object GesturePrefs {
     const val ISLAND_EV_BRIGHTNESS = "island_ev_brightness"
     /** Off by default: needs the Nearby devices permission. */
     const val ISLAND_EV_BLUETOOTH = "island_ev_bluetooth"
+    /** Off by default: phones that charge from a laptop would announce it every time. */
+    const val ISLAND_EV_USB = "island_ev_usb"
     // Live activities read from notifications and media sessions (need notification access).
     const val ISLAND_LIVE_MEDIA = "island_live_media"
     const val ISLAND_LIVE_CALLS = "island_live_calls"
