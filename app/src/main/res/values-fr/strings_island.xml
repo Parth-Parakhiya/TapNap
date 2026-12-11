@@ -54,4 +54,7 @@
     <string name="island_ev_usb_sub">Ordinateurs et appareils USB branchés ou débranchés</string>
     <string name="island_usb_computer">Ordinateur</string>
     <string name="island_usb_device">Appareil USB</string>
+    <string name="island_volume_level">Volume %1$d %%</string>
+    <string name="island_volume">Volume dans l\'île</string>
+    <string name="island_volume_sub">Les boutons de volume règlent le volume des médias et l\'île affiche un niveau à faire glisser. Les appels, la sonnerie et les applis photo gardent le panneau d\'Android.</string>
 </resources>

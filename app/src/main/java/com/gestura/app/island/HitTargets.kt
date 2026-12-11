@@ -14,7 +14,8 @@ class HitTargets {
 
     class Button(override val id: String, override val box: Box, val run: () -> Unit) : Target
 
-    class Seek(override val id: String, override val box: Box, val onSeek: (Float) -> Unit) : Target
+    /** [live]: [onSeek] runs while dragging too, not only when the finger lifts. */
+    class Seek(override val id: String, override val box: Box, val live: Boolean = false, val onSeek: (Float) -> Unit) : Target
 
     private val targets = LinkedHashMap<String, Target>()
 

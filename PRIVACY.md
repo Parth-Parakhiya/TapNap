@@ -31,6 +31,8 @@ Gestura uses Android's Accessibility Service API. This is the only way Android l
 
 **Only if you turn on "Bluetooth devices"** in the island's settings (and allow Android's Nearby devices permission), Gestura shows a Bluetooth device's name and battery level when it connects or disconnects. It doesn't scan for devices.
 
+**Only if you turn on "USB"** in the island's settings, Gestura shows when the phone is connected to a computer and the product name of a USB device (a keyboard, a drive) you plug in. It doesn't open or read the device.
+
 **Only if you turn on "Show recent apps" in the shortcuts panel's settings** (it's off until you do), Gestura also remembers the names (package names) of the last 12 apps you opened, so the panel can show them. This list is kept only on your phone, in Gestura's private storage. It is not included in Android backups, is never sent anywhere, and is deleted when you turn the setting off or uninstall Gestura.
 
 Apart from that list, the name of the app in front is used only at that moment, on your phone. It is never logged, stored or sent anywhere.
@@ -42,6 +44,7 @@ Every extra gesture is off until you turn it on in **Gestures**. Depending on wh
 - reads the motion sensors (accelerometer and gyroscope) to recognise chop, twist, back tap, shake, flip and put-away;
 - reads the proximity sensor (near the earpiece) to recognise a hand wave, to notice the phone is in a pocket, and for pocket protection;
 - watches the volume keys while "Hold a volume key" is on, to tell a hold from a press. A short press is passed straight back to Android as a normal volume change. Gestura never sees other keys: Android only gives it key events while this setting is on, and it ignores every key except volume up and volume down;
+- with "Volume in the island" on, changes media volume itself when you press a volume key and shows the level in the island, using the same volume key events. During calls, while ringing and in camera apps, the keys are left to Android;
 - checks whether music or video is playing, to listen for hand waves only then (if you keep that setting on);
 - changes Do Not Disturb, ringer mode, silent mode, screen brightness, auto-brightness or auto-rotate, only when you choose those actions and grant Android's matching permission;
 - mutes or unmutes media volume, and keeps the screen on with "Stay awake" until you turn it off or the screen goes off, only when you choose those actions;

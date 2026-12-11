@@ -67,6 +67,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Path
@@ -104,6 +105,7 @@ internal val EXPANDED_BODY = MAX_CARD_BODY_DP.dp
 private val ICON_BOX = 24.dp
 private val INNER_GAP = 8.dp
 private val BARS_WIDTH = 22.dp
+private val LEVEL_WIDTH = 104.dp
 
 /** Material 3 Expressive-like spatial spring for size, position and corners. */
 private val spatial = spring<Int>(dampingRatio = 0.8f, stiffness = 380f)
@@ -133,6 +135,8 @@ private sealed interface Trailing {
     data class Words(val text: String, val accent: Boolean) : Trailing
     data class Ticking(val base: Long, val countDown: Boolean) : Trailing
     data class Bars(val playing: Boolean) : Trailing
+    /** A level bar the finger can drag (volume). */
+    data class Level(val fraction: Float, val set: (Float) -> Unit) : Trailing
 }
 
 /** Leading side: the picture or icon, plus a title for plain alerts with a detail. */
@@ -147,6 +151,7 @@ private fun compactOf(c: IslandContent, activity: Boolean): Compact = when (val 
     is LiveDetail.Progress ->
         Compact(null, Trailing.Words(l.fraction?.let { "${(it * 100).roundToInt()}%" } ?: c.text, true))
     is LiveDetail.Charging -> Compact(null, Trailing.Words(c.text, true))
+    is LiveDetail.Volume -> Compact(null, Trailing.Level(l.fraction, l.set))
     null -> when {
         activity -> Compact(null, Trailing.Words(c.text, false))
         c.detail != null -> Compact(c.text, Trailing.Words(c.detail, c.image == null))
@@ -209,6 +214,7 @@ internal fun IslandUi(view: IslandState.View, geo: IslandGeometry, input: Island
                         style.merge(Tabular),
                     ) + 2.dp.px()
                     is Trailing.Bars -> BARS_WIDTH.px()
+                    is Trailing.Level -> LEVEL_WIDTH.px()
                 }
                 val trailW = max(geo.slot, INNER_GAP.px() + trailContent + pad)
                 width = (leadW + gap + trailW).coerceAtMost(geo.maxWidth)
@@ -269,6 +275,7 @@ internal fun IslandUi(view: IslandState.View, geo: IslandGeometry, input: Island
                         is Mode.Compact -> CompactContent(
                             m.content, compactOf(m.content, m.activity),
                             with(density) { pad.toDp() }, with(density) { (leadW + gap).toDp() },
+                            m.key, input,
                         )
                         is Mode.Expanded -> ExpandedContent(m.content, m.key, with(density) { h.toDp() }, input)
                     }
@@ -415,7 +422,7 @@ private fun DrawBars(levels: List<Float>, color: Color, modifier: Modifier) {
 }
 
 @Composable
-private fun CompactContent(c: IslandContent, spec: Compact, pad: Dp, trailingStart: Dp) {
+private fun CompactContent(c: IslandContent, spec: Compact, pad: Dp, trailingStart: Dp, key: String, input: IslandInput) {
     val style = MaterialTheme.typography.labelLarge
     val scheme = MaterialTheme.colorScheme
     val accent = c.readableAccent(scheme.primary)
@@ -443,7 +450,30 @@ private fun CompactContent(c: IslandContent, spec: Compact, pad: Dp, trailingSta
             )
             is Trailing.Ticking -> TickingText(t.base, t.countDown, style, accent, end)
             is Trailing.Bars -> Bars(t.playing, accent, end.size(BARS_WIDTH, 14.dp))
+            is Trailing.Level -> LevelBar(t, "$key:level", accent, input, end.size(LEVEL_WIDTH, 24.dp))
         }
+    }
+}
+
+/** A thick rounded level, filled from the left; dragging it moves the level as the finger goes. */
+@Composable
+private fun LevelBar(t: Trailing.Level, id: String, color: Color, input: IslandInput, modifier: Modifier) {
+    val set by rememberUpdatedState(t.set)
+    DisposableEffect(id) { onDispose { input.targets.remove(id) } }
+    val dragging = input.seeking?.takeIf { it.first == id }?.second
+    val shown by animateFloatAsState(dragging ?: t.fraction, spring(stiffness = 1500f), label = "level")
+    val track = Color.White.copy(alpha = 0.22f)
+    Canvas(
+        modifier.onGloballyPositioned { coords ->
+            input.targets.set(HitTargets.Seek(id, coords.box(), live = true) { f -> set(f) })
+        },
+    ) {
+        val bh = 8.dp.toPx()
+        val top = (size.height - bh) / 2
+        val r = androidx.compose.ui.geometry.CornerRadius(bh / 2)
+        drawRoundRect(track, topLeft = Offset(0f, top), size = androidx.compose.ui.geometry.Size(size.width, bh), cornerRadius = r)
+        val w = (size.width * shown).coerceAtLeast(if (shown > 0f) bh else 0f)
+        if (w > 0f) drawRoundRect(color, topLeft = Offset(0f, top), size = androidx.compose.ui.geometry.Size(w, bh), cornerRadius = r)
     }
 }
 

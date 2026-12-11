@@ -178,6 +178,21 @@ if rooted; then
   [[ $(glog | grep -c "action ") = 0 ]] && r=ok || r=no
   result "volume down with no hold action is left alone" $r "$(glog | grep action | tail -1)"
   off volume_on
+  # Volume in the island: the first press already changes media volume (no Android panel to
+  # bring up first), the island shows the level, and holding the key keeps stepping.
+  on island_on; on island_volume; home; sleep 1
+  A shell cmd media_session volume --stream 3 --set 3 >/dev/null 2>&1; sleep 4
+  # The level only stays up briefly, so look for it in the same shell call as the press.
+  V0=$(vol)
+  T=$(A shell "sendevent $DEV 1 115 1; sendevent $DEV 0 0 0; sleep 0.08; sendevent $DEV 1 115 0; sendevent $DEV 0 0 0; sleep 0.5; dumpsys input" |
+    grep "GesturaIslandTouch" | grep -oE "frame=\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]" | head -1)
+  sleep 1.5; V1=$(vol)
+  [[ -n "$V0" && "$V1" = $((V0 + 1)) && -n "$T" ]] && r=ok || r=no
+  result "volume in the island: one press, one step, level shown" $r "$V0 -> $V1, touch '$T'"
+  key 115 1.0; V2=$(vol)
+  [[ -n "$V2" && "$V2" -ge $((V1 + 3)) ]] && r=ok || r=no
+  result "volume in the island: holding the key ramps" $r "$V1 -> $V2"
+  off island_volume; off island_on
 else
   echo "SKIP  volume key checks   [no root on this device]"
 fi

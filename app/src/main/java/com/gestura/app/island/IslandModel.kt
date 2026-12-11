@@ -37,6 +37,9 @@ sealed interface LiveDetail {
 
     data class Charging(val level: Int, val watts: Double?, val volts: Double?, val celsius: Double?, val fullIn: String?) :
         LiveDetail
+
+    /** Media volume, 0..1; [set] moves it while the level bar is dragged. */
+    data class Volume(val fraction: Float, val set: (Float) -> Unit) : LiveDetail
 }
 
 /**

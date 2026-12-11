@@ -54,4 +54,7 @@
     <string name="island_ev_usb_sub">Ordenadores y dispositivos USB conectados o desconectados</string>
     <string name="island_usb_computer">Ordenador</string>
     <string name="island_usb_device">Dispositivo USB</string>
+    <string name="island_volume_level">Volumen %1$d %%</string>
+    <string name="island_volume">Volumen en la isla</string>
+    <string name="island_volume_sub">Los botones de volumen cambian el volumen multimedia y la isla muestra un nivel que puedes arrastrar. Las llamadas, el timbre y las apps de cámara mantienen el panel de Android.</string>
 </resources>

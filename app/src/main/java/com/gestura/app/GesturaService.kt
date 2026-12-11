@@ -188,7 +188,13 @@ class GesturaService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         edgeBubble = EdgeBubble(this)
         bubble = FloatingButton(this, this)
         motion = MotionHub(this, ::onMotion)
-        volume = VolumeKeys(this, ::volumeKeysApply) { slot -> runGesture(GesturePrefs.action(this, slot)) }
+        volume = VolumeKeys(
+            this,
+            ::volumeKeysApply,
+            onHold = { slot -> runGesture(GesturePrefs.action(this, slot)) },
+            islandReady = { island?.volumeReady() == true },
+            showInIsland = { island?.showVolume() },
+        )
 
         Prefs.of(this).registerOnSharedPreferenceChangeListener(this)
         val filter = IntentFilter().apply {

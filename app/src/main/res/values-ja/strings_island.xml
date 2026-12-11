@@ -54,4 +54,7 @@
     <string name="island_ev_usb_sub">パソコンや USB デバイスの接続と取り外し</string>
     <string name="island_usb_computer">パソコン</string>
     <string name="island_usb_device">USB デバイス</string>
+    <string name="island_volume_level">音量 %1$d%%</string>
+    <string name="island_volume">アイランドで音量を表示</string>
+    <string name="island_volume_sub">音量ボタンでメディアの音量を変え、アイランドにドラッグできるレベルを表示します。通話、着信、カメラアプリでは Android のパネルのままです。</string>
 </resources>

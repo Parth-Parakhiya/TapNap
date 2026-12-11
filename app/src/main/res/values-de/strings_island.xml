@@ -54,4 +54,7 @@
     <string name="island_ev_usb_sub">Computer und USB-Geräte ein- oder ausgesteckt</string>
     <string name="island_usb_computer">Computer</string>
     <string name="island_usb_device">USB-Gerät</string>
+    <string name="island_volume_level">Lautstärke %1$d %%</string>
+    <string name="island_volume">Lautstärke auf der Insel</string>
+    <string name="island_volume_sub">Lautstärketasten ändern die Medienlautstärke und die Insel zeigt einen Regler zum Ziehen. Anrufe, Klingeln und Kamera-Apps behalten das Android-Feld.</string>
 </resources>

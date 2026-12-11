@@ -4,6 +4,7 @@ import android.content.Intent
 import android.graphics.Rect
 import android.graphics.RectF
 import android.hardware.display.DisplayManager
+import android.media.AudioManager
 import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
@@ -11,8 +12,16 @@ import android.os.SystemClock
 import android.view.Display
 import android.view.WindowInsets
 import android.view.WindowManager
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.VolumeDown
+import androidx.compose.material.icons.automirrored.rounded.VolumeOff
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import com.gestura.app.GesturaService
 import com.gestura.app.GesturePrefs
+import com.gestura.app.R
+import com.gestura.app.volumeFraction
+import com.gestura.app.volumeIndex
+import kotlin.math.roundToInt
 
 /** Offers a HUD message to the island; true means the island took it and the HUD stays quiet. */
 fun routeHud(sink: ((IslandAlert) -> Boolean)?, alert: IslandAlert): Boolean = sink?.invoke(alert) ?: false
@@ -170,6 +179,45 @@ class IslandController(private val service: GesturaService) {
     /** The HUD's routing hook: a sink while the island takes Gestura's own messages. */
     fun hudSink(): ((IslandAlert) -> Boolean)? = if (acceptsHud()) { a -> post(a); true } else null
 
+    /** Can the island show the volume level right now (instead of Android's panel)? */
+    fun volumeReady(): Boolean =
+        GesturePrefs.on(service, GesturePrefs.ISLAND_VOLUME) && on() && screenOn && allowed && geo.visible && overlay.isShown &&
+            // An open card would hold the level back until it closes: Android's panel shows it then.
+            !state.view.expanded
+
+    /** Shows media volume as a level the user can drag. */
+    fun showVolume() {
+        val audio = service.getSystemService(AudioManager::class.java)
+        val stream = AudioManager.STREAM_MUSIC
+        val min = runCatching { audio.getStreamMinVolume(stream) }.getOrDefault(0)
+        val max = runCatching { audio.getStreamMaxVolume(stream) }.getOrDefault(15)
+        val index = runCatching { audio.getStreamVolume(stream) }.getOrDefault(min)
+        val fraction = volumeFraction(index, min, max)
+        val icon = when {
+            index <= min -> Icons.AutoMirrored.Rounded.VolumeOff
+            fraction < 0.5f -> Icons.AutoMirrored.Rounded.VolumeDown
+            else -> Icons.AutoMirrored.Rounded.VolumeUp
+        }
+        val set: (Float) -> Unit = { f ->
+            val next = volumeIndex(f, min, max)
+            if (next != runCatching { audio.getStreamVolume(stream) }.getOrNull()) {
+                runCatching { audio.setStreamVolume(stream, next, 0) }
+            }
+            showVolume()
+        }
+        post(
+            IslandAlert(
+                "volume",
+                IslandContent(
+                    icon,
+                    service.getString(R.string.island_volume_level, (fraction * 100).roundToInt()),
+                    live = LiveDetail.Volume(fraction, set),
+                ),
+                VOLUME_MS,
+            ),
+        )
+    }
+
     /** After a settings or configuration change: size, fit, timeout, rotation. */
     fun refreshSettings() {
         state.expandTimeoutMs = collapseMs()
@@ -292,6 +340,8 @@ class IslandController(private val service: GesturaService) {
     }
 
     companion object {
+        private const val VOLUME_MS = 1800L
+
         /** The live controller, for debug hooks; null while the service isn't running. */
         @Volatile
         var current: IslandController? = null

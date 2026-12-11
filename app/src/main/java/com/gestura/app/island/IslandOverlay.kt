@@ -260,7 +260,11 @@ class IslandOverlay(
                 MotionEvent.ACTION_MOVE -> when (t) {
                     is HitTargets.Button ->
                         if (hypot(event.rawX - downX, event.rawY - downY) > slop) input.pressed = null
-                    is HitTargets.Seek -> input.seeking = t.id to seekFraction(event.rawX, t.box)
+                    is HitTargets.Seek -> {
+                        val f = seekFraction(event.rawX, t.box)
+                        input.seeking = t.id to f
+                        if (t.live) t.onSeek(f)
+                    }
                 }
                 MotionEvent.ACTION_UP -> {
                     when (t) {

@@ -54,4 +54,7 @@
     <string name="island_ev_usb_sub">कंप्यूटर और USB डिवाइस लगाए या निकाले जाने पर</string>
     <string name="island_usb_computer">कंप्यूटर</string>
     <string name="island_usb_device">USB डिवाइस</string>
+    <string name="island_volume_level">वॉल्यूम %1$d%%</string>
+    <string name="island_volume">आइलैंड में वॉल्यूम</string>
+    <string name="island_volume_sub">वॉल्यूम बटन मीडिया वॉल्यूम बदलते हैं और आइलैंड एक लेवल दिखाता है जिसे आप खींच सकते हैं। कॉल, रिंग और कैमरा ऐप्स में Android का पैनल ही रहता है।</string>
 </resources>
