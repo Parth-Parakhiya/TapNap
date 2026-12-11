@@ -361,7 +361,10 @@ ibr --ez island_media false; home; sleep 6
 
 pref island_peek_all --ez value true
 TAG=peek$RANDOM   # a new key each run: an unchanged repost rightly doesn't peek again
-PO=$(A shell "cmd notification post -S bigtext -t Sam $TAG 'On my way'" | tail -1); sleep 1
+# Post as the shell user: with adb running as root (for the volume key checks) Android rejects
+# the post ("NameNotFoundException: root") yet the command still prints the notification.
+AS=""; rooted && AS="su 2000 "
+PO=$(A shell "${AS}cmd notification post -S bigtext -t Sam $TAG 'On my way'" | tail -1); sleep 1
 P=$(A shell dumpsys notification --noredact | grep -c "$TAG")
 [[ -n "$(itouch)" && "$P" -gt 0 ]] && r=ok || r=no
 result "a new notification peeks out of the island" $r "touch '$(itouch)', posted $P, $PO"
