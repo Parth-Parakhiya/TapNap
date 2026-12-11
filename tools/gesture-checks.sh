@@ -310,12 +310,63 @@ Z=$(A shell settings get global zen_mode | tr -d '\r')
 [[ "$Z" != 0 && -z "$(itouch)" ]] && r=ok || r=no
 result "Do Not Disturb from a gesture shows one island alert" $r "zen $Z, touch '$(itouch)'"
 A shell cmd notification set_dnd off; pref chop_action
+
+# Stage 2: live activities and peeks, through notification access.
+DP=$(A shell wm density | grep -oE "[0-9]+" | tail -1); dp() { echo $(( $1 * DP / 160 )); }
+A shell pm grant com.gestura.app android.permission.POST_NOTIFICATIONS
+A shell cmd notification allow_listener com.gestura.app/com.gestura.app.island.IslandListener; sleep 2
+home; ibr --ez island_timer true; sleep 1
+[ -n "$(itouch)" ] && r=ok || r=no
+result "a running timer shows in the island" $r "touch '$(itouch)'"
+ibr --ez island_timer false; sleep 1
+[ -z "$(itouch)" ] && r=ok || r=no
+result "the timer leaves when its notification goes" $r "touch '$(itouch)'"
+
+ibr --ez island_media true; sleep 1.5
+read -r IL IT IR IB < <(itouch)
+if [ -z "${IL:-}" ]; then
+  result "playing music shows in the island" no "no touch window"
+else
+  result "playing music shows in the island" ok ""
+  A shell logcat -c
+  IX=$(((IL + IR) / 2)); IY=$(((IT + IB) / 2))
+  A shell input swipe $IX $IY $IX $IY 700; sleep 1
+  read -r EL ET ER EB < <(itouch)
+  [[ -n "${EB:-}" && $((EB - ET)) -gt $(dp 170) ]] && r=ok || r=no
+  result "holding music opens the player card" $r "${EL:-?},${ET:-?},${ER:-?},${EB:-?}"
+  A shell input tap $(((EL + ER) / 2)) $((EB - $(dp 43))); sleep 0.8
+  A shell input tap $((EL + (ER - EL) * 2 / 3)) $((ET + $(dp 120))); sleep 0.8
+  L=$(A shell logcat -d -s Gestura:D | grep "debug media")
+  echo "$L" | grep -q paused && r=ok || r=no
+  result "the card's pause button pauses the music" $r "$L"
+  echo "$L" | grep -q seek && r=ok || r=no
+  result "tapping the seek bar seeks" $r "$L"
+fi
+ibr --ez island_media false; home; sleep 6
+
+pref island_peek_all --ez value true
+TAG=peek$RANDOM   # a new key each run: an unchanged repost rightly doesn't peek again
+PO=$(A shell "cmd notification post -S bigtext -t Sam $TAG 'On my way'" | tail -1); sleep 1
+P=$(A shell dumpsys notification --noredact | grep -c "$TAG")
+[[ -n "$(itouch)" && "$P" -gt 0 ]] && r=ok || r=no
+result "a new notification peeks out of the island" $r "touch '$(itouch)', posted $P, $PO"
+read -r IL IT IR IB < <(itouch)
+A shell input tap $(((IL + IR) / 2)) $(((IT + IB) / 2)); sleep 1
+read -r EL ET ER EB < <(itouch)
+[[ -n "${EB:-}" && $((EB - ET)) -gt $(((IB - IT) * 2)) ]] && r=ok || r=no
+result "tapping a peek opens it" $r "${EL:-?},${ET:-?},${ER:-?},${EB:-?}"
+A shell input swipe $((EL + 40)) $(((ET + EB) / 2)) $((ER - 40)) $(((ET + EB) / 2)) 150; sleep 1.5
+P=$(A shell dumpsys notification --noredact | grep -c "$TAG")
+[[ -z "$(itouch)" && "$P" = 0 ]] && r=ok || r=no
+result "swiping a peek away clears the notification" $r "touch '$(itouch)', still posted $P"
+pref island_peek_all
+A shell cmd notification disallow_listener com.gestura.app/com.gestura.app.island.IslandListener
 off island_on
 A shell cmd overlay disable com.android.internal.display.cutout.emulation.emu01; sleep 2
 A shell dumpsys battery reset
 
 # Put back what these checks changed, so later runs start from defaults.
-for k in pocket_guard edge_on edge_left_on edge_right_on edge_right_position edge_right_length_dp   bubble_on brightness_slide_on volume_on flip_on put_away_on wave_on motion_lock_screen island_on; do pref $k; done
+for k in pocket_guard edge_on edge_left_on edge_right_on edge_right_position edge_right_length_dp   bubble_on brightness_slide_on volume_on flip_on put_away_on wave_on motion_lock_screen island_on island_peek_all; do pref $k; done
 A shell settings put global zen_mode 0
 
 C=$(A logcat -d -b crash | grep -c "com.gestura.app")

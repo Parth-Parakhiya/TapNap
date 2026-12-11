@@ -1,13 +1,17 @@
 package com.gestura.app
 
+import android.Manifest
 import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
 import android.hardware.Sensor
 import android.hardware.SensorManager
 import android.os.Build
+import android.provider.Settings
 import android.view.WindowManager
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -24,6 +28,8 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
@@ -40,6 +46,8 @@ import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.KeyboardArrowUp
 import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilledTonalIconButton
@@ -71,6 +79,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -91,9 +100,12 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextAlign
 import com.gestura.app.island.IslandFitPreview
+import com.gestura.app.island.IslandListener
 import com.gestura.app.island.IslandSize
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
 
 // ---- reading settings live -------------------------------------------------------------
@@ -879,6 +891,48 @@ private fun IslandOptions(status: AppStatus) {
     val on = prefOn(GesturePrefs.ISLAND_ON)
     val running = status.serviceOn && !status.serviceStopped
     var fitting by remember { mutableStateOf(false) }
+    val access = status.islandListener
+    Section(stringResource(R.string.island_live)) {
+        if (!access) {
+            NoticeCard(
+                icon = Icons.Filled.Info,
+                title = stringResource(R.string.island_access_title),
+                body = stringResource(R.string.island_access_body),
+            ) {
+                FilledTonalButton(onClick = {
+                    val component = IslandListener.component(context)
+                    val detail = Intent(Settings.ACTION_NOTIFICATION_LISTENER_DETAIL_SETTINGS)
+                        .putExtra(Settings.EXTRA_NOTIFICATION_LISTENER_COMPONENT_NAME, component.flattenToString())
+                    runCatching { context.startActivity(detail) }
+                        .onFailure { runCatching { context.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) } }
+                }) { Text(stringResource(R.string.g_permission_button)) }
+            }
+        }
+        PrefSwitch(stringResource(R.string.island_live_media), stringResource(R.string.island_live_media_sub), GesturePrefs.ISLAND_LIVE_MEDIA, enabled = access)
+        PrefSwitch(stringResource(R.string.island_live_calls), null, GesturePrefs.ISLAND_LIVE_CALLS, enabled = access)
+        PrefSwitch(stringResource(R.string.island_live_timers), null, GesturePrefs.ISLAND_LIVE_TIMERS, enabled = access)
+        PrefSwitch(stringResource(R.string.island_live_nav), null, GesturePrefs.ISLAND_LIVE_NAV, enabled = access)
+        PrefSwitch(stringResource(R.string.island_live_updates), stringResource(R.string.island_live_updates_sub), GesturePrefs.ISLAND_LIVE_UPDATES, enabled = access)
+        val timeout = prefInt(GesturePrefs.ISLAND_MEDIA_TIMEOUT_S)
+        OptionsRow(
+            stringResource(R.string.island_media_timeout),
+            listOf(15, 30, 60, 300).map { it to if (it < 60) stringResource(R.string.g_seconds, it.toString()) else minutesText(it / 60) },
+            timeout,
+        ) { context.put(GesturePrefs.ISLAND_MEDIA_TIMEOUT_S, it) }
+        PrefSwitch(stringResource(R.string.island_keep_charging), stringResource(R.string.island_keep_charging_sub), GesturePrefs.ISLAND_KEEP_CHARGING)
+    }
+    Section(stringResource(R.string.island_peeks_title)) {
+        val peeks = prefOn(GesturePrefs.ISLAND_PEEKS)
+        PrefSwitch(stringResource(R.string.island_peeks), stringResource(R.string.island_peeks_sub), GesturePrefs.ISLAND_PEEKS, enabled = access)
+        PrefSwitch(stringResource(R.string.island_peek_all), stringResource(R.string.island_peek_all_sub), GesturePrefs.ISLAND_PEEK_ALL, enabled = access && peeks)
+        var picking by remember { mutableStateOf(false) }
+        val excluded = rememberPref(GesturePrefs.ISLAND_PEEK_EXCLUDED) { GesturePrefs.islandPeekExcluded(it) }
+        PickerRow(
+            title = stringResource(R.string.island_peek_apps),
+            value = if (excluded.isEmpty()) stringResource(R.string.island_none) else excluded.size.toString(),
+        ) { if (access && peeks) picking = true }
+        if (picking) PeekAppsDialog(excluded) { picking = false }
+    }
     Section(stringResource(R.string.island_alerts)) {
         PrefSwitch(stringResource(R.string.island_charging), null, GesturePrefs.ISLAND_EV_CHARGING)
         PrefSwitch(stringResource(R.string.island_battery_low), null, GesturePrefs.ISLAND_EV_BATTERY)
@@ -887,6 +941,13 @@ private fun IslandOptions(status: AppStatus) {
         PrefSwitch(stringResource(R.string.island_ev_dnd), null, GesturePrefs.ISLAND_EV_DND)
         PrefSwitch(stringResource(R.string.island_ev_torch), null, GesturePrefs.ISLAND_EV_TORCH)
         PrefSwitch(stringResource(R.string.island_ev_unlock), stringResource(R.string.island_ev_unlock_sub), GesturePrefs.ISLAND_EV_UNLOCK)
+        PrefSwitch(stringResource(R.string.island_ev_airplane), null, GesturePrefs.ISLAND_EV_AIRPLANE)
+        PrefSwitch(stringResource(R.string.island_ev_wifi), null, GesturePrefs.ISLAND_EV_WIFI)
+        PrefSwitch(stringResource(R.string.island_ev_vpn), null, GesturePrefs.ISLAND_EV_VPN)
+        PrefSwitch(stringResource(R.string.island_ev_rotate), null, GesturePrefs.ISLAND_EV_ROTATE)
+        PrefSwitch(stringResource(R.string.island_ev_brightness), null, GesturePrefs.ISLAND_EV_BRIGHTNESS)
+        PrefSwitch(stringResource(R.string.island_ev_dark), null, GesturePrefs.ISLAND_EV_DARK)
+        BluetoothSwitch(status.bluetooth)
         PrefSwitch(stringResource(R.string.island_ev_actions), stringResource(R.string.island_ev_actions_sub), GesturePrefs.ISLAND_ACTIONS)
     }
     Section(stringResource(R.string.island_behavior)) {
@@ -928,9 +989,82 @@ private fun IslandOptions(status: AppStatus) {
             enabled = on && running,
             onClick = { GesturaService.instance?.islandTest() },
         )
-        NoteText(stringResource(R.string.island_coming))
     }
     if (fitting) IslandFitSheet { fitting = false }
+}
+
+@Composable
+private fun minutesText(m: Int): String = stringResource(R.string.island_minutes_short, m)
+
+/** Turning Bluetooth devices on asks for Nearby devices first; without it the switch stays off. */
+@Composable
+private fun BluetoothSwitch(granted: Boolean) {
+    val context = LocalContext.current
+    val on = prefOn(GesturePrefs.ISLAND_EV_BLUETOOTH)
+    val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
+        if (ok) context.put(GesturePrefs.ISLAND_EV_BLUETOOTH, true)
+    }
+    ListItem(
+        content = { Text(stringResource(R.string.island_ev_bluetooth)) },
+        supportingContent = { Text(stringResource(R.string.island_ev_bluetooth_sub)) },
+        trailingContent = { Switch(checked = on && granted, onCheckedChange = null) },
+        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
+        modifier = Modifier.toggleable(value = on && granted, role = Role.Switch) { want ->
+            when {
+                !want -> context.put(GesturePrefs.ISLAND_EV_BLUETOOTH, false)
+                granted -> context.put(GesturePrefs.ISLAND_EV_BLUETOOTH, true)
+                else -> ask.launch(Manifest.permission.BLUETOOTH_CONNECT)
+            }
+        },
+    )
+}
+
+/** Picks apps whose notifications never peek; lists apps with a launcher icon. */
+@Composable
+private fun PeekAppsDialog(excluded: Set<String>, onDone: () -> Unit) {
+    val context = LocalContext.current
+    val apps by produceState<List<Pair<String, String>>?>(null) {
+        value = withContext(Dispatchers.IO) {
+            val pm = context.packageManager
+            val launcher = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+            pm.queryIntentActivities(launcher, 0)
+                .map { it.activityInfo.packageName to it.loadLabel(pm).toString() }
+                .filter { it.first != context.packageName }
+                .distinctBy { it.first }
+                .sortedBy { it.second.lowercase() }
+        }
+    }
+    AlertDialog(
+        onDismissRequest = onDone,
+        title = { Text(stringResource(R.string.island_peek_apps)) },
+        text = {
+            val list = apps
+            if (list == null) {
+                Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+            } else {
+                LazyColumn(Modifier.heightIn(max = 420.dp)) {
+                    items(list, key = { it.first }) { (pkg, label) ->
+                        val checked = pkg in excluded
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(12.dp))
+                                .toggleable(value = checked, role = Role.Checkbox) { on ->
+                                    GesturePrefs.setIslandPeekExcluded(context, if (on) excluded + pkg else excluded - pkg)
+                                }
+                                .padding(vertical = 6.dp),
+                        ) {
+                            Checkbox(checked = checked, onCheckedChange = null)
+                            Spacer(Modifier.width(12.dp))
+                            Text(label, style = MaterialTheme.typography.bodyLarge, maxLines = 1)
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = onDone) { Text(stringResource(R.string.dialog_close)) } },
+    )
 }
 
 /** Steppers for the island's position and size, with an outline drawn on the real island meanwhile. */

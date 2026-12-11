@@ -25,7 +25,11 @@ Gestura uses Android's Accessibility Service API. This is the only way Android l
 
 **Only if you turn on edge gestures, the floating button or the shortcuts panel**, Gestura also checks which app is in front, for the same reason: to hide them in apps you exclude. It shows its handles, button and panel on top of other apps. If you choose "Open an app" as an action, or add apps to the shortcuts panel, Gestura lists your installed apps so you can pick one.
 
-**Only if you turn on the island** (it's off until you do), Gestura draws a small black shape around the camera at the top of the screen and listens for a few system events so it can show them there: charging and battery level, headphones connecting or disconnecting (with the device's name), ring, vibrate or silent, Do Not Disturb, the flashlight, and unlocking. These are used only at that moment to draw the alert. They are never stored, logged or sent anywhere. The island also checks which app is in front, to hide in fullscreen apps and apps you exclude.
+**Only if you turn on the island** (it's off until you do), Gestura draws a small black shape around the camera at the top of the screen and listens for a few system events so it can show them there: charging and battery level (including charging power, voltage and temperature while the charging card is open), headphones connecting or disconnecting (with the device's name), ring, vibrate or silent, Do Not Disturb, the flashlight, unlocking, airplane mode, Wi-Fi and VPN connecting or dropping (not which network), auto-rotate, adaptive brightness and dark theme. These are used only at that moment to draw the alert. They are never stored, logged or sent anywhere. The island also checks which app is in front, to hide in fullscreen apps and apps you exclude, and so it doesn't show a notification from the app you're already using.
+
+**Only if you also give the island notification access** (Android asks you in its own settings), Gestura reads your notifications and media sessions on the phone to show music (title, artist, album art and playback controls), calls, timers, the stopwatch and recorder, navigation, live progress updates, and short previews of new notifications with their buttons. Notification text and pictures are held in memory only while the island shows them, never written to storage, logged or sent anywhere. Swiping a preview away clears that notification, just as it would in the notification shade. Album-art colours are worked out on the phone.
+
+**Only if you turn on "Bluetooth devices"** in the island's settings (and allow Android's Nearby devices permission), Gestura shows a Bluetooth device's name and battery level when it connects or disconnects. It doesn't scan for devices.
 
 **Only if you turn on "Show recent apps" in the shortcuts panel's settings** (it's off until you do), Gestura also remembers the names (package names) of the last 12 apps you opened, so the panel can show them. This list is kept only on your phone, in Gestura's private storage. It is not included in Android backups, is never sent anywhere, and is deleted when you turn the setting off or uninstall Gestura.
 
@@ -66,11 +70,14 @@ The "Report a problem" button lets you either email the developer (parthparakhiy
 | Accessibility Service | Detect home-screen and lock-screen taps, and lock the screen |
 | Vibrate | Optional haptic tick when an action runs |
 | Notifications | Optional alert if Android turns Gestura's service off |
-| See launchable apps | List your apps in the optional status-bar exclusion picker |
+| See launchable apps | List your apps in the optional exclusion pickers (status bar, island notifications) |
 | Run at startup | Keeps that alert's periodic check scheduled after a reboot |
 | Do Not Disturb access | Only for flip to silence and the Do Not Disturb and Silent actions, after you grant it |
 | Modify system settings | Only for brightness slide and the auto-rotate and auto-brightness actions, after you grant it |
 | View Wi-Fi connections | Only to show whether Wi-Fi is on in the shortcuts panel. It can't change Wi-Fi or see networks you connect to |
+| View network connections | Only for the island's optional Wi-Fi and VPN alerts (connected or not; no network names) |
+| Notification access | Optional, granted in Android settings: the island's music, calls, timers, navigation, live updates and notification previews |
+| Nearby devices | Optional, asked for only when you turn on the island's Bluetooth devices alert: device names and battery |
 | High-rate sensors | Back tap needs the motion sensor read quickly to tell a tap from a bump |
 
 Gestura does not request internet, location, contacts, storage, camera or microphone access. The flashlight action uses Android's torch API, which needs no camera permission. The camera action opens your camera app; Gestura itself never uses the camera.

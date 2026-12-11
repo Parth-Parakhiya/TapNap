@@ -257,8 +257,8 @@
 
     <!-- Island: settings page -->
     <string name="island_title">Isla</string>
-    <string name="island_desc">Avisos en directo alrededor de la cámara</string>
-    <string name="island_how">Una píldora negra sale del orificio de la cámara para mostrar la carga, los auriculares, el modo de sonido y lo que han hecho tus gestos. Tócala para abrir, mantenla pulsada o desliza hacia abajo para ampliarla y desliza hacia arriba para cerrarla.</string>
+    <string name="island_desc">Actividades en vivo alrededor de la cámara</string>
+    <string name="island_how">Una píldora negra sale de la cámara para mostrar música, llamadas, temporizadores, navegación, la carga y notificaciones nuevas. Tócala para abrir, mantenla pulsada o desliza hacia abajo para ampliarla, desliza hacia arriba para ocultarla y desliza una notificación hacia un lado para borrarla.</string>
     <string name="island_alerts">Mostrar en la isla</string>
     <string name="island_ev_ringer">Sonido, vibración y silencio</string>
     <string name="island_ev_dnd">No molestar</string>
@@ -287,5 +287,4 @@
     <string name="island_test_sub">Muestra un aviso de ejemplo en la isla</string>
     <string name="island_test_go">Enviar</string>
     <string name="island_test_alert">Hola desde Gestura</string>
-    <string name="island_coming">La música, las llamadas y las notificaciones llegarán pronto.</string>
 </resources>

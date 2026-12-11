@@ -55,6 +55,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.WavyProgressIndicatorDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -378,19 +379,30 @@ private fun TickingText(base: Long, countDown: Boolean, style: TextStyle, color:
     Text(clockText(base, countDown, now), style = style.merge(Tabular), color = color, maxLines = 1, modifier = modifier)
 }
 
-/** Little level bars that dance while music plays and rest when it pauses. */
+/**
+ * Little level bars that dance while music plays and rest when it pauses. Paused, nothing
+ * animates at all, so a paused song costs no frames.
+ */
 @Composable
 private fun Bars(playing: Boolean, color: Color, modifier: Modifier = Modifier) {
+    if (playing) DancingBars(color, modifier) else DrawBars(List(4) { 0.2f }, color, modifier)
+}
+
+@Composable
+private fun DancingBars(color: Color, modifier: Modifier) {
     val t = rememberInfiniteTransition(label = "bars")
     val phases = listOf(520, 380, 610, 450).mapIndexed { i, ms ->
         t.animateFloat(0.25f, 1f, infiniteRepeatable(tween(ms), RepeatMode.Reverse), label = "bar$i")
     }
-    val rest by animateFloatAsState(if (playing) 1f else 0f, spring(stiffness = 300f), label = "rest")
+    DrawBars(phases.map { it.value }, color, modifier)
+}
+
+@Composable
+private fun DrawBars(levels: List<Float>, color: Color, modifier: Modifier) {
     Canvas(modifier) {
-        val n = phases.size
+        val n = levels.size
         val w = size.width / (n * 2 - 1)
-        phases.forEachIndexed { i, p ->
-            val level = 0.2f + (p.value - 0.2f) * rest
+        levels.forEachIndexed { i, level ->
             val bh = size.height * level
             drawRoundRect(
                 color,
@@ -580,6 +592,8 @@ private fun MediaCard(c: IslandContent, m: LiveDetail.Media, key: String, input:
                 color = accent,
                 trackColor = Color.White.copy(alpha = 0.22f),
                 amplitude = { wave },
+                // A still wave when paused: no frames are drawn for it.
+                waveSpeed = if (m.playing) WavyProgressIndicatorDefaults.LinearDeterminateWavelength else 0.dp,
             )
         }
         Spacer(Modifier.width(10.dp))

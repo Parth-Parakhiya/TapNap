@@ -53,6 +53,9 @@ data class AppStatus(
     /** Special access some gestures and actions need. */
     val dndAccess: Boolean = false,
     val writeSettings: Boolean = false,
+    /** The island's notification access and the Nearby devices permission (both optional). */
+    val islandListener: Boolean = false,
+    val bluetooth: Boolean = false,
 )
 
 class MainActivity : ComponentActivity() {
@@ -302,6 +305,8 @@ class MainActivity : ComponentActivity() {
             touchExploration = getSystemService(AccessibilityManager::class.java).isTouchExplorationEnabled,
             dndAccess = ActionRunner.hasAccess(this, TapAction.Needs.DND_ACCESS),
             writeSettings = ActionRunner.hasAccess(this, TapAction.Needs.WRITE_SETTINGS),
+            islandListener = com.gestura.app.island.IslandListener.granted(this),
+            bluetooth = com.gestura.app.island.SystemEvents.bluetoothGranted(this),
         )
     }
 

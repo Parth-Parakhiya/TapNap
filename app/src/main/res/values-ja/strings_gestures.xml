@@ -255,8 +255,8 @@
 
     <!-- Island: settings page -->
     <string name="island_title">アイランド</string>
-    <string name="island_desc">カメラの周りにライブ通知</string>
-    <string name="island_how">カメラの穴から黒いピルが広がり、充電、ヘッドホン、着信モード、ジェスチャーの結果を表示します。タップで開く、長押しか下にスワイプで展開、上にスワイプで閉じます。</string>
+    <string name="island_desc">カメラの周りにライブ アクティビティ</string>
+    <string name="island_how">カメラから黒いピルが現れ、音楽、通話、タイマー、ナビ、充電、新しい通知を表示します。タップで開き、長押しか下にスワイプで展開、上にスワイプで閉じ、通知を横にスワイプすると消去します。</string>
     <string name="island_alerts">アイランドに表示</string>
     <string name="island_ev_ringer">着信音、バイブ、サイレント</string>
     <string name="island_ev_dnd">サイレント モード</string>
@@ -285,5 +285,4 @@
     <string name="island_test_sub">アイランドにサンプル通知を表示します</string>
     <string name="island_test_go">送信</string>
     <string name="island_test_alert">Gestura からこんにちは</string>
-    <string name="island_coming">音楽、通話、通知は次のアップデートで対応予定です。</string>
 </resources>

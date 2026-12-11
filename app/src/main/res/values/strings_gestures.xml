@@ -289,8 +289,8 @@
 
     <!-- Island: settings page -->
     <string name="island_title">Island</string>
-    <string name="island_desc">Live alerts around the camera</string>
-    <string name="island_how">A black pill grows out of the camera hole to show charging, headphones, ring mode and what your gestures did. Tap it to open, hold or swipe down to expand, and swipe up to dismiss.</string>
+    <string name="island_desc">Live activities around the camera</string>
+    <string name="island_how">A black pill grows out of the camera to show music, calls, timers, navigation, charging and new notifications. Tap it to open, hold or swipe down to expand, swipe up to put it away, and swipe a notification sideways to clear it.</string>
     <string name="island_alerts">Show in the island</string>
     <string name="island_ev_ringer">Ring, vibrate and silent</string>
     <string name="island_ev_dnd">Do Not Disturb</string>
@@ -319,5 +319,4 @@
     <string name="island_test_sub">Shows a sample alert in the island</string>
     <string name="island_test_go">Send</string>
     <string name="island_test_alert">Hello from Gestura</string>
-    <string name="island_coming">Music, calls and notifications are coming next.</string>
 </resources>

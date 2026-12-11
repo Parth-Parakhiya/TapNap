@@ -256,8 +256,8 @@
 
     <!-- Island: settings page -->
     <string name="island_title">Insel</string>
-    <string name="island_desc">Live-Hinweise rund um die Kamera</string>
-    <string name="island_how">Eine schwarze Pille wächst aus dem Kameraloch und zeigt Laden, Kopfhörer, Klingelmodus und was deine Gesten getan haben. Tippen öffnet, Halten oder nach unten Wischen vergrößert, nach oben Wischen schließt.</string>
+    <string name="island_desc">Live-Aktivitäten rund um die Kamera</string>
+    <string name="island_how">Eine schwarze Pille wächst aus der Kamera und zeigt Musik, Anrufe, Timer, Navigation, Laden und neue Benachrichtigungen. Tippen zum Öffnen, halten oder nach unten wischen zum Erweitern, nach oben wischen zum Ausblenden und eine Benachrichtigung zur Seite wischen, um sie zu löschen.</string>
     <string name="island_alerts">In der Insel anzeigen</string>
     <string name="island_ev_ringer">Klingeln, Vibration und lautlos</string>
     <string name="island_ev_dnd">Bitte nicht stören</string>
@@ -286,5 +286,4 @@
     <string name="island_test_sub">Zeigt einen Beispiel-Hinweis in der Insel</string>
     <string name="island_test_go">Senden</string>
     <string name="island_test_alert">Hallo von Gestura</string>
-    <string name="island_coming">Musik, Anrufe und Benachrichtigungen folgen als Nächstes.</string>
 </resources>
