@@ -41,13 +41,12 @@ class PrefsTest {
     }
 
     @Test
-    fun islandLiveSourcesAndPeeksDefaultOnQuietOnly() {
+    fun islandLiveSourcesAndAllPeeksDefaultOn() {
         listOf(
             GesturePrefs.ISLAND_LIVE_MEDIA, GesturePrefs.ISLAND_LIVE_CALLS, GesturePrefs.ISLAND_LIVE_TIMERS,
             GesturePrefs.ISLAND_LIVE_NAV, GesturePrefs.ISLAND_LIVE_UPDATES, GesturePrefs.ISLAND_PEEKS,
-            GesturePrefs.ISLAND_KEEP_CHARGING,
+            GesturePrefs.ISLAND_KEEP_CHARGING, GesturePrefs.ISLAND_PEEK_ALL,
         ).forEach { assertTrue("$it should default on", GesturePrefs.defaultOn(it)) }
-        assertFalse(GesturePrefs.defaultOn(GesturePrefs.ISLAND_PEEK_ALL))
         assertEquals(30, GesturePrefs.defaultInt(GesturePrefs.ISLAND_MEDIA_TIMEOUT_S))
         assertTrue(GesturePrefs.isGestureKey(GesturePrefs.ISLAND_PEEK_EXCLUDED))
     }
